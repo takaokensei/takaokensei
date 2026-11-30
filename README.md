@@ -151,7 +151,7 @@ class Takaokensei:
 | Other | 14,105 | 4.2% | `█░░░░░░░░░░░░░░░░░░░` |
 | **Total** | **335,153** | 100% | |
 
-<sub>30 public + private repositories (forks excluded) · generated and vendored files ignored · updated 2026-11-23 (UTC)</sub>
+<sub>30 public + private repositories (forks excluded) · generated and vendored files ignored · updated 2026-11-30 (UTC)</sub>
 <!--LOC:END-->
 
 <br/>
