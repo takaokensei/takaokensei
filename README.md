@@ -1,141 +1,31 @@
-<div align="center">
-
 # Cauã Vitor Figueredo Silva
 
-<samp>AI Researcher · NLP & RAG · Electrical Engineering @ UFRN</samp>
+I build search tools for legal documents and evaluate whether language models can support their answers with citations.
 
-<br/>
+I study Electrical Engineering at UFRN in Natal, Brazil. As an undergraduate AI fellow on a joint UFRN, MPRN and FUNPEC project, I work on a Python API built with FastAPI and a Streamlit chat interface. Our service uses RabbitMQ to queue requests and LangGraph to coordinate processing.
 
-<a href="http://lattes.cnpq.br/6248557957222073"><img src="https://img.shields.io/badge/Lattes-CNPq-2c4c7c?style=for-the-badge"/></a>
-<a href="https://www.linkedin.com/in/caua-vitor-7bb072286"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white"/></a>
-<a href="mailto:cauavitorfigueredo@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=for-the-badge&logo=gmail&logoColor=white"/></a>
+**Open to internships and junior roles in applied AI, machine learning and NLP research.** I’m available for remote work in Brazil and for hybrid or on-site work in Natal, RN.
 
-<img src="https://img.shields.io/badge/PIBIC_Researcher-UFRN-4A6FA5?style=for-the-badge"/>
+[LinkedIn](https://www.linkedin.com/in/caua-vitor/) · [Email](mailto:cauavitorfigueredo@gmail.com) · [Lattes CV](http://lattes.cnpq.br/6248557957222073)
 
-</div>
+## Selected projects
 
-<br/>
+### [Jurix](https://github.com/takaokensei/jurix) · Legal search and retrieval-augmented generation
 
-## `> whoami`
+Which municipal law applied on a given date? For my undergraduate research at UFRN, I built a prototype that searches Natal’s legislation by topic and date. It combines keyword and vector search in PostgreSQL with pgvector, reranks the results and lets readers check citations against the original PDFs.
 
-```python
-class Takaokensei:
-    def __init__(self):
-        self.handle = "takaokensei"
-        self.role = "AI Researcher (NLP & RAG) · Full-Stack Developer"
-        self.university = "UFRN · B.Sc. Electrical Engineering (9th semester)"
-        self.code = ["Python", "TypeScript", "Rust", "SQL"]
-        self.focus = ["RAG", "Legal NLP", "Embeddings", "Multi-Agent Systems"]
-        self.languages = ["pt-BR (native)", "en (B2–C1)"]
+### [NewsLens](https://github.com/takaokensei/newslens-classifier) · Text classification
 
-    def current_work(self):
-        return {
-            "research": "Legal RAG: pgvector, reranking and answer grounding validation (PIBIC/UFRN)",
-            "dev": "AI pipelines, APIs and dashboards (Django, FastAPI, React)",
-            "exploring": "GraphRAG and LLM answer evaluation",
-        }
+How much accuracy does a faster model give up? I tested an SVM with BERT and TF-IDF features on 315 news articles across six categories. Switching to TF-IDF cut cold start time from **2.23 s to 0.08 s**. Accuracy on the held-out set went from **100% to 96.8%**.
 
-    def academic_profile(self):
-        return {
-            "lattes": "http://lattes.cnpq.br/6248557957222073",
-            "status": "PIBIC/UFRN Researcher",
-            "graduation": "2027.2",
-        }
+### [NLP clustering benchmark](https://github.com/takaokensei/nlp-clustering-benchmark) · Portuguese text embeddings
 
-    def open_to(self):
-        return [
-            "Applied AI research",
-            "NLP, RAG and document-automation projects",
-            "Academic collaborations",
-            "Open-source contributions",
-        ]
-```
+I compared TF-IDF and dense embeddings to see how well the clusters matched the topics of short texts in Portuguese. On the PT-6 dataset, BGE-M3 embeddings with K-Means achieved an **adjusted Rand index of 0.941**.
 
-<br/>
+More work · [NewsGraph, a knowledge graph with Llama 3 and Neo4j](https://github.com/takaokensei/newsgraph) · [Neural regression with PyTorch and Optuna](https://github.com/takaokensei/ufrn-ele-neural-regression)
 
-## `> tech_stack`
-
-<table align="center">
-  <tr>
-    <td align="center" width="33%">
-      <strong>🧠 AI & Data</strong>
-      <br/><br/>
-      <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white"/>
-      <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white"/>
-      <img src="https://img.shields.io/badge/🤗_Transformers-FFD21E?style=flat-square"/>
-      <img src="https://img.shields.io/badge/CrewAI-4A6FA5?style=flat-square"/>
-      <img src="https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white"/>
-    </td>
-    <td align="center" width="33%">
-      <strong>⚙️ Backend</strong>
-      <br/><br/>
-      <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Django-092E20?style=flat-square&logo=django&logoColor=white"/>
-      <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
-      <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white"/>
-    </td>
-    <td align="center" width="33%">
-      <strong>🔧 Frontend & Tooling</strong>
-      <br/><br/>
-      <img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/>
-      <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Rust-000000?style=flat-square&logo=rust&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/>
-      <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white"/>
-      <img src="https://img.shields.io/badge/LaTeX-008080?style=flat-square&logo=latex&logoColor=white"/>
-    </td>
-  </tr>
-</table>
-
-<br/>
-
-## `> featured_intelligence`
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/takaokensei/jurix">
-        <img src="https://readme-stats-mocha-xi.vercel.app/api/pin/?username=takaokensei&repo=jurix&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A6FA5&icon_color=4A6FA5&text_color=9CA3AF&v=1" alt="Jurix"/>
-      </a>
-      <br/>
-      <b>⚖️ Jurix · PIBIC/UFRN</b><br/>
-      Normative consolidation and traceability for Natal/RN municipal legislation. RAG on PostgreSQL/pgvector, reranking, temporal versioning of norms, NER and answer grounding validation. Django, Celery, Redis, Ollama and CI/CD.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/takaokensei/newslens-classifier">
-        <img src="https://readme-stats-mocha-xi.vercel.app/api/pin/?username=takaokensei&repo=newslens-classifier&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A6FA5&icon_color=4A6FA5&text_color=9CA3AF&v=1" alt="NewsLens Classifier"/>
-      </a>
-      <br/>
-      <b>🧠 NewsLens Classifier · ELE 606</b><br/>
-      TF-IDF vs. BERT with SVM and XGBoost on Portuguese news. TF-IDF reached 96.8% of BERT's performance with a cold start about 28× faster. FastAPI service with CI/CD.
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/takaokensei/nlp-clustering-benchmark">
-        <img src="https://readme-stats-mocha-xi.vercel.app/api/pin/?username=takaokensei&repo=nlp-clustering-benchmark&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A6FA5&icon_color=4A6FA5&text_color=9CA3AF&v=1" alt="NLP Clustering Benchmark"/>
-      </a>
-      <br/>
-      <b>📊 NLP Clustering Benchmark</b><br/>
-      TF-IDF+SVD, SBERT, GTE-Base and BGE-M3 on 20 Newsgroups and short Portuguese texts. Best Portuguese result: ARI 0.94 and NMI 0.93.
-    </td>
-    <td width="50%" valign="top">
-      <a href="https://github.com/takaokensei/news-clustering-llm">
-        <img src="https://readme-stats-mocha-xi.vercel.app/api/pin/?username=takaokensei&repo=news-clustering-llm&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A6FA5&icon_color=4A6FA5&text_color=9CA3AF&v=1" alt="News Clustering LLM"/>
-      </a>
-      <br/>
-      <b>🏷️ News Clustering + LLM</b><br/>
-      Unsupervised clustering of 315 news articles, evaluated with ARI, NMI and Purity. Labels generated by LLMs (Gemini and Ollama) plus a dashboard with semantic search.
-    </td>
-  </tr>
-</table>
-
-**More:** [NewsGraph](https://github.com/takaokensei/newsgraph) (NER + GraphRAG on Neo4j) · [VerbaFlow](https://github.com/takaokensei/VerbaFlow) (CrewAI multi-agent) · [IntraSOM Kohonen](https://github.com/takaokensei/intrasom-kohonen) (React dashboard) · [BostonNet](https://github.com/takaokensei/ufrn-ele-neural-regression) (PyTorch MLP)
-
-<br/>
-
-## `> lines_of_code`
+<details>
+<summary>Code statistics</summary>
 
 <!--LOC:START-->
 | Language | Lines of code | Share | |
@@ -154,23 +44,4 @@ class Takaokensei:
 <sub>31 public + private repositories (forks excluded) · generated and vendored files ignored · updated 2026-12-07 (UTC)</sub>
 <!--LOC:END-->
 
-<br/>
-
-## `> metrics`
-
-<div align="center">
-  <img width="49%" src="https://readme-stats-mocha-xi.vercel.app/api?username=takaokensei&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A6FA5&icon_color=4A6FA5&text_color=9CA3AF&include_all_commits=true&count_private=true&v=1" alt="GitHub stats"/>
-  &nbsp;
-  <img width="40%" src="https://readme-stats-mocha-xi.vercel.app/api/top-langs/?username=takaokensei&layout=compact&theme=tokyonight&hide_border=true&bg_color=0D1117&title_color=4A6FA5&text_color=9CA3AF&icon_color=4A6FA5&hide=jupyter%20notebook&langs_count=8&v=1" alt="Top languages"/>
-</div>
-
-<br/>
-
----
-
-<div align="center">
-  <samp>
-    Building AI for documents, with grounding, evaluation and responsible use in mind.<br/>
-    Working on RAG, NLP or document automation? Let's talk.
-  </samp>
-</div>
+</details>
