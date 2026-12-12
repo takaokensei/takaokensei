@@ -2,11 +2,12 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const $$ = s => Array.from(document.querySelectorAll(s));
-  const header = $('#top'), menu = $('#menu'), nav = $$('nav a');
-  const sections = nav.map(a => $(a.hash));
+  const track = $('#track'), cards = $$('.project'), section = $('#projetos');
   const dialog = $('dialog'), copy = $('#case-copy');
-  const metrics = $$('.segments button');
+  const sections = $$('main > section'), nav = $$('nav a');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let english = new URL(location.href).searchParams.get('lang') === 'en';
+  let all = false, current = 0, pageCount = 0, paused = false;
 
   function translate(root) {
     for (const el of root.querySelectorAll('[data-en]')) {
@@ -18,119 +19,118 @@
       el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelPt);
     }
   }
-
-  function chart(accuracy) {
-    const values = accuracy ? [100, 96.8] : [2.23, .08];
-    const format = new Intl.NumberFormat(english ? 'en' : 'pt-BR', { maximumFractionDigits: 2 });
-    $('.chart').classList.toggle('accuracy', accuracy);
-    metrics.forEach((b, i) => b.setAttribute('aria-pressed', String(i === Number(accuracy))));
-    $$('.bar-item').forEach((row, i) => {
-      row.querySelector('i').style.width = (values[i] / values[0] * 100) + '%';
-      row.querySelector('strong').textContent = format.format(values[i]) + (accuracy ? '%' : ' s');
-    });
-  }
-  metrics.forEach((button, i) => button.onclick = () => chart(i === 1));
   function language() {
     document.documentElement.lang = english ? 'en' : 'pt-BR';
-    document.title = english ? 'Cauã Vitor — Applied AI and NLP research' : 'Cauã Vitor — IA aplicada e pesquisa em NLP';
+    document.title = english ? 'Cauã Vitor — Applied AI & NLP' : 'Cauã Vitor — IA aplicada e NLP';
     translate(document);
-    chart($('.chart').classList.contains('accuracy'));
     $('#notice').textContent = '';
+    $('.newslens .poster img').src = artwork(english?'./assets/newslens.svg':'./assets/newslens-pt.svg');
+    motionLabel();
   }
   $('.lang').onclick = () => {
-    const url = new URL(location.href);
     english = !english;
-    if (english) url.searchParams.set('lang', 'en');
+    const url = new URL(location.href);
+    if (english) url.searchParams.set('lang','en');
     else url.searchParams.delete('lang');
-    history.replaceState(null, '', url);
+    history.replaceState(null,'',url);
     language();
   };
+  function motionLabel() {
+    const label = paused ? (english?'Play animations':'Reproduzir animações') : (english?'Pause animations':'Pausar animações');
+    $('.motion').setAttribute('aria-label',label);
+    $('.motion').title = label;
+  }
+  // Local SVG illustrations are isolated images. Their still versions keep
+  // motion preferences and the page's pause control in sync.
+  function artwork(src) {
+    return src.replace(/(-still)?\.svg$/, paused || reduce.matches ? '-still.svg' : '.svg');
+  }
+  function setMotion() {
+    document.body.classList.toggle('paused',paused);
+    $$('.poster img, .case-art img').forEach(img => {
+      const src = img.getAttribute('src');
+      if (src !== artwork(src)) img.src = artwork(src);
+    });
+    motionLabel();
+    document.dispatchEvent(new Event('motionchange'));
+  }
+  $('.motion').onclick = () => { paused = !paused; setMotion(); };
+  reduce.addEventListener('change',setMotion);
   language();
+  setMotion();
 
-  const natal = new Intl.DateTimeFormat('pt-BR', {hour:'2-digit', minute:'2-digit', timeZone:'America/Fortaleza'});
-  function clock() {
-    const now = new Date();
-    $('time').dateTime = now.toISOString();
-    $('time').textContent = natal.format(now);
-    setTimeout(clock, (60 - now.getSeconds()) * 1000);
-  }
-  clock();
-  function toggle(open) {
-    header.classList.toggle('open',open);
-    menu.setAttribute('aria-expanded',String(open));
-  }
-  menu.onclick = e => {
-    const open = !header.classList.contains('open');
-    toggle(open);
-    if (open && e.detail === 0) nav[0].focus();
-  };
-  document.addEventListener('click', e => {
-    if (!header.contains(e.target) || e.target.closest('a')) toggle(false);
-  });
-  document.addEventListener('focusin', e => { if (!header.contains(e.target)) toggle(false); });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && header.classList.contains('open')) {
-      toggle(false);
-      menu.focus();
+  function stepSize() {return cards[1].offsetLeft - cards[0].offsetLeft;}
+  function updateTrack() {
+    if(all) return;
+    const end = track.scrollWidth - track.clientWidth;
+    const step = stepSize() || 1;
+    const count = 1 + Math.ceil(Math.max(0,end-2)/step);
+    if (count !== pageCount) {
+      $('.dots').replaceChildren(...Array.from({length:count},()=>document.createElement('span')));
+      pageCount = count;
     }
+    current = track.scrollLeft >= end - 3 ? count-1 : Math.round(track.scrollLeft/step);
+    $('#prev').disabled = track.scrollLeft <= 2;
+    $('#next').disabled = track.scrollLeft >= end-3;
+    $$('.dots span').forEach((s,i)=>s.classList.toggle('on',i===current));
+  }
+  function go(n) {
+    track.scrollTo({left:Math.max(0,n)*stepSize(),behavior:reduce.matches?'instant':'smooth'});
+  }
+  $('#next').onclick = () => go(current+1);
+  $('#prev').onclick = () => go(current-1);
+  $('#grid').onclick = () => {
+    all = !all;
+    section.classList.toggle('all',all);
+    $('#grid').setAttribute('aria-pressed',String(all));
+    track.scrollLeft=0;
+    updateTrack();
+  };
+  track.addEventListener('scroll',updateTrack,{passive:true});
+  new ResizeObserver(updateTrack).observe(track);
+  track.addEventListener('keydown',event=>{
+    if(all || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+    const i=cards.indexOf(event.target.closest('.project'))+(event.key==='ArrowLeft'?-1:1);
+    if (!cards[i]) return;
+    event.preventDefault();
+    cards[i].querySelector('a').focus({preventScroll:true});
+    go(i);
   });
-  function highlight() {
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
-    const idx = atEnd ? sections.length - 1 : sections.findLastIndex(s => s.getBoundingClientRect().top < innerHeight * .32);
-    header.classList.toggle('scrolled',scrollY > 24);
-    nav.forEach((a,i) => {
-      if (i === idx) a.setAttribute('aria-current','location');
-      else a.removeAttribute('aria-current');
+  for (const card of cards) {
+    const link = card.querySelector('a');
+    link.setAttribute('aria-haspopup','dialog');
+    link.addEventListener('click', event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+      event.preventDefault();
+      const img=card.querySelector('img');
+      $('.case-art img').src=img.getAttribute('src');
+      dialog.className=card.id;
+      $('#case-title').textContent=card.querySelector('h3').textContent;
+      copy.replaceChildren(card.querySelector('template').content.cloneNode(true));
+      translate(copy);
+      dialog.showModal();
+      dialog.scrollTop=0;
     });
   }
-  addEventListener('scroll',highlight,{passive:true});
-  addEventListener('resize',() => { if (innerWidth > 680) toggle(false); highlight(); });
-  highlight();
+  dialog.addEventListener('click', e=>{
+    if(e.target !== dialog) return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
+  });
 
-  $('#cite').onclick = () => {
-    const panel = $('#citation');
-    panel.hidden = !panel.hidden;
-    $('#cite').setAttribute('aria-expanded',String(!panel.hidden));
-  };
-  function show(title, template, network = false) {
-    dialog.classList.toggle('network',network);
-    $('#case-title').textContent = title;
-    copy.replaceChildren(template.content.cloneNode(true));
-    translate(copy);
-    dialog.showModal();
-    dialog.scrollTop = 0;
+  let previous;
+  function highlight() {
+    let i=0;
+    sections.forEach((section,n)=>{ if(section.getBoundingClientRect().top<=innerHeight*.36)i=n; });
+    if(scrollY+innerHeight >= document.documentElement.scrollHeight-4)i=sections.length-1;
+    if(previous===i) return;
+    nav.forEach(a=>a.removeAttribute('aria-current'));
+    nav[i].setAttribute('aria-current','location');
+    previous=i;
   }
-  $$('.detail').forEach(b => b.onclick = () => {
-    const project = b.closest('article');
-    show(project.querySelector('h3,.mini-title strong').textContent, project.querySelector('template'));
-  });
-  $('.graph').onclick = () => {
-    show('NewsGraph',$('#network'),true);
-    const map = $('.scrollmap');
-    // Touch uses native two-axis scrolling. Let mouse users drag the map as well.
-    const image = map.querySelector('img');
-    image.draggable = false;
-    map.onpointerdown = e => {
-      if (e.pointerType !== 'mouse' || e.button || e.target !== image || !map.classList.contains('large')) return;
-      const x = e.clientX + map.scrollLeft;
-      const y = e.clientY + map.scrollTop;
-      map.setPointerCapture(e.pointerId);
-      map.onpointermove = move => map.scrollTo(x - move.clientX, y - move.clientY);
-      map.onlostpointercapture = () => { map.onpointermove = null; };
-    };
-    $('#zoom').onclick = () => {
-      const large = map.classList.toggle('large');
-      $('#zoom').setAttribute('aria-pressed', String(large));
-      map.scrollTo((map.scrollWidth-map.clientWidth)/2, (map.scrollHeight-map.clientHeight)/2);
-      if (large) map.focus({preventScroll:true});
-    };
-  };
-  dialog.addEventListener('close', () => { if (!dialog.open) copy.replaceChildren(); });
-  dialog.addEventListener('click', e => {
-    if (e.target !== dialog) return;
-    const r = dialog.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
-  });
+  highlight();
+  addEventListener('scroll',highlight,{passive:true});
+  addEventListener('resize',highlight,{passive:true});
   let timer;
   $('#copy').onclick=async()=>{
     const email=$('.email a');
