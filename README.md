@@ -7,25 +7,15 @@
 </div>
 
 <p align="center">
-  <b>I build tools to search legal documents and check AI answers against their sources.</b><br/>
-  Open to internships and junior roles in applied AI, machine learning and NLP research.<br/>
-  <samp>Remote in Brazil · Hybrid or on-site in Natal, RN</samp>
+  <strong>Open to internships and junior roles in applied AI, machine learning and NLP research.</strong><br/>
+  Remote in Brazil · Hybrid or on-site in Natal, RN
 </p>
 
-## `> whoami`
+I study Electrical Engineering at **UFRN** and hold an undergraduate AI fellowship on a joint project with **MPRN** and **FUNPEC**. Our team builds tools for analyzing legal documents. I work on the Python API (FastAPI) and the chat interface (Streamlit).
 
-```python
-class Takaokensei:
-    role = "Undergraduate AI Fellow"
-    team = "UFRN · MPRN · FUNPEC"
-    focus = "NLP, RAG, LLM evaluation"
-    code = ["Python", "SQL", "Rust"]
-    spoken = ["Portuguese", "English"]
-```
+My research focuses on **retrieval-augmented generation (RAG)** and **LLM evaluation**. I check whether the passages cited by a language model actually support its answers.
 
-I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI service and a Streamlit chat interface for document analysis. Our team uses RabbitMQ to queue requests and LangGraph to coordinate AI workflows.
-
-## `> featured_projects`
+## Selected projects
 
 <table>
   <tr>
@@ -34,14 +24,14 @@ I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI 
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/jurix">Jurix</a></strong> · Legal search
       <p>For my <b>PIBIC research at UFRN</b>, I built a tool to find which laws applied in Natal on a given date and verify citations in the original PDFs.</p>
-      <samp>RAG · PostgreSQL · pgvector</samp>
+      <sub>RAG · PostgreSQL · pgvector</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/takaokensei/newslens-classifier"><img width="100%" src="./assets/newslens.svg" alt="Cold start time for BERT and TF-IDF" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newslens-classifier">NewsLens</a></strong> · Text classification
       <p>On 315 articles, switching from BERT to TF-IDF cut cold start time from <b>2.23 s to 0.08 s</b>. Test accuracy fell from 100% to 96.8%.</p>
-      <samp>SVM · scikit-learn · FastAPI</samp>
+      <sub>SVM · scikit-learn · FastAPI</sub>
     </td>
   </tr>
   <tr>
@@ -50,14 +40,14 @@ I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI 
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/nlp-clustering-benchmark">NLP Clustering</a></strong> · Embeddings
       <p>I grouped short Portuguese texts by topic. On PT-6, BGE-M3 with K-Means reached an <b>adjusted Rand index of 0.941</b>.</p>
-      <samp>BGE-M3 · K-Means · TF-IDF</samp>
+      <sub>BGE-M3 · K-Means · TF-IDF</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/takaokensei/newsgraph"><img width="100%" src="./assets/newsgraph.svg" alt="A news article connected to people and places" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newsgraph">NewsGraph</a></strong> · Knowledge graphs
       <p>I ran <b>Llama 3 locally</b> to identify people, places and organizations in news stories, then mapped their connections in Neo4j.</p>
-      <samp>Llama 3 · Neo4j · Python</samp>
+      <sub>Llama 3 · Neo4j · Python</sub>
     </td>
   </tr>
 </table>
@@ -72,7 +62,7 @@ I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI 
 
 </details>
 
-## `> tech_stack`
+## Technologies
 
 <p align="center">
   <b>AI &amp; data</b><br/>
@@ -104,7 +94,7 @@ I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI 
   <img alt="Git" src="https://img.shields.io/badge/Git-B73821?style=flat-square&logo=git&logoColor=white" />
 </p>
 
-## `> metrics`
+## GitHub activity
 
 <div align="center">
   <img width="335" src="https://readme-stats-mocha-xi.vercel.app/api?username=takaokensei&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0C1629&title_color=80DEEB&icon_color=80DEEB&text_color=D4E2FA&include_all_commits=true&count_private=true&border_radius=13&disable_animations=true&hide_rank=true&custom_title=GitHub%20activity&v=2" alt="GitHub activity for takaokensei" />
@@ -112,7 +102,7 @@ I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI 
 </div>
 
 <details>
-<summary><samp>&gt; lines_of_code</samp> · Weekly breakdown by language</summary>
+<summary>Lines of code by language · Updated weekly</summary>
 
 <!--LOC:START-->
 | Language | Lines of code | Share | |
@@ -136,6 +126,6 @@ I study Electrical Engineering at **UFRN**. At **MPRN**, I help build a FastAPI 
 ---
 
 <p align="center">
-  <samp>Working on retrieval or language models?</samp><br/>
+  <strong>Interested in my work?</strong><br/>
   <a href="mailto:cauavitorfigueredo@gmail.com">cauavitorfigueredo@gmail.com</a> · <a href="https://www.linkedin.com/in/caua-vitor/">LinkedIn</a>
 </p>
