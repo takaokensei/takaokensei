@@ -1,17 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="212" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
   <title id="title">VerbaFlow</title>
-  <desc id="desc">Three cooperating agents exchange a document.</desc>
+  <desc id="desc">Three agents pass a signal in sequence to classify a message, research its context and summarize it.</desc>
   <defs>
-    <clipPath id="canvas"><rect width="560" height="212" rx="22"/></clipPath>
-    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0%" stop-color="#10121a"/><stop offset="50%" stop-color="#05060a"/><stop offset="100%" stop-color="#0c0e18"/></linearGradient>
-    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5"><stop offset="0%" stop-color="#c84fff" stop-opacity="0.34"/><stop offset="46%" stop-color="#c84fff" stop-opacity="0.17"/><stop offset="100%" stop-color="#c84fff" stop-opacity="0"/></radialGradient>
-  <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffdbad"/><stop offset="50%" stop-color="#fb8057"/><stop offset="100%" stop-color="#e34563"/></linearGradient>
-  <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7cfbe8"/><stop offset="50%" stop-color="#258bff"/><stop offset="100%" stop-color="#6649dd"/></linearGradient>
-  <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8a6ff"/><stop offset="50%" stop-color="#c454ff"/><stop offset="100%" stop-color="#7729eb"/></linearGradient>
-  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#88aaff"/><stop offset="50%" stop-color="#ddadff"/><stop offset="100%" stop-color="#ffe1bc"/></linearGradient>
+    <radialGradient id="peach" cx=".32" cy=".15" r=".93">
+      <stop stop-color="#fff2c8"/><stop offset=".41" stop-color="#ffad65"/><stop offset=".79" stop-color="#fa633e"/><stop offset="1" stop-color="#cc2a5a"/>
+    </radialGradient>
+    <radialGradient id="azure" cx=".32" cy=".15" r=".93">
+      <stop stop-color="#c8ffff"/><stop offset=".42" stop-color="#53daff"/><stop offset=".8" stop-color="#2574ff"/><stop offset="1" stop-color="#4938cb"/>
+    </radialGradient>
+    <radialGradient id="orchid" cx=".32" cy=".15" r=".93">
+      <stop stop-color="#fff0ff"/><stop offset=".39" stop-color="#f19cff"/><stop offset=".76" stop-color="#ad51ff"/><stop offset="1" stop-color="#6321c4"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".36" y2="1">
+      <stop stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".44"/><stop offset=".69" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".73"/>
+    </linearGradient>
+    <linearGradient id="screen" x1=".32" y1="0" x2=".61" y2="1">
+      <stop stop-color="#040521"/><stop offset=".43" stop-color="#101733"/><stop offset="1" stop-color="#292244"/>
+    </linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#000114" stop-opacity=".64"/><stop offset="1" stop-color="#000114" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="145" x2="415">
+      <stop stop-color="#ff9562"/><stop offset=".5" stop-color="#86e9ff"/><stop offset="1" stop-color="#e999ff"/>
+    </linearGradient>
+    <path id="shell" d="M0-59C28-59 42-59 51-48S59-23 59 0 60 37 49 49 25 59 0 59-37 60-49 49-59 25-59 0-60-37-49-49-25-59 0-59Z"/>
+    <g id="finish">
+      <use xlink:href="#shell" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+      <path d="M-54-12Q-58-53-20-54H21Q47-54 51-35Q24-45-12-31T-54-12" fill="url(#glint)"/>
+      <path d="M-48-36Q-44-51-19-51" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8" fill="none"/>
+      <path d="M-51 21Q-49 54-19 54H19Q53 54 53 16Q41 46 10 44T-51 21" fill="#fff" opacity=".18"/>
+      <rect x="-47" y="-33" width="94" height="64" rx="29" fill="#0c113a" fill-opacity=".38" stroke="url(#rim)" stroke-width="2"/>
+      <rect x="-44" y="-30" width="88" height="58" rx="26" fill="url(#screen)"/>
+      <path d="M-42-6Q-39-28-18-28H19Q33-27 38-16Q16-21-7-14T-42-6" fill="url(#glint)" opacity=".45"/>
+      <path d="M-11 43H11" stroke="white" stroke-opacity=".72" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <path id="eyes" d="M-17-10V0M17-10V0" fill="none" stroke-linecap="round"/>
+    <path id="happy" d="M-26-1Q-18-15-10-1M10-1Q18-15 26-1" fill="none" stroke-linecap="round"/>
+    <g id="smile" stroke="#fff" fill="none" stroke-linecap="round">
+      <path d="M-8 9Q0 17 8 9" stroke-width="4.6"/>
+    </g>
+    <path id="left" pathLength="100" d="M145 114C193 114 189 91 235 91"/>
+    <path id="right" pathLength="100" d="M325 91C371 91 367 114 415 114"/>
+    <g id="route"><use xlink:href="#left"/><use xlink:href="#right"/></g>
+    <ellipse id="foot" cx="0" cy="0" rx="73" ry="12" fill="url(#shadow)"/>
   </defs>
-
-  <g clip-path="url(#canvas)">
-    <path d="M104 95 Q193 44 280 104 T456 95 M104 106 Q193 160 280 106 T456 106" fill="none" stroke="url(#edge)" stroke-width="3"/><g transform="translate(117 112)"><g class="unit u0"><rect x="-56" y="-56" width="112" height="112" rx="35" fill="url(#a)" stroke="#ffffff88" stroke-width="2"/><rect x="-37" y="-22" width="74" height="45" rx="20" fill="#171229"/><path d="M-14 -5v10M14 -5v10" stroke="white" stroke-width="9" stroke-linecap="round"/><path d="M-20 -43H18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(280 96)"><g class="unit u1"><rect x="-56" y="-56" width="112" height="112" rx="35" fill="url(#b)" stroke="#ffffff88" stroke-width="2"/><rect x="-37" y="-22" width="74" height="45" rx="20" fill="#171229"/><path d="M-14 -5v10M14 -5v10" stroke="white" stroke-width="9" stroke-linecap="round"/><path d="M-20 -43H18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(443 112)"><g class="unit u2"><rect x="-56" y="-56" width="112" height="112" rx="35" fill="url(#c)" stroke="#ffffff88" stroke-width="2"/><rect x="-37" y="-22" width="74" height="45" rx="20" fill="#171229"/><path d="M-14 -5v10M14 -5v10" stroke="white" stroke-width="9" stroke-linecap="round"/><path d="M-20 -43H18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g>
+  <g fill="none" stroke="url(#wire)" stroke-linecap="round">
+    <use xlink:href="#route" stroke-width="13" opacity=".13"/>
+    <use xlink:href="#route" stroke-width="5" opacity=".83"/>
+    <g fill="none" stroke="#fff" stroke-width="6.5" opacity=".94">
+      <use class="packet" xlink:href="#left" stroke-dasharray="13 110" stroke-dashoffset="-43"/>
+      <use class="packet step2" xlink:href="#right" stroke-dasharray="13 110" stroke-dashoffset="-43"/>
+    </g>
+  </g>
+  <use xlink:href="#foot" x="108" y="185"/>
+  <use xlink:href="#foot" x="280" y="171"/>
+  <use xlink:href="#foot" x="452" y="185"/>
+  <g transform="translate(108 114) rotate(-5)">
+    <g class="relay">
+      <use xlink:href="#shell" y="4" fill="#ac2d50"/>
+      <use xlink:href="#shell" fill="url(#peach)"/>
+      <use xlink:href="#finish"/>
+      <g transform="translate(3 0)">
+        <g class="glance">
+          <use xlink:href="#eyes" stroke="#ff9a63" stroke-width="16" opacity=".22"/>
+          <use xlink:href="#eyes" stroke="#ffeed6" stroke-width="10"/>
+        </g>
+        <use xlink:href="#smile"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(280 91) scale(1.075)">
+    <g class="relay step2">
+      <use xlink:href="#shell" y="4" fill="#3738bb"/>
+      <use xlink:href="#shell" fill="url(#azure)"/>
+      <use xlink:href="#finish"/>
+      <g class="glance">
+        <use xlink:href="#eyes" stroke="#4acfff" stroke-width="16" opacity=".27"/>
+        <use xlink:href="#eyes" stroke="#bbffff" stroke-width="10"/>
+      </g>
+      <path d="M-5 12H5" stroke="#edffff" stroke-width="4.5" stroke-linecap="round"/>
+    </g>
+  </g>
+  <g transform="translate(452 114) rotate(5)">
+    <g class="relay step3">
+      <use xlink:href="#shell" y="4" fill="#621abc"/>
+      <use xlink:href="#shell" fill="url(#orchid)"/>
+      <use xlink:href="#finish"/>
+      <g transform="translate(-2 0)">
+        <use xlink:href="#happy" stroke="#da76ff" stroke-width="12" opacity=".2"/>
+        <use xlink:href="#happy" stroke="#f9d9ff" stroke-width="7"/>
+        <use xlink:href="#smile"/>
+      </g>
+    </g>
   </g>
 </svg>

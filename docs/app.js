@@ -9,7 +9,12 @@
   let english = new URL(location.href).searchParams.get('lang') === 'en';
   let all = false, current = 0, pageCount = 0, paused = false;
   try { paused = localStorage.getItem('portfolio:motion') === 'paused'; } catch {}
-  const still = () => reduce.matches || paused;
+  const still = () => reduce.matches || paused || document.documentElement.classList.contains('keys');
+  // Keyboard navigation changes state immediately, including repeated directional keys.
+  document.addEventListener('keydown',()=>document.documentElement.classList.add('keys'),true);
+  document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'),true);
+  document.addEventListener('wheel',()=>document.documentElement.classList.remove('keys'),{passive:true});
+  let panelMotion=null;
 
   function translate(root) {
     for (const el of root.querySelectorAll('[data-en]')) {
@@ -26,7 +31,7 @@
     document.title = english ? 'Cauã Vitor — Applied AI & NLP' : 'Cauã Vitor — IA aplicada e NLP';
     translate(document);
     $('#notice').textContent = '';
-    $('.newslens .poster img').src = artwork(english?'./assets/newslens.svg':'./assets/newslens-pt.svg');
+    $('.newslens .poster img').src = artwork(english?'./assets/newslens.svg?v=5':'./assets/newslens-pt.svg?v=5');
     motionLabel();
   }
   $('.lang').onclick = () => {
@@ -46,7 +51,7 @@
   // Local SVG illustrations are isolated images. Their still versions keep
   // motion preferences and the page's pause control in sync.
   function artwork(src) {
-    return src.replace(/(-still)?\.svg$/, paused || reduce.matches ? '-still.svg' : '.svg');
+    return src.replace(/(-still)?\.svg(?=\?|$)/, paused || reduce.matches ? '-still.svg' : '.svg');
   }
   function setMotion() {
     document.body.classList.toggle('paused',paused);
@@ -97,10 +102,11 @@
     $('#grid').setAttribute('aria-pressed',String(all));
     track.scrollLeft=0;
     if(all)$('#range').textContent=english?'All six projects':'Todos os seis projetos';
+    cards.forEach(card=>card.getAnimations?.().forEach(anim=>anim.cancel()));
     if(all && !still() && track.animate) {
       cards.forEach((card,index)=>{
         card.animate([{opacity:.68,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
-          {duration:260,delay:index*22,fill:'backwards',easing:'cubic-bezier(.23,.75,.24,1)'});
+          {duration:235,delay:(index%3)*36,fill:'backwards',easing:'cubic-bezier(.23,1,.32,1)'});
       });
     }
     updateTrack();
@@ -293,9 +299,10 @@
     dialog.scrollLeft=0;
     if($('.comparison')) bindChart();
     if($('.network')) releaseMap=bindMap();
+    panelMotion?.cancel();
     if(prior!==-1 && !still() && $('.case-panel').animate) {
       const direction=i===(prior+1)%cards.length?1:-1;
-      $('.case-panel').animate([{opacity:.62,transform:'translateX('+direction*18+'px)'},{opacity:1,transform:'none'}],{duration:235,easing:'cubic-bezier(.23,.7,.25,1)'});
+      panelMotion=$('.case-panel').animate([{opacity:.68,transform:'translateX('+direction*16+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'});
     }
     document.dispatchEvent(new Event('motionchange'));
   }
@@ -368,10 +375,24 @@
       }
     }
   });
+  // Pointer dismissal follows the opening path. Escape and browser history remain instant.
+  let leaving = null;
+  function dismiss() {
+    if (leaving) return;
+    if(still() || !dialog.animate) { dialog.close(); return; }
+    const mobile=matchMedia('(max-width:700px)').matches;
+    const to=mobile?'translateY(2.4rem)':'translate(var(--from-x,0px),var(--from-y,14px)) scale(.955)';
+    leaving=dialog.animate([{opacity:1,transform:'none'},{opacity:0,transform:to}],{
+      duration:mobile?235:180,easing:mobile?'cubic-bezier(.32,.72,0,1)':'cubic-bezier(.23,1,.32,1)'
+    });
+    leaving.onfinish=()=>{leaving=null;dialog.close();};
+  }
+  dialog.querySelector('form').onsubmit=e=>{e.preventDefault();dismiss();};
+  dialog.addEventListener('close',()=>{leaving?.cancel();leaving=null;});
   dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();
-    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dialog.close();
+    if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom) dismiss();
   });
   addEventListener('popstate',syncProject);
   addEventListener('hashchange',syncProject);

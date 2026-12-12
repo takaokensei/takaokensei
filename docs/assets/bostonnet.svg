@@ -1,18 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="212" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
   <title id="title">BostonNet</title>
-  <desc id="desc">A neural network passes signals from one layer to another.</desc>
+  <desc id="desc">Signals pass through two hidden layers of a neural network and converge on a single prediction.</desc>
   <defs>
-    <clipPath id="canvas"><rect width="560" height="212" rx="22"/></clipPath>
-    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0%" stop-color="#10121a"/><stop offset="50%" stop-color="#05060a"/><stop offset="100%" stop-color="#0c0e18"/></linearGradient>
-    <radialGradient id="cyan" cx="0.5" cy="0.5" r="0.5" fx="0.27" fy="0.19"><stop offset="0%" stop-color="#fff"/><stop offset="18%" stop-color="#c0fdff"/><stop offset="47%" stop-color="#48bdff"/><stop offset="82%" stop-color="#034cef"/><stop offset="100%" stop-color="#64d4fa"/></radialGradient><radialGradient id="glow" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5"><stop offset="0%" stop-color="#289fff" stop-opacity="0.42"/><stop offset="46%" stop-color="#289fff" stop-opacity="0.21"/><stop offset="100%" stop-color="#289fff" stop-opacity="0"/></radialGradient><radialGradient id="purple" cx="0.5" cy="0.5" r="0.5" fx="0.27" fy="0.19"><stop offset="0%" stop-color="#fff"/><stop offset="18%" stop-color="#efe2ff"/><stop offset="47%" stop-color="#bc77f8"/><stop offset="82%" stop-color="#4b1bd2"/><stop offset="100%" stop-color="#6c6cff"/></radialGradient>
+    <linearGradient id="fiber" gradientUnits="userSpaceOnUse" x1="70" x2="488">
+      <stop stop-color="#56ddff"/><stop offset=".34" stop-color="#c38dff"/><stop offset=".71" stop-color="#769cff"/><stop offset="1" stop-color="#5efbea"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".18" y1="0" x2=".6" y2="1">
+      <stop stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".38"/><stop offset=".7" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity=".65"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".25" y1="0" x2=".75" y2="1">
+      <stop stop-color="#e1fdff"/><stop offset=".42" stop-color="#52eedb" stop-opacity=".2"/><stop offset=".62" stop-color="#57d3fd" stop-opacity=".4"/><stop offset="1" stop-color="#bafffa"/>
+    </linearGradient>
+    <radialGradient id="aura">
+      <stop stop-color="#14f1d8" stop-opacity=".6"/><stop offset="1" stop-color="#27bddc" stop-opacity="0"/>
+    </radialGradient>
+    <g id="shine" fill="#fff">
+      <ellipse rx="4.6" ry="2.5" transform="translate(-3 -7) rotate(-20)" opacity=".84"/>
+      <path d="M-6 8Q3 12 10 3Q6 14-6 8" opacity=".64"/>
+    </g>
+    <radialGradient id="iceTone" cx=".35" cy=".24" r=".76">
+      <stop stop-color="#f0ffff"/><stop offset=".3" stop-color="#5ce6ff"/><stop offset=".68" stop-color="#0475fd"/><stop offset=".9" stop-color="#1239b5"/><stop offset="1" stop-color="#a6ecff"/>
+    </radialGradient>
+    <g id="ice">
+      <circle r="13" fill="url(#iceTone)" stroke="url(#edge)" stroke-width="1.5"/>
+      <use xlink:href="#shine"/>
+    </g>
+    <radialGradient id="irisTone" cx=".35" cy=".24" r=".76">
+      <stop stop-color="#fff2ff"/><stop offset=".3" stop-color="#e2a4ff"/><stop offset=".68" stop-color="#8d46ff"/><stop offset=".9" stop-color="#421fb2"/><stop offset="1" stop-color="#e6aeff"/>
+    </radialGradient>
+    <g id="iris">
+      <circle r="13" fill="url(#irisTone)" stroke="url(#edge)" stroke-width="1.5"/>
+      <use xlink:href="#shine"/>
+    </g>
+    <radialGradient id="oceanTone" cx=".35" cy=".24" r=".76">
+      <stop stop-color="#e1feff"/><stop offset=".3" stop-color="#7fcaff"/><stop offset=".68" stop-color="#3c71fe"/><stop offset=".9" stop-color="#2227bb"/><stop offset="1" stop-color="#c6c5ff"/>
+    </radialGradient>
+    <g id="ocean">
+      <circle r="13" fill="url(#oceanTone)" stroke="url(#edge)" stroke-width="1.5"/>
+      <use xlink:href="#shine"/>
+    </g>
+    <radialGradient id="mintTone" cx=".35" cy=".24" r=".76">
+      <stop stop-color="#f0fffc"/><stop offset=".3" stop-color="#83ffdc"/><stop offset=".68" stop-color="#10d1c5"/><stop offset=".9" stop-color="#0878ae"/><stop offset="1" stop-color="#d4fff8"/>
+    </radialGradient>
+    <g id="mint">
+      <circle r="13" fill="url(#mintTone)" stroke="url(#edge)" stroke-width="1.5"/>
+      <use xlink:href="#shine"/>
+    </g>
+    <g id="wave0">
+      <path d="M71 56C125 56 153 32 207 32" pathLength="100"/>
+      <path d="M71 56C125 56 153 69 207 69" pathLength="100"/>
+      <path d="M71 106C125 106 153 106 207 106" pathLength="100"/>
+      <path d="M71 156C125 156 153 143 207 143" pathLength="100"/>
+      <path d="M71 156C125 156 153 180 207 180" pathLength="100"/>
+    </g>
+    <g id="wave1">
+      <path d="M207 32C261 32 289 43 343 43" pathLength="100"/>
+      <path d="M207 69C261 69 289 85 343 85" pathLength="100"/>
+      <path d="M207 106C261 106 289 85 343 85" pathLength="100"/>
+      <path d="M207 106C261 106 289 127 343 127" pathLength="100"/>
+      <path d="M207 143C261 143 289 127 343 127" pathLength="100"/>
+      <path d="M207 180C261 180 289 169 343 169" pathLength="100"/>
+    </g>
+    <g id="wave2">
+      <path d="M343 43C397 43 434 106 488 106" pathLength="100"/>
+      <path d="M343 85C397 85 434 106 488 106" pathLength="100"/>
+      <path d="M343 127C397 127 434 106 488 106" pathLength="100"/>
+      <path d="M343 169C397 169 434 106 488 106" pathLength="100"/>
+    </g>
   </defs>
   <style>
     @media (prefers-reduced-motion: no-preference) {
-      .unit{animation:flash 4s ease-in-out infinite}@keyframes flash{0%,70%,100%{transform:scale(1)}40%{transform:scale(1.32)}}
+      .fire,.signal,.echo{animation-duration:6.8s;animation-timing-function:cubic-bezier(.38,0,.24,1);animation-iteration-count:infinite;transform-origin:0 0}
+      .fire{animation-name:activate}
+      .signal{animation-name:transfer}
+      .t1{animation-delay:-5.1s}
+      .t2{animation-delay:-3.4s}
+      .t3,.echo{animation-delay:-1.7s}
+      .echo{animation-name:result}
+      @keyframes activate {
+      0%,17%,100%{transform:scale(1)}
+      6%{transform:scale(1.13)}
+      }
+      @keyframes transfer {
+      0%,4%{stroke-dashoffset:0;opacity:0}
+      10%,20%{opacity:1}
+      28%,100%{stroke-dashoffset:-100;opacity:0}
+      }
+      @keyframes result {
+      0%{transform:scale(.92);opacity:0}
+      6%{opacity:.82}
+      20%,100%{transform:scale(1.38);opacity:0}
+      }
     }
-    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
   </style>
-  <g clip-path="url(#canvas)">
-    <g stroke="#83b6ff" stroke-width="1.25" opacity=".7"><path d="M67 66L209 26"/><path d="M67 106L209 26"/><path d="M67 146L209 26"/><path d="M67 66L209 66"/><path d="M67 106L209 66"/><path d="M67 146L209 66"/><path d="M67 66L209 106"/><path d="M67 106L209 106"/><path d="M67 146L209 106"/><path d="M67 66L209 146"/><path d="M67 106L209 146"/><path d="M67 146L209 146"/><path d="M67 66L209 186"/><path d="M67 106L209 186"/><path d="M67 146L209 186"/><path d="M209 26L351 46"/><path d="M209 66L351 46"/><path d="M209 106L351 46"/><path d="M209 146L351 46"/><path d="M209 186L351 46"/><path d="M209 26L351 86"/><path d="M209 66L351 86"/><path d="M209 106L351 86"/><path d="M209 146L351 86"/><path d="M209 186L351 86"/><path d="M209 26L351 126"/><path d="M209 66L351 126"/><path d="M209 106L351 126"/><path d="M209 146L351 126"/><path d="M209 186L351 126"/><path d="M209 26L351 166"/><path d="M209 66L351 166"/><path d="M209 106L351 166"/><path d="M209 146L351 166"/><path d="M209 186L351 166"/><path d="M351 46L493 106"/><path d="M351 86L493 106"/><path d="M351 126L493 106"/><path d="M351 166L493 106"/></g><g transform="translate(67 66)"><g class="unit" style="animation-delay:-3.7s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(67 106)"><g class="unit" style="animation-delay:-3.7s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(67 146)"><g class="unit" style="animation-delay:-3.7s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(209 26)"><g class="unit" style="animation-delay:-2.95s"><circle cx="0" cy="0" r="12" fill="url(#purple)" /></g></g><g transform="translate(209 66)"><g class="unit" style="animation-delay:-2.95s"><circle cx="0" cy="0" r="12" fill="url(#purple)" /></g></g><g transform="translate(209 106)"><g class="unit" style="animation-delay:-2.95s"><circle cx="0" cy="0" r="12" fill="url(#purple)" /></g></g><g transform="translate(209 146)"><g class="unit" style="animation-delay:-2.95s"><circle cx="0" cy="0" r="12" fill="url(#purple)" /></g></g><g transform="translate(209 186)"><g class="unit" style="animation-delay:-2.95s"><circle cx="0" cy="0" r="12" fill="url(#purple)" /></g></g><g transform="translate(351 46)"><g class="unit" style="animation-delay:-2.2s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(351 86)"><g class="unit" style="animation-delay:-2.2s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(351 126)"><g class="unit" style="animation-delay:-2.2s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(351 166)"><g class="unit" style="animation-delay:-2.2s"><circle cx="0" cy="0" r="12" fill="url(#cyan)" /></g></g><g transform="translate(493 106)"><g class="unit" style="animation-delay:-1.4500000000000002s"><circle cx="0" cy="0" r="18" fill="url(#purple)" /></g></g>
+  <g fill="none" stroke-linecap="round">
+    <path d="M71 56C125 56 153 106 207 106M71 56C125 56 153 143 207 143M71 56C125 56 153 180 207 180M71 106C125 106 153 32 207 32M71 106C125 106 153 69 207 69M71 106C125 106 153 143 207 143M71 106C125 106 153 180 207 180M71 156C125 156 153 32 207 32M71 156C125 156 153 69 207 69M71 156C125 156 153 106 207 106M207 32C261 32 289 85 343 85M207 32C261 32 289 127 343 127M207 32C261 32 289 169 343 169M207 69C261 69 289 43 343 43M207 69C261 69 289 127 343 127M207 69C261 69 289 169 343 169M207 106C261 106 289 43 343 43M207 106C261 106 289 169 343 169M207 143C261 143 289 43 343 43M207 143C261 143 289 85 343 85M207 143C261 143 289 169 343 169M207 180C261 180 289 43 343 43M207 180C261 180 289 85 343 85M207 180C261 180 289 127 343 127" stroke="url(#fiber)" stroke-width="1.8" opacity=".35"/>
+    <use xlink:href="#wave0" stroke="url(#fiber)" stroke-width="2.8" opacity=".83"/>
+    <use xlink:href="#wave0" class="signal t0" stroke="#ecffff" stroke-width="4.5" stroke-dasharray="9 112" stroke-dashoffset="-43" opacity=".72"/>
+    <use xlink:href="#wave1" stroke="url(#fiber)" stroke-width="2.8" opacity=".83"/>
+    <use xlink:href="#wave1" class="signal t1" stroke="#ecffff" stroke-width="4.5" stroke-dasharray="9 112" stroke-dashoffset="-43" opacity=".72"/>
+    <use xlink:href="#wave2" stroke="url(#fiber)" stroke-width="2.8" opacity=".83"/>
+    <use xlink:href="#wave2" class="signal t2" stroke="#ecffff" stroke-width="4.5" stroke-dasharray="9 112" stroke-dashoffset="-43" opacity=".72"/>
   </g>
+  <g transform="translate(488 106)">
+    <circle r="46" fill="url(#aura)"/>
+    <circle r="32" fill="#063852" fill-opacity=".86" stroke="url(#rim)" stroke-width="2.4"/>
+    <circle class="echo" r="31" stroke="#93fff8" stroke-width="1.8" fill="none" opacity=".25"/>
+  </g>
+    <g transform="translate(71 56) scale(1.14)"><use class="fire t0" xlink:href="#ice"/></g>
+    <g transform="translate(71 106) scale(1.14)"><use class="fire t0" xlink:href="#ice"/></g>
+    <g transform="translate(71 156) scale(1.14)"><use class="fire t0" xlink:href="#ice"/></g>
+    <g transform="translate(207 32)"><use class="fire t1" xlink:href="#iris"/></g>
+    <g transform="translate(207 69)"><use class="fire t1" xlink:href="#iris"/></g>
+    <g transform="translate(207 106)"><use class="fire t1" xlink:href="#iris"/></g>
+    <g transform="translate(207 143)"><use class="fire t1" xlink:href="#iris"/></g>
+    <g transform="translate(207 180)"><use class="fire t1" xlink:href="#iris"/></g>
+    <g transform="translate(343 43) scale(1.05)"><use class="fire t2" xlink:href="#ocean"/></g>
+    <g transform="translate(343 85) scale(1.05)"><use class="fire t2" xlink:href="#ocean"/></g>
+    <g transform="translate(343 127) scale(1.05)"><use class="fire t2" xlink:href="#ocean"/></g>
+    <g transform="translate(343 169) scale(1.05)"><use class="fire t2" xlink:href="#ocean"/></g>
+    <g transform="translate(488 106) scale(1.67)"><use class="fire t3" xlink:href="#mint"/></g>
 </svg>

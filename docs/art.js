@@ -7,7 +7,7 @@
   const dark=matchMedia('(prefers-color-scheme: dark)');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let frame=0,last=0,seconds=0,visible=true,size=0,dpr=1;
-  let dx=0,dy=0,tx=0,ty=0;
+  let dx=0,dy=0,tx=0,ty=0,vx=0,vy=0;
   const tau=Math.PI*2, {sin,cos}=Math;
   let segments=180, strands=116;
   const strip=new Float32Array(181*6);
@@ -17,14 +17,16 @@
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,w,h);
     ctx.translate(w/2,h/2);
-    const angle=-.42+sin(time*.31)*.1;
-    const ink=ctx.createLinearGradient(-.72,-.73,.74,.83);
+    const angle=-.42+sin(time*.28)*.095+dx*.12;
+    // A moving source of light adds depth without rotating the page background.
+    const lightX=.1*sin(time*.43)+dx*.27, lightY=.1*cos(time*.38)+dy*.22;
+    const ink=ctx.createLinearGradient(-.72+lightX,-.73+lightY,.74+lightX,.83+lightY);
     const colors=night ?
-      ['#1a50f9','#38a7ff','#7de0ff','#5966fc','#9461ff','#d695ff','#ffadd3'] :
+      ['#2964fb','#3aafff','#89ebff','#5966fc','#995cff','#d9a1ff','#ffb4da'] :
       ['#143ebd','#2885ee','#48bbff','#4746e3','#7035de','#b44be9','#fa8aa4'];
     colors.forEach((c,i)=>ink.addColorStop(i/(colors.length-1),c));
     // The normal frame rotates along the ribbon, exposing both sides.
-    const phase=.42*sin(time*.34)+time*.175;
+    const phase=.31*sin(time*.34)+time*.174;
     const pitch=.725+.095*sin(time*.43)+dy;
     const yaw=.2+.1*cos(time*.38)+dx;
     const cp=cos(pitch),sp=sin(pitch),cy=cos(yaw),sy=sin(yaw);
@@ -78,9 +80,10 @@
     ctx.lineJoin='round';
     for(let k=0;k<=strands/2;k++){
       const u=2*k/strands-1;
-      const light=.5+.5*cos(u*tau-time*.55);
-      ctx.lineWidth=(k%12===0?1.12:.86)*dpr/size;
-      ctx.globalAlpha=night ? .29+light*.25 : .47+light*.37;
+      const light=.5+.5*cos(u*tau-time*.5);
+      const specular=Math.pow(Math.max(0,cos(u*tau*1.45+time*.52)),18);
+      ctx.lineWidth=(k===0?1.55:k%12===0?1.06:.82)*dpr/size;
+      ctx.globalAlpha=night ? .27+light*.22+specular*.25 : .44+light*.33+specular*.18;
       ctx.beginPath();
       trace(u,0);
       if(u)trace(-u,1);
@@ -93,25 +96,30 @@
   function canMove(){return visible && !document.hidden && !document.querySelector('dialog[open]') && !reduce.matches && !document.body.classList.contains('paused');}
   function loop(now){
     if(!canMove()){frame=0;return;}
-    const interval=1000/(canvas.clientWidth < 280 ? 30 : 60);
+    const interval=1000/(segments===108 ? 30 : 60);
     if(now-last>=interval-1){
       const dt=Math.min((now-last)/1000,.05);
       seconds+=dt;
       last=now;
-      const follow=1-Math.exp(-4.6*dt);
-      dx+=(tx-dx)*follow;dy+=(ty-dy)*follow;
+      // Damped, velocity-preserving follow. Use substeps for slow devices.
+      const steps=Math.ceil(dt*120), h=dt/steps;
+      for(let j=0;j<steps;j++){
+        vx+=((tx-dx)*100-vx*14)*h;
+        vy+=((ty-dy)*100-vy*14)*h;
+        dx+=vx*h;dy+=vy*h;
+      }
       draw(seconds);
     }
     frame=requestAnimationFrame(loop);
   }
   function run(){
     cancelAnimationFrame(frame);
-    if(reduce.matches){seconds=0;dx=dy=0;}
+    if(reduce.matches){seconds=0;dx=dy=vx=vy=tx=ty=0;}
     if(size && visible && !document.hidden && !document.querySelector('dialog[open]'))draw(seconds);
     if(canMove()){last=performance.now();frame=requestAnimationFrame(loop);}
   }
   function fit(){
-    dpr=Math.max(1.5,Math.min(devicePixelRatio,2));
+    dpr=Math.max(1.25,Math.min(devicePixelRatio,2));
     canvas.width=Math.round(canvas.clientWidth*dpr);
     canvas.height=Math.round(canvas.clientHeight*dpr);
     size=Math.min(canvas.width*.445,canvas.height*.493);
@@ -121,7 +129,7 @@
     run();
   }
   parent.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch')return;
+    if(e.pointerType==='touch' || !canMove())return;
     const b=canvas.getBoundingClientRect();
     tx=((e.clientX-b.left)/b.width-.5)*.46;
     ty=((e.clientY-b.top)/b.height-.5)*.32;
