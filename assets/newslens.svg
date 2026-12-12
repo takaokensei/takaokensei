@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 180" width="560" height="180" role="img" aria-labelledby="title desc">
+<title id="title">NewsLens</title>
+<desc id="desc">Measured cold start time for the news classifier. BERT took 2.23 seconds and TF-IDF took 0.08 seconds.</desc>
+<defs>
+  <linearGradient id="bg" x1="0%" x2="100%" y1="10%" y2="90%"><stop stop-color="#0c1629"/><stop offset="1" stop-color="#070e20"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#534cce" stop-opacity=".24"/><stop offset="1" stop-color="#534cce" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#92bcf9" opacity=".17"/></pattern>
+  <clipPath id="frame"><rect width="560" height="180" rx="18"/></clipPath>
+  <linearGradient id="bar" gradientUnits="userSpaceOnUse" x1="146" x2="421"><stop stop-color="#537bff"/><stop offset="1" stop-color="#afa1ff"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="560" height="180" fill="#0c1629"/><rect width="560" height="180" fill="url(#bg)"/>
+  <ellipse cx="280" cy="90" rx="302.40000000000003" ry="165.6" fill="url(#halo)"/>
+  <rect width="560" height="180" fill="url(#dots)"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="bold">
+  <text x="33" y="45" fill="#b7cbf6" font-size="18" letter-spacing="2">COLD START</text>
+  <text x="33" y="92" fill="#dce6ff">BERT</text>
+  <text x="33" y="143" fill="#dce6ff">TF-IDF</text>
+  <path d="M146 58v96" stroke="#86a6d8" stroke-opacity=".65"/>
+  <path d="M146 84H421M146 135H421" stroke="#1d3054" stroke-width="16"/>
+  <path d="M146 84H421" stroke="url(#bar)" stroke-width="16"/>
+  <path d="M146 135h9.86547" stroke="#65ffdb" stroke-width="16"/>
+  <text x="448" y="92" fill="#c0c7ff">2.23 s</text>
+  <text x="448" y="143" fill="#65ffdb">0.08 s</text>
+</g>
+</g>
+</svg>
