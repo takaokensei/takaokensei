@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
   <title id="title">NewsLens</title>
-  <desc id="desc">O serviço iniciou em 2,23 s com BERT e 0,08 s com TF-IDF.</desc>
+  <desc id="desc">Média de cinco tentativas de carga e primeira previsão com SVM.</desc>
   <defs>
     <linearGradient id="steel" x1=".1" y1="0" x2=".86" y2="1">
       <stop stop-color="#fbffff"/><stop offset=".16" stop-color="#a9c5e7"/><stop offset=".30" stop-color="#41557e"/><stop offset=".48" stop-color="#f9feff"/><stop offset=".58" stop-color="#9dadd4"/><stop offset=".78" stop-color="#475886"/><stop offset=".91" stop-color="#c2daff"/><stop offset="1" stop-color="#fff"/>
@@ -74,7 +74,7 @@
     <path d="M-64-38a75 75 0 0 1 77-36" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" opacity=".9"/>
   </g>
   <g font-family="system-ui,Segoe UI,Arial,sans-serif" font-weight="600" font-size="24" fill="#f3f5ff">
-    <text x="217" y="51" fill="white" font-size="31" font-weight="700" letter-spacing="-.7">Inicialização</text>
+    <text x="217" y="51" fill="white" font-size="25" font-weight="700" letter-spacing="-.4">Carga + 1ª previsão</text>
     <text x="217" y="93">BERT</text><text x="531" y="93" text-anchor="end" fill="#e6ceff">2,23 s</text>
     <text x="217" y="155">TF-IDF</text><text x="531" y="155" text-anchor="end" fill="#94faff">0,08 s</text>
   </g>

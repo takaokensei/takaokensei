@@ -12,12 +12,15 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=5">
-  <script defer src="./assets/liquid-glass.js?v=5"></script>
-  <script defer src="./app.js?v=5"></script>
-  <script defer src="./art.js?v=5"></script>
-  <script defer src="./glass.js?v=5"></script>
-  <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}</style></noscript>
+  <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
+  <link rel="stylesheet" href="./style.css?v=6">
+  <script defer src="./assets/liquid-glass.js?v=6"></script>
+  <link rel="stylesheet" href="./lab.css?v=6">
+  <script defer src="./lab.js?v=6"></script>
+  <script defer src="./app.js?v=6"></script>
+  <script defer src="./art.js?v=6"></script>
+  <script defer src="./glass.js?v=6"></script>
+  <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.card-action{display:none}</style></noscript>
 </head>
 <body>
 <!-- Line icons from Lucide. See assets/LUCIDE-LICENSE.txt. -->
@@ -91,12 +94,14 @@
       <span class="selection" aria-hidden="true"></span>
       <a href="#inicio" aria-current="location"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-en="Home">Início</span></a>
       <a href="#projetos" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg><span data-en="Projects">Projetos</span></a>
+      <a href="#notas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Notes">Notas</span></a>
       <a href="#sobre" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user-round"/></svg><span data-en="About">Sobre</span></a>
       <a href="#contato" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><span data-en="Contact">Contato</span></a>
     </nav>
     <div class="tools">
       <button class="lang" type="button" aria-label="Switch to English" data-label-en="Mudar para português"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> <span data-en="PT">EN</span></button>
-      <a class="lattes" href="http://lattes.cnpq.br/6248557957222073" target="_blank" rel="noopener noreferrer"><span data-en="Lattes CV">Currículo Lattes</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+      <button type="button" id="theme" aria-label="Usar tema claro" title="Usar tema claro"><span class="hemisphere" aria-hidden="true"></span></button>
+      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </header>
@@ -106,7 +111,7 @@
       <p class="open"><span></span><span data-en="Open to opportunities">Aberto a oportunidades</span></p>
       <h1 id="title">Cauã Vitor</h1>
       <p data-en="Applied AI &amp; NLP" class="role">IA aplicada e NLP</p>
-      <p data-en="AI fellow at UFRN and MPRN. I build search tools and evaluate language models." class="deck">Bolsista de IA na UFRN e no MPRN. Crio ferramentas de busca e avalio modelos de linguagem.</p>
+      <p data-en="AI fellow at UFRN and MPRN. I build search tools and evaluate language models." class="deck">Bolsista de IA na UFRN e no MPRN. Desenvolvo sistemas de busca e avalio modelos de linguagem.</p>
       <div class="actions">
         <a class="btn primary" href="#projetos"><span data-en="View projects">Ver projetos</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg></a>
         <a class="social" href="https://github.com/takaokensei/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
@@ -122,7 +127,7 @@
     <div class="row">
       <h2 id="work-title"><span class="long" data-en="Selected projects">Projetos selecionados</span><span class="short" data-en="Projects">Projetos</span></h2>
       <div class="controls">
-        <button type="button" id="grid" aria-controls="track" aria-pressed="false"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layout-grid"/></svg><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-columns-3"/></svg><span data-en="View all" class="list-mode">Ver todos</span><span data-en="Carousel" class="grid-mode">Carrossel</span></button>
+        <button type="button" id="grid" aria-controls="track" aria-pressed="false"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layout-grid"/></svg><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-columns-3"/></svg><span data-en="View all" class="list-mode">Ver todos</span><span data-en="Carousel" class="grid-mode">Carrossel</span><span class="compact-mode" data-en="See less">Ver menos</span></button>
         <div id="arrows">
           <button class="round" type="button" aria-controls="track" aria-label="Projetos anteriores" data-label-en="Previous projects" id="prev" disabled><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-left"/></svg></button>
           <button class="round" type="button" aria-controls="track" aria-label="Próximos projetos" data-label-en="Next projects" id="next"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chevron-right"/></svg></button>
@@ -134,71 +139,76 @@
           <a class="poster" aria-describedby="summary-jurix" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
             <span data-en="Legal search" class="category">Busca jurídica</span>
             <h3>Jurix</h3>
-            <p id="summary-jurix" data-en="Search Natal’s laws with PDF citations.">Busca nas leis de Natal com fonte no PDF.</p>
-            <img width="560" height="212" alt="" src="./assets/jurix.svg?v=5" decoding="async" >
-            <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+            <p id="summary-jurix" data-en="Which passage of the law supports an answer?">Onde está o trecho da lei que sustenta uma resposta?</p>
+            <img width="560" height="212" alt="" src="./assets/jurix.svg?v=6" decoding="async" >
+            <span class="card-action"><span data-en="Search the law">Pesquisar na lei</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
-            <h3 data-en="Research at UFRN">Pesquisa na UFRN</h3>
-            <p data-en="For my undergraduate research, I built a prototype to search Natal’s municipal legislation, compare versions and open the cited article in the original PDF.">Na iniciação científica, desenvolvi um protótipo para pesquisar a legislação municipal de Natal, comparar versões e abrir o artigo citado no PDF original.</p>
-            <div class="proof legal">
-              <small data-en="Recorded example">Exemplo documentado</small>
-              <div class="query"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span data-en="Where is Art. 260 of LC 258/2024?">Onde está o art. 260 da LC 258/2024?</span></div>
-              <details>
-                <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Check source">Conferir fonte</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
-                <div class="trace">
-                  <strong data-en="Supplementary Law 258/2024">Lei Complementar nº 258/2024</strong>
-                  <span data-en="Art. 260 · PDF, page 60">Art. 260 · PDF, página 60</span>
-                  <p data-en="Local historical archive. The extraction is pending review.">Acervo histórico local. A extração aguarda revisão.</p>
-                  <a class="quiet" href="https://github.com/takaokensei/jurix/blob/HEAD/docs/archive/progress/NORMATIVE_IMPLEMENTATION_PROGRESS.md#L7649-L7650" target="_blank" rel="noopener noreferrer"><span data-en="View the test record">Ver registro do teste</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
-                </div>
-              </details>
+            <h3 data-en="Find a provision">Encontre um artigo</h3>
+            <p class="explain" data-en="Search a selection of passages from Natal’s Municipal Law 258/2024 by article number or term.">Busque por número ou termo em trechos da Lei Complementar 258/2024 de Natal.</p>
+
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="From search to prototype">Da busca ao protótipo</h3>
+              <p data-en="This sample uses keyword search in your browser. In my undergraduate research at UFRN, I built Jurix to compare versions of laws and check citations in the source PDF. I combined keyword and semantic retrieval in PostgreSQL with pgvector, reranked the passages and assessed whether each model’s answer was supported by its sources.">Nesta amostra, a busca por palavras roda no seu navegador. Na iniciação científica da UFRN, desenvolvi o Jurix para comparar versões de leis e verificar citações no PDF original. Combinei busca textual e semântica com PostgreSQL e pgvector, reordenei os trechos por relevância e avaliei se sustentavam a resposta de cada modelo.</p>
+              <ul class="tech"><li>RAG</li><li>PostgreSQL</li><li>pgvector</li><li>Django</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/jurix"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/jurix#quick-start"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/jurix/tree/db0f07774315c4d015e69b3da7f5159a68c1ff9d/src/tests"><span data-en="Tests">Testes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
             </div>
-            <h3 data-en="Hybrid retrieval">Busca híbrida</h3>
-            <p data-en="I combined keyword and semantic search using PostgreSQL and pgvector. I then reranked the passages by relevance and checked whether they supported the model’s answer.">Combinei palavras-chave e similaridade semântica com PostgreSQL e pgvector. Depois, reordenei os trechos por relevância e avaliei se as fontes sustentavam a resposta do modelo.</p>
-            <ul class="tech"><li>RAG</li><li>PostgreSQL</li><li>pgvector</li><li>Django</li></ul>
-            <a class="btn primary" href="https://github.com/takaokensei/jurix" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
           </template>
         </article>
         <article class="project newslens" id="newslens">
           <a class="poster" aria-describedby="summary-newslens" href="https://github.com/takaokensei/newslens-classifier" aria-label="Explorar NewsLens" data-label-en="Explore NewsLens" target="_blank" rel="noopener noreferrer">
             <span data-en="Text classification" class="category">Classificação de texto</span>
             <h3>NewsLens</h3>
-            <p id="summary-newslens" data-en="TF-IDF cut service startup time from 2.23 s to 0.08 s.">Com TF-IDF, o tempo de inicialização caiu de 2,23 s para 0,08 s.</p>
-            <img width="560" height="212" alt="" src="./assets/newslens-pt.svg?v=5" decoding="async" >
-            <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+            <p id="summary-newslens" data-en="How much extra time is higher accuracy worth?">Quanto tempo vale um ganho de acurácia?</p>
+            <img width="560" height="212" alt="" src="./assets/newslens-pt.svg?v=6" decoding="async" >
+            <span class="card-action"><span data-en="Compare models">Comparar modelos</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
-            <h3 data-en="315 articles, six categories">315 notícias, seis categorias</h3>
-            <p data-en="I compared BERT and TF-IDF using the same SVM classifier. I held out 20% of the articles to test the models on text they had not seen in training.">Comparei BERT e TF-IDF com o mesmo classificador SVM. Reservei 20% das notícias para testar os modelos com textos que eles não tinham visto durante o treino.</p>
-            <div class="proof comparison">
-              <div class="segments" role="group" aria-label="Métrica do NewsLens" data-label-en="NewsLens metric">
-                <button type="button" aria-pressed="true"><span data-en="Startup time">Inicialização</span></button>
-                <button type="button" aria-pressed="false"><span data-en="Accuracy">Acurácia</span></button>
-              </div>
-              <div class="readings" aria-live="polite" aria-atomic="true">
-                <div class="measure"><span>BERT</span><i aria-hidden="true"></i><strong>2,23 s</strong></div>
-                <div class="measure"><span>TF-IDF</span><i aria-hidden="true"></i><strong>0,08 s</strong></div>
-                <p class="finding"></p>
-              </div>
+            <h3 data-en="Which model meets the deadline?">Qual modelo cabe no prazo?</h3>
+            <p class="explain" data-en="Set a time limit for loading and the first prediction. Compare four recorded configurations.">Defina um limite para a carga e a primeira previsão. Compare quatro configurações já medidas.</p>
+
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="What I measured">O que eu medi</h3>
+              <p data-en="I classified 315 articles across six categories and held out 20% for testing. With SVM, accuracy changed from 100% for BERT to 96.8% for TF-IDF. Times are averages of five trials. By default, the test reuses BERT in memory after the first load. Per-article latency with precomputed vectors is a separate measurement.">Classifiquei 315 notícias em seis categorias e reservei 20% para o teste. Com SVM, a acurácia passou de 100% com BERT para 96,8% com TF-IDF. Os tempos são médias de cinco tentativas. O teste reutiliza o BERT em memória após a primeira carga, por padrão. A latência por notícia com vetores prontos é outra medição.</p>
+              <ul class="tech"><li>Python</li><li>BERT</li><li>scikit-learn</li><li>FastAPI</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newslens-classifier"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newslens-classifier#-quick_start"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newslens-classifier/tree/8e9d552814be8d05ef72a358001b997b7048915f/tests"><span data-en="Tests">Testes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/models/table_a_efficiency.csv"><span data-en="Data">Dados</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/src/benchmark.py"><span data-en="Benchmark">Medição</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a class="to-note" href="#nota-newslens"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Read research note">Ler nota técnica</span></a></div>
             </div>
-            <h3 data-en="Choosing a model">A escolha do modelo</h3>
-            <p data-en="TF-IDF favors a fast startup. BERT was more accurate on this test set. Measuring per-article latency would require a separate test.">O TF-IDF reduz a espera ao iniciar o serviço. O BERT acertou mais classificações neste teste. Para comparar o tempo por notícia, seria preciso medir a inferência separadamente.</p>
-            <ul class="tech"><li>Python</li><li>BERT</li><li>scikit-learn</li><li>FastAPI</li></ul>
-            <a class="btn primary" href="https://github.com/takaokensei/newslens-classifier" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+          </template>
+        </article>
+        <article class="project clustering" id="clustering">
+          <a class="poster" aria-describedby="summary-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
+            <span data-en="Unsupervised learning" class="category">Aprendizado não supervisionado</span>
+            <h3>NLP Clustering</h3>
+            <p id="summary-clustering" data-en="Does the best clustering method change with the texts?">O melhor método de agrupamento muda com os textos?</p>
+            <img width="560" height="212" alt="" src="./assets/clustering.svg?v=6" decoding="async">
+            <span class="card-action"><span data-en="Explore results">Explorar resultados</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
+          </a>
+          <template>
+            <h3 data-en="Compare the clusters">Compare os agrupamentos</h3>
+            <p class="explain" data-en="Switch datasets and metrics to explore 48 results across four representations and six algorithms.">Troque a base e a métrica para explorar 48 resultados de quatro representações e seis algoritmos.</p>
+
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="How I compared methods">Como fiz a comparação</h3>
+              <p data-en="I used the original labels to evaluate agreement between the clusters and known topics. Higher scores mean better agreement on that dataset. The illustration is conceptual. The table shows the measurements.">Usei os rótulos originais para avaliar a concordância entre os grupos descobertos e os temas conhecidos. Uma pontuação maior indica maior concordância nessa base. A ilustração é conceitual. A tabela mostra os resultados do experimento.</p>
+              <ul class="tech"><li>BGE-M3</li><li>K-Means</li><li>TF-IDF</li><li>Python</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/nlp-clustering-benchmark"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/nlp-clustering-benchmark#-execution"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/nlp-clustering-benchmark/blob/c6344bfca6c1828d633560d45bfee0d1c7a6fe03/results/tables/clustering_results.csv"><span data-en="Original table">Tabela original</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a class="to-note" href="#nota-clustering"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Read research note">Ler nota técnica</span></a></div>
+            </div>
           </template>
         </article>
         <article class="project newsgraph" id="newsgraph">
           <a class="poster" aria-describedby="summary-newsgraph" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
             <span data-en="Knowledge graphs" class="category">Grafos de conhecimento</span>
             <h3>NewsGraph</h3>
-            <p id="summary-newsgraph" data-en="907 nodes and 755 relationships across 319 news articles.">907 nós e 755 relações em 319 notícias.</p>
-            <img width="560" height="212" alt="" src="./assets/newsgraph.svg?v=5" decoding="async" >
-            <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+            <p id="summary-newsgraph" data-en="Which entities connect one article to another?">Que entidades ligam uma notícia a outra?</p>
+            <img width="560" height="212" alt="" src="./assets/newsgraph.svg?v=6" decoding="async" loading="lazy" >
+            <span class="card-action"><span data-en="Explore the graph">Explorar o grafo</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
-            <h3 data-en="Connections across stories">Conexões entre notícias</h3>
-            <p data-en="I ran Llama 3 locally to identify people, organizations and locations mentioned in news stories. I organized those entities in Neo4j to explore how they connect.">Usei o Llama 3 localmente para identificar pessoas, organizações e lugares citados nas notícias. No Neo4j, organizei essas entidades para explorar as relações entre elas.</p>
+            <h3 data-en="Shared entities">Entidades em comum</h3>
+            <p class="explain" data-en="Zoom into this sample to follow connections between people, places and organizations mentioned in news articles.">Amplie esta amostra para seguir as conexões entre pessoas, lugares e organizações citadas nas notícias.</p>
             <div class="proof network">
               <div class="map-actions">
                 <button type="button" class="fit" aria-label="Ajustar grafo à janela" data-label-en="Fit graph to window"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fit"/></svg><span data-en="Fit">Ajustar</span></button>
@@ -207,75 +217,112 @@
                 <button type="button" class="larger" aria-label="Ampliar grafo" data-label-en="Zoom in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
               </div>
               <div class="map" role="region" aria-label="Grafo de notícias" data-label-en="News graph" tabindex="0" aria-describedby="map-hint">
-                <img width="5640" height="4377" src="./assets/news-network.webp" alt="NewsGraph" draggable="false">
+                <img width="5640" height="4377" src="./assets/news-network.webp" alt="Entidades e conexões em uma amostra de notícias" draggable="false">
               </div>
               <p data-en="Zoom in and drag the graph or use the arrow keys." id="map-hint">Amplie e arraste o grafo ou use as setas do teclado.</p>
-              <a class="quiet" href="https://github.com/takaokensei/newsgraph/blob/master/images/knowledge_graph_tokyo.png" target="_blank" rel="noopener noreferrer"><span data-en="View the full graph">Abrir grafo completo</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+              <a class="quiet" href="https://github.com/takaokensei/newsgraph/blob/master/images/knowledge_graph_tokyo.png" target="_blank" rel="noopener noreferrer"><span data-en="Open the original image">Abrir imagem original</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
             </div>
-            <h3 data-en="907 nodes and 755 relationships">907 nós e 755 relações</h3>
-            <p data-en="I built a graph from 319 news articles. Readers can follow an entity’s connections to discover related stories.">A partir de 319 notícias, montei um grafo que permite seguir as conexões de uma entidade e localizar outros textos relacionados a ela.</p>
-            <p data-en="Each edge represents a link in the source material. The original reporting provides the context needed to interpret it." class="note">A relação registrada indica uma conexão nos textos analisados. O contexto de cada notícia ajuda a interpretá-la.</p>
-            <ul class="tech"><li>Llama 3</li><li>Neo4j</li><li>Python</li></ul>
-            <a class="btn primary" href="https://github.com/takaokensei/newsgraph" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
-          </template>
-        </article>
-        <article class="project clustering" id="clustering">
-          <a class="poster" aria-describedby="summary-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
-            <span data-en="Unsupervised learning" class="category">Aprendizado não supervisionado</span>
-            <h3>NLP Clustering</h3>
-            <p id="summary-clustering" data-en="BGE-M3 and K-Means grouped texts by topic with an ARI of 0.941.">BGE-M3 e K-Means agruparam textos por tema com ARI de 0,941.</p>
-            <img width="560" height="212" alt="" src="./assets/clustering.svg?v=5" decoding="async" loading="lazy">
-            <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
-          </a>
-          <template>
-            <h3 data-en="Four representations, six methods">Quatro representações, seis métodos</h3>
-            <p data-en="I compared representations of documents and algorithms for grouping them by topic. I used the original labels as a reference during evaluation.">Comparei formas de representar documentos e algoritmos para agrupá-los por tema. Usei os rótulos originais como referência na etapa de avaliação.</p>
-            <h3 data-en="Adjusted Rand index of 0.941">Índice de Rand ajustado de 0,941</h3>
-            <p data-en="On the Portuguese short-text dataset PT-6, BGE-M3 and K-Means achieved an ARI of 0.941 and normalized mutual information of 0.935.">Na base de textos curtos em português PT-6, a combinação de BGE-M3 e K-Means atingiu ARI de 0,941 e informação mútua normalizada de 0,935.</p>
-            <p data-en="ARI measures how closely clusters match the original topics, correcting for agreement by chance." class="note">O ARI mede a concordância entre os grupos descobertos e os temas originais, com ajuste para o acaso.</p>
-            <ul class="tech"><li>BGE-M3</li><li>K-Means</li><li>TF-IDF</li><li>Python</li></ul>
-            <a class="btn primary" href="https://github.com/takaokensei/nlp-clustering-benchmark" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="How to read the network">Como ler a rede</h3>
+              <p data-en="I built a graph with 907 nodes and 755 relationships. The image generator selects up to 150 relationships for display. Lines represent links extracted from the texts. Interpreting a link requires the article’s context.">Construí um grafo com 907 nós e 755 relações. O gerador da imagem seleciona até 150 relações para visualização. As linhas representam conexões extraídas dos textos. Para interpretar uma ligação, é preciso consultar o contexto da notícia.</p>
+              <ul class="tech"><li>Llama 3</li><li>Neo4j</li><li>Python</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newsgraph"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newsgraph#-installation"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newsgraph/blob/6ddecdd3bfc70fd0d3a235d1a3959d093cb168f9/Base_dados_textos_6_classes.csv"><span data-en="Dataset">Base de notícias</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/newsgraph/blob/6ddecdd3bfc70fd0d3a235d1a3959d093cb168f9/src/visualize.py"><span data-en="Graph generator">Gerador</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
+            </div>
           </template>
         </article>
         <article class="project verbaflow" id="verbaflow">
           <a class="poster" aria-describedby="summary-verbaflow" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
             <span data-en="Multi-agent systems" class="category">Sistemas multiagentes</span>
             <h3>VerbaFlow</h3>
-            <p id="summary-verbaflow" data-en="Three agents investigate the context of archival posts.">Três agentes investigam o contexto de textos antigos.</p>
-            <img width="560" height="212" alt="" src="./assets/verbaflow.svg?v=5" decoding="async" loading="lazy">
-            <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+            <p id="summary-verbaflow" data-en="How do three agents investigate a text’s context?">Como três agentes investigam o contexto de um texto?</p>
+            <img width="560" height="212" alt="" src="./assets/verbaflow.svg?v=6" decoding="async" loading="lazy">
+            <span class="card-action"><span data-en="Follow the steps">Seguir as etapas</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
-            <h3 data-en="From text to context">Do texto ao contexto</h3>
-            <p data-en="A 1990s forum post can refer to events or terms that have fallen out of use. I built a workflow to contextualize texts from the 20 Newsgroups collection.">Uma mensagem de um fórum dos anos 1990 pode depender de referências que já saíram de circulação. Criei um fluxo para contextualizar textos da coleção 20 Newsgroups.</p>
-            <h3 data-en="Three distinct tasks">Três tarefas distintas</h3>
-            <p data-en="I coordinated three agents in CrewAI. One classifies the text, one researches context on the web and the last one summarizes the findings.">Orquestrei três agentes em CrewAI. O primeiro classifica o texto, o segundo pesquisa o contexto na web e o terceiro sintetiza as informações.</p>
-            <p data-en="A Streamlit interface lets readers compare the predicted category with the original label and examine the summary." class="note">Na interface em Streamlit, o leitor compara a categoria prevista com o rótulo original e examina o resumo.</p>
-            <ul class="tech"><li>CrewAI</li><li>Streamlit</li><li>Python</li></ul>
-            <a class="btn primary" href="https://github.com/takaokensei/VerbaFlow" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+            <h3 data-en="From text to report">Do texto ao relatório</h3>
+            <p class="explain" data-en="Explore what each agent does and passes to the next one. This walkthrough shows the system design.">Explore a função de cada agente e o que ele entrega ao próximo. Este roteiro mostra a arquitetura.</p>
+
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="What I built">O que orquestrei</h3>
+              <p data-en="I coordinated the tasks with CrewAI and used Streamlit to show the prediction alongside the original label. Separate stages make it possible to check whether the report is grounded in the sources found. A full run needs language models and web search access.">Organizei as tarefas com CrewAI e usei Streamlit para mostrar a classificação ao lado do rótulo original. A separação em etapas permite conferir se o relatório final se apoia nas fontes encontradas. A execução completa requer modelos e acesso à busca na web.</p>
+              <ul class="tech"><li>CrewAI</li><li>Streamlit</li><li>Python</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow#quick-start"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow/blob/ad1b55d0d7a6c68ed67f1966410033fc2496f923/src/agents.py"><span data-en="Agents">Agentes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow/blob/ad1b55d0d7a6c68ed67f1966410033fc2496f923/src/tasks.py"><span data-en="Tasks">Tarefas</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
+            </div>
           </template>
         </article>
         <article class="project bostonnet" id="bostonnet">
           <a class="poster" aria-describedby="summary-bostonnet" href="https://github.com/takaokensei/ufrn-ele-neural-regression" aria-label="Explorar BostonNet" data-label-en="Explore BostonNet" target="_blank" rel="noopener noreferrer">
             <span data-en="Neural networks" class="category">Redes neurais</span>
             <h3>BostonNet</h3>
-            <p id="summary-bostonnet" data-en="The tuned network reduced mean squared error from 13.47 to 13.02.">O ajuste da rede reduziu o erro quadrático médio de 13,47 para 13,02.</p>
-            <img width="560" height="212" alt="" src="./assets/bostonnet.svg?v=5" decoding="async" loading="lazy">
-            <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
+            <p id="summary-bostonnet" data-en="Why do two records point in different directions?">Por que duas execuções apontam em direções diferentes?</p>
+            <img width="560" height="212" alt="" src="./assets/bostonnet.svg?v=6" decoding="async" loading="lazy">
+            <span class="card-action"><span data-en="Inspect the error">Investigar o erro</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
-            <h3 data-en="Neural network regression">Regressão com redes neurais</h3>
-            <p data-en="For this academic exercise, I trained neural networks in PyTorch and tuned their hyperparameters with Optuna. I compared models using five-fold cross-validation.">Neste exercício acadêmico, treinei redes neurais com PyTorch e usei Optuna para ajustar os hiperparâmetros. Comparei os modelos com validação cruzada em cinco partições.</p>
-            <h3 data-en="3.3% lower average error">Queda de 3,3% no erro médio</h3>
-            <p data-en="Mean squared error fell from 13.47 to 13.02. The tuned model also showed greater variation across the folds.">O erro quadrático médio caiu de 13,47 para 13,02. O modelo ajustado também apresentou mais variação entre as partições.</p>
-            <p data-en="I reported both the mean and the spread to show the trade-off between a lower error and consistency across folds." class="note">A média e a dispersão contam partes diferentes da história. Por isso, apresentei as duas na comparação.</p>
-            <ul class="tech"><li>PyTorch</li><li>Optuna</li><li>Python</li></ul>
-            <a class="btn primary" href="https://github.com/takaokensei/ufrn-ele-neural-regression" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+            <h3 data-en="Did tuning improve the network?">O ajuste melhorou a rede?</h3>
+            <p class="explain" data-en="Compare mean squared error in two experiment records. Lower is better.">Compare o erro quadrático médio nos dois registros do experimento. Quanto menor o valor, melhor.</p>
+
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="What the records can tell us">O limite dos registros</h3>
+              <p data-en="I compared a baseline network with one tuned using Bayesian optimization. The report and the saved notebook contain different means after tuning. Explaining the discrepancy would require reproducing each run’s data splits, seeds, settings and environment.">Comparei uma rede de referência e uma rede ajustada com otimização bayesiana. O relatório e o notebook preservaram médias diferentes após o ajuste. Para identificar a causa, seria preciso reproduzir as partições, as sementes, os parâmetros e o ambiente de cada execução.</p>
+              <ul class="tech"><li>PyTorch</li><li>Optuna</li><li>Python</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression#-installation"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression/blob/ca132b823a311089982c53e448f5f38ba5cc6b91/reports/relatorio_final.tex"><span data-en="Report">Relatório</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression/blob/ca132b823a311089982c53e448f5f38ba5cc6b91/notebooks/project_main.ipynb"><span data-en="Notebook">Notebook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
+            </div>
           </template>
         </article>
     </div>
     <div class="dots" aria-hidden="true"></div>
     <span role="status" id="range" class="sr"></span>
+  </section>
+  <section id="notas" class="wrap notes" aria-labelledby="notes-title">
+    <h2 id="notes-title" data-en="Research notes">Notas de pesquisa</h2>
+    <details class="essay" id="nota-clustering" data-project="clustering">
+  <summary><span class="essay-art" aria-hidden="true" data-en="0.9410 ≈ 0.9406">0,9410 ≈ 0,9406</span>
+    <span class="essay-tag" data-en="NLP Clustering · Evaluation">NLP Clustering · Avaliação</span>
+    <strong data-en="Does the best method change across datasets?">O melhor método muda com a base?</strong>
+    <span class="readtime" data-en="2 min read">2 min de leitura</span>
+  <span class="unfold"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></span></summary>
+  <div class="prose">
+    <p class="byline" data-en="Cauã Vitor · December 12, 2026">Cauã Vitor · 12 de dezembro de 2026</p>
+    <p data-en="On PT-6, two methods tied for first place when I rounded the scores to three decimal places. Both scored 0.941. A fourth decimal place broke the tie. Switching to a different collection of texts changed which method I would pick.">Na base PT-6, dois métodos dividiram o primeiro lugar quando arredondei os resultados para três casas decimais. Ambos marcaram 0,941. A quarta casa desfez o empate. Quando troquei de base, outra combinação assumiu a liderança.</p>
+    <h3 data-en="What I measured">O que eu medi</h3>
+    <p data-en="I paired four ways of representing text with six clustering algorithms. For each of the 24 combinations per dataset, I checked how closely the groups matched the original topics. The adjusted Rand index (ARI) measures that agreement while accounting for matches that could occur by chance.">Combinei quatro formas de representar textos com seis algoritmos de agrupamento. Para cada uma das 24 combinações por base, verifiquei quanto os grupos coincidiam com os temas originais. O índice de Rand ajustado (ARI) mede essa concordância e desconta o que se esperaria ao acaso.</p>
+    <p data-en="With BGE-M3 on PT-6, K-Means scored 0.9410 and a Gaussian mixture model (GMM) scored 0.9406. That gap is small enough that I would repeat the experiment with different random seeds before choosing between them.">Com BGE-M3 na PT-6, o K-Means atingiu 0,9410 e o modelo de mistura de gaussianas (GMM) chegou a 0,9406. A diferença é tão pequena que eu repetiria o experimento com outras sementes aleatórias antes de escolher entre os dois.</p>
+    <h3 data-en="What changed on 20NG6">O que mudou na 20NG6</h3>
+    <p data-en="On 20NG6, BGE-M3 with K-Means scored 0.3758. GTE with GMM led the field at 0.6379. The table shows a different ranking, but it cannot tell me how much of that change came from language, topic mix or other differences between the collections.">Na 20NG6, BGE-M3 com K-Means marcou 0,3758. GTE com GMM liderou com 0,6379. A tabela mostra a mudança na classificação, mas não permite isolar o efeito do idioma, da distribuição dos temas ou de outras diferenças entre as coleções.</p>
+    <p data-en="To check the ranking, filter the CSV by dataset, first for pt6 and then for 20ng6. Sort ari from highest to lowest before rounding. Read embedding and algorithm together to identify each pair.">Para conferir, filtre a coluna dataset do CSV por pt6 e depois por 20ng6. Ordene a coluna ari do maior para o menor antes de arredondar. Leia as colunas embedding e algorithm juntas para identificar cada combinação.</p>
+    <div class="refs"><a class="to-case" href="#clustering"><span data-en="Open experiment">Abrir experimento</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
+      <a href="https://github.com/takaokensei/nlp-clustering-benchmark/blob/c6344bfca6c1828d633560d45bfee0d1c7a6fe03/results/tables/clustering_results.csv" rel="noopener noreferrer" target="_blank" data-en="Compare all 48 results (CSV)">Comparar os 48 resultados (CSV)</a>
+    </div>
+  </div>
+</details>
+<details class="essay" id="nota-newslens" data-project="newslens">
+  <summary><span class="essay-art" aria-hidden="true" data-en="2.23 s → 0.08 s">2,23 s → 0,08 s</span>
+    <span class="essay-tag" data-en="NewsLens · Performance">NewsLens · Desempenho</span>
+    <strong data-en="What did those 2.23 seconds measure?">O que medi em 2,23 segundos?</strong>
+    <span class="readtime" data-en="2 min read">2 min de leitura</span>
+  <span class="unfold"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></span></summary>
+  <div class="prose">
+    <p class="byline" data-en="Cauã Vitor · December 12, 2026">Cauã Vitor · 12 de dezembro de 2026</p>
+    <p data-en="I tested two ways to represent news articles while keeping the same type of classifier, a support vector machine (SVM). BERT took 2.23 seconds on average to load and make a first prediction. TF-IDF took about 79 milliseconds. The key to reading those figures is what stayed in memory between runs.">Testei duas formas de representar notícias mantendo o mesmo tipo de classificador, uma máquina de vetores de suporte (SVM). Com BERT, a carga e a primeira previsão levaram em média 2,23 segundos. Com TF-IDF, levaram cerca de 79 milissegundos. Para interpretar esses tempos, importa saber o que ficou na memória entre as tentativas.</p>
+    <h3 data-en="Five runs, one cached model">Cinco tentativas e um modelo em cache</h3>
+    <p data-en="In each of five runs, the script loads the classifier, processes a sample sentence and predicts its category. With the default settings, it loads BERT on the first run and reuses it on the next four. It reads the TF-IDF vectorizer from disk every time.">Em cada uma das cinco tentativas, o programa carrega o classificador, processa uma frase de exemplo e prevê sua categoria. Na configuração padrão, ele carrega o BERT na primeira tentativa e o reutiliza nas quatro seguintes. Já o vetorizador TF-IDF é lido do disco a cada vez.</p>
+    <p data-en="That makes the average a poor estimate of how long a fresh server would take to start. The latency column answers a separate question. It times the classifier after the text has already been converted into vectors.">Essa média mistura tentativas com e sem cache. Para estimar o tempo de partida de um servidor, faltam medições separadas. A coluna de latência responde a outra pergunta. Ela mede a previsão do classificador quando os textos já foram convertidos em vetores.</p>
+    <h3 data-en="The accuracy trade-off">O custo em acurácia</h3>
+    <p data-en="In the CSV, select the two SVM rows and compare Cold Start (s) with Accuracy. TF-IDF took less time and scored 96.8% on the test set. BERT scored 100%. The gap was about 3.2 percentage points on this split.">No CSV, selecione as duas linhas com SVM e compare Cold Start (s) e Accuracy. O TF-IDF levou menos tempo e acertou 96,8% dos casos de teste. O BERT acertou 100%. A diferença foi de cerca de 3,2 pontos percentuais nessa divisão dos dados.</p>
+    <p data-en="Before choosing a model for a live service, I would measure startup in fresh processes and time complete requests separately, starting from raw text.">Para escolher um modelo para produção, eu mediria a inicialização em processos independentes e cronometraria separadamente cada requisição completa, desde a entrada do texto bruto.</p>
+    <div class="refs"><a class="to-case" href="#newslens"><span data-en="Open experiment">Abrir experimento</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
+      <a href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/models/table_a_efficiency.csv" rel="noopener noreferrer" target="_blank" data-en="Results (CSV)">Resultados (CSV)</a>
+      <a href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/src/benchmark.py#L75-L141" rel="noopener noreferrer" target="_blank" data-en="Timing and cache logic">Medição e cache</a>
+      <a href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/scripts/run_phase2.py#L87-L117" rel="noopener noreferrer" target="_blank" data-en="How the table was built">Geração da tabela</a>
+    </div>
+  </div>
+</details>
+
+
   </section>
   <section id="sobre" class="about wrap" aria-labelledby="about-title">
     <div class="portrait">
@@ -296,7 +343,7 @@
           <p data-en="I built Jurix to search Natal’s municipal laws. I evaluated whether retrieved passages supported the answers from local and cloud language models.">Criei o Jurix para pesquisar as leis de Natal. Avaliei se os trechos recuperados sustentavam as respostas de modelos de linguagem locais e em nuvem.</p>
         </div>
       </div>
-      <a class="quiet" href="http://lattes.cnpq.br/6248557957222073" target="_blank" rel="noopener noreferrer"><span data-en="View my Lattes CV">Ver currículo Lattes</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+      <a class="quiet" href="https://lattes.cnpq.br/6248557957222073" target="_blank" rel="noopener noreferrer"><span data-en="View my Lattes CV">Ver currículo Lattes</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </section>
   <section id="contato" class="wrap contact" aria-labelledby="contact-title">
@@ -308,6 +355,7 @@
     </div>
     <span id="notice" role="status"></span>
     <div class="contacts">
+      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf"><span data-en="Résumé PDF">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://www.linkedin.com/in/caua-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://github.com/takaokensei/" target="_blank" rel="noopener noreferrer">GitHub <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
     </div>
@@ -324,6 +372,7 @@
     <span id="case-number"></span>
     <button id="next-case" type="button" aria-label="Próximo projeto" data-label-en="Next project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></button>
     <a id="source-code" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+    <button id="case-lang" aria-label="Switch to English" data-label-en="Mudar para português" type="button"><span data-en="PT">EN</span></button>
     <button id="share" type="button" aria-label="Copiar link do projeto" data-label-en="Copy project link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></button>
     <form method="dialog"><button class="round" aria-label="Fechar" data-label-en="Close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></form>
   </div>

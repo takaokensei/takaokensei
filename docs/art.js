@@ -8,11 +8,22 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let frame=0,last=0,seconds=0,visible=true,size=0,dpr=1;
   let dx=0,dy=0,tx=0,ty=0,vx=0,vy=0;
+  // In the gallery the same strands pick out a passage, two paths or groups.
+  const emphasis=[0,0,0];
+  let focus=-1;
+  const featured=Array.from(document.querySelectorAll('.poster')).slice(0,3);
+  featured.forEach((poster,i)=>{
+    poster.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')focus=i;});
+    poster.addEventListener('focus',()=>{focus=i;});
+    const release=()=>{if(focus===i)focus=-1;};
+    poster.addEventListener('pointerleave',release);
+    poster.addEventListener('blur',release);
+  });
   const tau=Math.PI*2, {sin,cos}=Math;
   let segments=180, strands=116;
   const strip=new Float32Array(181*6);
   function draw(time) {
-    const night=dark.matches;
+    const mode=document.documentElement.dataset.theme,night=mode?mode==='dark':dark.matches;
     const w=canvas.width,h=canvas.height;
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,w,h);
@@ -90,6 +101,40 @@
       ctx.closePath();
       ctx.stroke();
     }
+    // All geometry uses the very same perspective projection as the ribbon.
+    const point=(k,u)=>{
+      const j=(k%segments)*6;
+      const f=1/(1-.12*(strip[j+2]+u*strip[j+5]));
+      return [(strip[j]+u*strip[j+3])*f,(strip[j+1]+u*strip[j+4])*f];
+    };
+    ctx.globalCompositeOperation='source-over';
+    ctx.lineCap='round';
+    ctx.strokeStyle=night?'#e2f7ff':'#2b5dc7';
+    ctx.fillStyle=night?'#fdf2ff':'#4b2288';
+    for(let m=0;m<3;m++){
+      if(emphasis[m]<.01)continue;
+      ctx.globalAlpha=emphasis[m]*.86;
+      if(m===2){
+        for(let group=0;group<3;group++){
+          for(let i=-2;i<=2;i++){
+            const k=Math.round(segments*(.17+group*.32+i*.012));
+            const [x,y]=point(k,.56*sin(i*2.3+time+group));
+            ctx.beginPath();ctx.arc(x,y,(i===0?3.2:2.15)*dpr/scale,0,tau);ctx.fill();
+          }
+        }
+      }else{
+        for(const u of m===0?[.1]:[-.86,.86]){
+          ctx.lineWidth=(m===0?3:1.45)*dpr/scale;
+          ctx.beginPath();
+          const start=Math.round(segments*(m===0?.52:.12));
+          for(let k=start;k<start+segments*(m===0?.15:.35);k++){
+            const [x,y]=point(k,u);
+            if(k===start)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+          }
+          ctx.stroke();
+        }
+      }
+    }
     ctx.globalAlpha=1;
     ctx.globalCompositeOperation='source-over';
   }
@@ -99,6 +144,7 @@
     const interval=1000/(segments===108 ? 30 : 60);
     if(now-last>=interval-1){
       const dt=Math.min((now-last)/1000,.05);
+      for(let m=0;m<3;m++)emphasis[m]+=((focus===m?1:0)-emphasis[m])*(1-Math.exp(-dt*16));
       seconds+=dt;
       last=now;
       // Damped, velocity-preserving follow. Use substeps for slow devices.
@@ -114,6 +160,7 @@
   }
   function run(){
     cancelAnimationFrame(frame);
+    if(!canMove())emphasis.fill(0);
     if(reduce.matches){seconds=0;dx=dy=vx=vy=tx=ty=0;}
     if(size && visible && !document.hidden && !document.querySelector('dialog[open]'))draw(seconds);
     if(canMove()){last=performance.now();frame=requestAnimationFrame(loop);}
