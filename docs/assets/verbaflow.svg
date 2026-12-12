@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="212" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
+  <title id="title">VerbaFlow</title>
+  <desc id="desc">Three cooperating agents exchange a document.</desc>
+  <defs>
+    <clipPath id="canvas"><rect width="560" height="212" rx="22"/></clipPath>
+    <linearGradient id="base" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0%" stop-color="#10121a"/><stop offset="50%" stop-color="#05060a"/><stop offset="100%" stop-color="#0c0e18"/></linearGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5" fx="0.5" fy="0.5"><stop offset="0%" stop-color="#c84fff" stop-opacity="0.34"/><stop offset="46%" stop-color="#c84fff" stop-opacity="0.17"/><stop offset="100%" stop-color="#c84fff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ffdbad"/><stop offset="50%" stop-color="#fb8057"/><stop offset="100%" stop-color="#e34563"/></linearGradient>
+  <linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7cfbe8"/><stop offset="50%" stop-color="#258bff"/><stop offset="100%" stop-color="#6649dd"/></linearGradient>
+  <linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e8a6ff"/><stop offset="50%" stop-color="#c454ff"/><stop offset="100%" stop-color="#7729eb"/></linearGradient>
+  <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#88aaff"/><stop offset="50%" stop-color="#ddadff"/><stop offset="100%" stop-color="#ffe1bc"/></linearGradient>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .unit {animation:up 5s ease-in-out infinite} .u1{animation-delay:-1.5s}.u2{animation-delay:-3s}
+      @keyframes up {0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
+    }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+  </style>
+  <g clip-path="url(#canvas)">
+    <path d="M104 95 Q193 44 280 104 T456 95 M104 106 Q193 160 280 106 T456 106" fill="none" stroke="url(#edge)" stroke-width="3"/><g transform="translate(117 112)"><g class="unit u0"><rect x="-56" y="-56" width="112" height="112" rx="35" fill="url(#a)" stroke="#ffffff88" stroke-width="2"/><rect x="-37" y="-22" width="74" height="45" rx="20" fill="#171229"/><path d="M-14 -5v10M14 -5v10" stroke="white" stroke-width="9" stroke-linecap="round"/><path d="M-20 -43H18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(280 96)"><g class="unit u1"><rect x="-56" y="-56" width="112" height="112" rx="35" fill="url(#b)" stroke="#ffffff88" stroke-width="2"/><rect x="-37" y="-22" width="74" height="45" rx="20" fill="#171229"/><path d="M-14 -5v10M14 -5v10" stroke="white" stroke-width="9" stroke-linecap="round"/><path d="M-20 -43H18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(443 112)"><g class="unit u2"><rect x="-56" y="-56" width="112" height="112" rx="35" fill="url(#c)" stroke="#ffffff88" stroke-width="2"/><rect x="-37" y="-22" width="74" height="45" rx="20" fill="#171229"/><path d="M-14 -5v10M14 -5v10" stroke="white" stroke-width="9" stroke-linecap="round"/><path d="M-20 -43H18" stroke="#fff" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/></g></g>
+  </g>
+</svg>
