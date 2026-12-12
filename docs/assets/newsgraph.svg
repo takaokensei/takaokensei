@@ -26,7 +26,7 @@
       .answer {animation: reveal 5.9s ease-in-out infinite}
       .answer.b {animation-delay:-1.9s}
       .answer.c {animation-delay:-3.8s}
-      @keyframes travel {0%{stroke-dashoffset:-16} 68%,100%{stroke-dashoffset:-90}}
+      @keyframes travel {0%{stroke-dashoffset:0;opacity:0} 12%,47%{opacity:1} 68%,100%{stroke-dashoffset:-100;opacity:0}}
       @keyframes reveal {0%,39%,75%,100%{transform:scale(1)} 55%{transform:scale(1.085)}}
     }
     @media (prefers-reduced-motion: reduce) { * { animation: none !important } }

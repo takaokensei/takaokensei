@@ -12,9 +12,9 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./style.css?v=3">
-  <script defer src="./app.js?v=3"></script>
-  <script defer src="./art.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=4">
+  <script defer src="./app.js?v=4"></script>
+  <script defer src="./art.js?v=4"></script>
   <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}</style></noscript>
 </head>
 <body>
@@ -61,6 +61,17 @@
   <path d="M12 19V5" /></symbol>
 <symbol viewBox="0 0 24 24" id="i-x"><path d="M18 6 6 18" />
   <path d="m6 6 12 12" /></symbol>
+<symbol viewBox="0 0 24 24" id="i-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-minus"><path d="M5 12h14"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-fit"><path d="M8 3H4a1 1 0 0 0-1 1v4m13-5h4a1 1 0 0 1 1 1v4m0 8v4a1 1 0 0 1-1 1h-4m-8 0H4a1 1 0 0 1-1-1v-4"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-search"><circle cx="11" cy="11" r="8" />
+  <path d="m21 21-4.3-4.3" /></symbol>
+<symbol viewBox="0 0 24 24" id="i-chevron-down"><path d="m6 9 6 6 6-6" /></symbol>
+<symbol viewBox="0 0 24 24" id="i-file-text"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+  <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></symbol>
 </defs></svg>
 <a class="skip" href="#conteudo"><span data-en="Skip to content">Pular para o conteúdo</span></a>
 <header class="topbar">
@@ -111,66 +122,99 @@
     </div>
     <div id="track">
         <article class="project jurix" id="jurix">
-          <a class="poster" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-jurix" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
             <span data-en="Legal search" class="category">Busca jurídica</span>
             <h3>Jurix</h3>
-            <p data-en="Search Natal’s laws with PDF citations.">Busca nas leis de Natal com fonte no PDF.</p>
+            <p id="summary-jurix" data-en="Search Natal’s laws with PDF citations.">Busca nas leis de Natal com fonte no PDF.</p>
             <img width="560" height="212" alt="" src="./assets/jurix.svg" decoding="async" >
             <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
           </a>
           <template>
             <h3 data-en="Research at UFRN">Pesquisa na UFRN</h3>
             <p data-en="For my undergraduate research, I built a prototype to search Natal’s municipal legislation, compare versions and open the cited article in the original PDF.">Na iniciação científica, desenvolvi um protótipo para pesquisar a legislação municipal de Natal, comparar versões e abrir o artigo citado no PDF original.</p>
+            <div class="proof legal">
+              <small data-en="Recorded example">Exemplo documentado</small>
+              <div class="query"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-search"/></svg><span data-en="Where is Art. 260 of LC 258/2024?">Onde está o art. 260 da LC 258/2024?</span></div>
+              <details>
+                <summary><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Check source">Conferir fonte</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></summary>
+                <div class="trace">
+                  <strong data-en="Supplementary Law 258/2024">Lei Complementar nº 258/2024</strong>
+                  <span data-en="Art. 260 · PDF, page 60">Art. 260 · PDF, página 60</span>
+                  <p data-en="Local historical archive. The extraction is pending review.">Acervo histórico local. A extração aguarda revisão.</p>
+                  <a class="quiet" href="https://github.com/takaokensei/jurix/blob/HEAD/docs/archive/progress/NORMATIVE_IMPLEMENTATION_PROGRESS.md#L7649-L7650" target="_blank" rel="noopener noreferrer"><span data-en="View the test record">Ver registro do teste</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+                </div>
+              </details>
+            </div>
             <h3 data-en="Hybrid retrieval">Busca híbrida</h3>
             <p data-en="I combined keyword and semantic search using PostgreSQL and pgvector. I then reranked the passages by relevance and checked whether they supported the model’s answer.">Combinei palavras-chave e similaridade semântica com PostgreSQL e pgvector. Depois, reordenei os trechos por relevância e avaliei se as fontes sustentavam a resposta do modelo.</p>
-            <p data-en="In a documented test, the prototype located Art. 260 of LC 258/2024 on page 60 of the archived PDF. The extraction is pending review." class="note">Em um teste, o Jurix localizou o art. 260 da LC 258/2024 na página 60 do PDF do acervo histórico. A extração aguarda revisão.</p>
-            <a class="quiet" href="https://github.com/takaokensei/jurix/blob/HEAD/docs/archive/progress/NORMATIVE_IMPLEMENTATION_PROGRESS.md#L7649-L7650" target="_blank" rel="noopener noreferrer"><span data-en="View the test record">Ver registro do teste</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
             <ul class="tech"><li>RAG</li><li>PostgreSQL</li><li>pgvector</li><li>Django</li></ul>
             <a class="btn primary" href="https://github.com/takaokensei/jurix" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
           </template>
         </article>
         <article class="project newslens" id="newslens">
-          <a class="poster" href="https://github.com/takaokensei/newslens-classifier" aria-label="Explorar NewsLens" data-label-en="Explore NewsLens" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-newslens" href="https://github.com/takaokensei/newslens-classifier" aria-label="Explorar NewsLens" data-label-en="Explore NewsLens" target="_blank" rel="noopener noreferrer">
             <span data-en="Text classification" class="category">Classificação de texto</span>
             <h3>NewsLens</h3>
-            <p data-en="TF-IDF cut service startup time from 2.23 s to 0.08 s.">Com TF-IDF, o tempo de inicialização caiu de 2,23 s para 0,08 s.</p>
+            <p id="summary-newslens" data-en="TF-IDF cut service startup time from 2.23 s to 0.08 s.">Com TF-IDF, o tempo de inicialização caiu de 2,23 s para 0,08 s.</p>
             <img width="560" height="212" alt="" src="./assets/newslens-pt.svg" decoding="async" >
             <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
           </a>
           <template>
             <h3 data-en="315 articles, six categories">315 notícias, seis categorias</h3>
             <p data-en="I compared BERT and TF-IDF using the same SVM classifier. I held out 20% of the articles to test the models on text they had not seen in training.">Comparei BERT e TF-IDF com o mesmo classificador SVM. Reservei 20% das notícias para testar os modelos com textos que eles não tinham visto durante o treino.</p>
-            <h3 data-en="From 2.23 s to 0.08 s">De 2,23 s para 0,08 s</h3>
-            <p data-en="With TF-IDF, the service started almost 28 times faster. Test accuracy went from 100% to 96.8%, a drop of 3.2 percentage points.">Com TF-IDF, o serviço iniciou quase 28 vezes mais rápido. A acurácia no teste passou de 100% para 96,8%, uma queda de 3,2 pontos percentuais.</p>
-            <p data-en="These figures measure startup time. Classifying individual articles is a separate step." class="note">Os tempos medem a inicialização do serviço. A classificação de cada notícia é uma etapa separada.</p>
+            <div class="proof comparison">
+              <div class="segments" role="group" aria-label="Métrica do NewsLens" data-label-en="NewsLens metric">
+                <button type="button" aria-pressed="true"><span data-en="Startup time">Inicialização</span></button>
+                <button type="button" aria-pressed="false"><span data-en="Accuracy">Acurácia</span></button>
+              </div>
+              <div class="readings" aria-live="polite" aria-atomic="true">
+                <div class="measure"><span>BERT</span><i aria-hidden="true"></i><strong>2,23 s</strong></div>
+                <div class="measure"><span>TF-IDF</span><i aria-hidden="true"></i><strong>0,08 s</strong></div>
+                <p class="finding"></p>
+              </div>
+            </div>
+            <h3 data-en="Choosing a model">A escolha do modelo</h3>
+            <p data-en="TF-IDF favors a fast startup. BERT was more accurate on this test set. Measuring per-article latency would require a separate test.">O TF-IDF reduz a espera ao iniciar o serviço. O BERT acertou mais classificações neste teste. Para comparar o tempo por notícia, seria preciso medir a inferência separadamente.</p>
             <ul class="tech"><li>Python</li><li>BERT</li><li>scikit-learn</li><li>FastAPI</li></ul>
             <a class="btn primary" href="https://github.com/takaokensei/newslens-classifier" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
           </template>
         </article>
         <article class="project newsgraph" id="newsgraph">
-          <a class="poster" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-newsgraph" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
             <span data-en="Knowledge graphs" class="category">Grafos de conhecimento</span>
             <h3>NewsGraph</h3>
-            <p data-en="907 nodes and 755 relationships across 319 news articles.">907 nós e 755 relações em 319 notícias.</p>
+            <p id="summary-newsgraph" data-en="907 nodes and 755 relationships across 319 news articles.">907 nós e 755 relações em 319 notícias.</p>
             <img width="560" height="212" alt="" src="./assets/newsgraph.svg" decoding="async" >
             <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
           </a>
           <template>
             <h3 data-en="Connections across stories">Conexões entre notícias</h3>
             <p data-en="I ran Llama 3 locally to identify people, organizations and locations mentioned in news stories. I organized those entities in Neo4j to explore how they connect.">Usei o Llama 3 localmente para identificar pessoas, organizações e lugares citados nas notícias. No Neo4j, organizei essas entidades para explorar as relações entre elas.</p>
+            <div class="proof network">
+              <div class="map-actions">
+                <button type="button" class="fit" aria-label="Ajustar grafo à janela" data-label-en="Fit graph to window"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-fit"/></svg><span data-en="Fit">Ajustar</span></button>
+                <button type="button" class="smaller" aria-label="Reduzir grafo" data-label-en="Zoom out"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+                <output>1×</output>
+                <button type="button" class="larger" aria-label="Ampliar grafo" data-label-en="Zoom in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></button>
+              </div>
+              <div class="map" role="region" aria-label="Grafo de notícias" data-label-en="News graph" tabindex="0" aria-describedby="map-hint">
+                <img width="5640" height="4377" src="./assets/news-network.webp" alt="NewsGraph" draggable="false">
+              </div>
+              <p data-en="Zoom in and drag the graph or use the arrow keys." id="map-hint">Amplie e arraste o grafo ou use as setas do teclado.</p>
+              <a class="quiet" href="https://github.com/takaokensei/newsgraph/blob/master/images/knowledge_graph_tokyo.png" target="_blank" rel="noopener noreferrer"><span data-en="View the full graph">Abrir grafo completo</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
+            </div>
             <h3 data-en="907 nodes and 755 relationships">907 nós e 755 relações</h3>
             <p data-en="I built a graph from 319 news articles. Readers can follow an entity’s connections to discover related stories.">A partir de 319 notícias, montei um grafo que permite seguir as conexões de uma entidade e localizar outros textos relacionados a ela.</p>
             <p data-en="Each edge represents a link in the source material. The original reporting provides the context needed to interpret it." class="note">A relação registrada indica uma conexão nos textos analisados. O contexto de cada notícia ajuda a interpretá-la.</p>
-            <a class="quiet" href="https://github.com/takaokensei/newsgraph/blob/master/images/knowledge_graph_tokyo.png" target="_blank" rel="noopener noreferrer"><span data-en="View the full graph">Abrir grafo completo</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
             <ul class="tech"><li>Llama 3</li><li>Neo4j</li><li>Python</li></ul>
             <a class="btn primary" href="https://github.com/takaokensei/newsgraph" target="_blank" rel="noopener noreferrer"><span data-en="View code on GitHub">Ver código no GitHub</span> <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
           </template>
         </article>
         <article class="project clustering" id="clustering">
-          <a class="poster" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
             <span data-en="Unsupervised learning" class="category">Aprendizado não supervisionado</span>
             <h3>NLP Clustering</h3>
-            <p data-en="BGE-M3 and K-Means grouped texts by topic with an ARI of 0.941.">BGE-M3 e K-Means agruparam textos por tema com ARI de 0,941.</p>
+            <p id="summary-clustering" data-en="BGE-M3 and K-Means grouped texts by topic with an ARI of 0.941.">BGE-M3 e K-Means agruparam textos por tema com ARI de 0,941.</p>
             <img width="560" height="212" alt="" src="./assets/clustering.svg" decoding="async" loading="lazy">
             <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
           </a>
@@ -185,10 +229,10 @@
           </template>
         </article>
         <article class="project verbaflow" id="verbaflow">
-          <a class="poster" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-verbaflow" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
             <span data-en="Multi-agent systems" class="category">Sistemas multiagentes</span>
             <h3>VerbaFlow</h3>
-            <p data-en="Three agents investigate the context of archival posts.">Três agentes investigam o contexto de textos antigos.</p>
+            <p id="summary-verbaflow" data-en="Three agents investigate the context of archival posts.">Três agentes investigam o contexto de textos antigos.</p>
             <img width="560" height="212" alt="" src="./assets/verbaflow.svg" decoding="async" loading="lazy">
             <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
           </a>
@@ -203,10 +247,10 @@
           </template>
         </article>
         <article class="project bostonnet" id="bostonnet">
-          <a class="poster" href="https://github.com/takaokensei/ufrn-ele-neural-regression" aria-label="Explorar BostonNet" data-label-en="Explore BostonNet" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-bostonnet" href="https://github.com/takaokensei/ufrn-ele-neural-regression" aria-label="Explorar BostonNet" data-label-en="Explore BostonNet" target="_blank" rel="noopener noreferrer">
             <span data-en="Neural networks" class="category">Redes neurais</span>
             <h3>BostonNet</h3>
-            <p data-en="The tuned network reduced mean squared error from 13.47 to 13.02.">O ajuste da rede reduziu o erro quadrático médio de 13,47 para 13,02.</p>
+            <p id="summary-bostonnet" data-en="The tuned network reduced mean squared error from 13.47 to 13.02.">O ajuste da rede reduziu o erro quadrático médio de 13,47 para 13,02.</p>
             <img width="560" height="212" alt="" src="./assets/bostonnet.svg" decoding="async" loading="lazy">
             <span class="expand"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></span>
           </a>
@@ -222,6 +266,7 @@
         </article>
     </div>
     <div class="dots" aria-hidden="true"></div>
+    <span role="status" id="range" class="sr"></span>
   </section>
   <section id="sobre" class="about wrap" aria-labelledby="about-title">
     <div class="portrait">
@@ -230,7 +275,18 @@
     <div class="bio">
       <h2 data-en="About me" id="about-title">Sobre mim</h2>
       <p data-en="I’m Cauã Vitor Figueredo Silva, an Electrical Engineering student at the Federal University of Rio Grande do Norte in Natal, Brazil.">Sou Cauã Vitor Figueredo Silva, estudante de Engenharia Elétrica na Universidade Federal do Rio Grande do Norte, em Natal.</p>
-      <p data-en="As an undergraduate researcher, I developed Jurix to search Natal’s municipal legislation. Today I’m an AI fellow on a joint project with UFRN, MPRN and FUNPEC. I contribute to a Python API built with FastAPI and a Streamlit chat interface for document analysis.">Na iniciação científica, criei o Jurix para pesquisar a legislação municipal de Natal. Hoje sou bolsista de graduação no projeto de IA da UFRN com o MPRN e a FUNPEC. Contribuo para uma API em Python com FastAPI e uma interface de chat em Streamlit para análise de documentos.</p>
+      <div class="experience">
+        <div>
+          <h3 data-en="Undergraduate AI fellow">Bolsista de inteligência artificial</h3>
+          <span>UFRN · MPRN · FUNPEC</span>
+          <p data-en="I ranked first in the fellowship selection. On the AI team, I develop a Python API with FastAPI and a Streamlit chat interface for legal document analysis.">Fiquei em 1º lugar na seleção para a bolsa. Na equipe de IA, desenvolvo uma API em Python com FastAPI e uma interface de chat em Streamlit para analisar documentos jurídicos.</p>
+        </div>
+        <div>
+          <h3 data-en="Undergraduate research">Iniciação científica</h3>
+          <span>PIBIC · UFRN</span>
+          <p data-en="I built Jurix to search Natal’s municipal laws. I evaluated whether retrieved passages supported the answers from local and cloud language models.">Criei o Jurix para pesquisar as leis de Natal. Avaliei se os trechos recuperados sustentavam as respostas de modelos de linguagem locais e em nuvem.</p>
+        </div>
+      </div>
       <a class="quiet" href="http://lattes.cnpq.br/6248557957222073" target="_blank" rel="noopener noreferrer"><span data-en="View my Lattes CV">Ver currículo Lattes</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </section>
@@ -253,9 +309,22 @@
   <a href="#inicio"><span data-en="Back to top">Voltar ao início</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up"/></svg></a>
 </footer>
 <dialog aria-labelledby="case-title">
-  <form method="dialog"><button class="round" aria-label="Fechar" data-label-en="Close" autofocus><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></form>
-  <div class="case-art"><img src="./assets/jurix.svg" width="560" height="212" alt=""></div>
-  <div class="case-body"><h2 id="case-title"></h2><div id="case-copy"></div></div>
+  <div class="case-bar">
+    <button id="back-case" type="button" aria-label="Projeto anterior" data-label-en="Previous project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-left"/></svg></button>
+    <span id="case-number"></span>
+    <button id="next-case" type="button" aria-label="Próximo projeto" data-label-en="Next project"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></button>
+    <a id="source-code" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-github"/></svg><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+    <button id="share" type="button" aria-label="Copiar link do projeto" data-label-en="Copy project link"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-link"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></button>
+    <form method="dialog"><button class="round" aria-label="Fechar" data-label-en="Close" autofocus><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-x"/></svg></button></form>
+  </div>
+  <div id="link-status" role="status"></div>
+  <div class="case-panel">
+    <div class="case-art">
+      <div><span class="category"></span><h2 id="case-title" aria-live="polite"></h2></div>
+      <div class="case-visual"><img width="560" height="212" alt=""></div>
+    </div>
+    <div id="case-copy" class="case-body"></div>
+  </div>
 </dialog>
 </body>
 </html>
