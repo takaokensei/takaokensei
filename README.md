@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="100%" src="./assets/profile.svg" alt="Cauã Vitor Figueredo Silva — takaokensei | Applied AI, Machine Learning and NLP" />
+  <a href="https://takaokensei.github.io/takaokensei/?lang=en"><img width="100%" src="./assets/profile.svg" alt="Cauã Vitor Figueredo Silva — Applied AI, Machine Learning and NLP | Open portfolio" /></a>
   <br/><br/>
   <a href="https://www.linkedin.com/in/caua-vitor/"><img src="./assets/linkedin.svg" alt="LinkedIn" /></a>
   <a href="mailto:cauavitorfigueredo@gmail.com"><img src="./assets/email.svg" alt="Email" /></a>
@@ -8,7 +8,8 @@
 
 <p align="center">
   <strong>Open to internships and junior roles in applied AI, machine learning and NLP research.</strong><br/>
-  Remote in Brazil · Hybrid or on-site in Natal, RN
+  Remote in Brazil · Hybrid or on-site in Natal, RN<br/>
+  <strong><a href="https://takaokensei.github.io/takaokensei/?lang=en">Explore my portfolio ↗</a></strong>
 </p>
 
 I study Electrical Engineering at **UFRN** and hold an undergraduate AI fellowship on a joint project with **MPRN** and **FUNPEC**. Our team builds tools for analyzing legal documents. I work on the Python API (FastAPI) and the chat interface (Streamlit).
