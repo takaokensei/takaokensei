@@ -1,5 +1,5 @@
 <div align="center">
-  <a href="https://takaokensei.github.io/takaokensei/?lang=en"><img width="100%" src="./assets/profile.svg" alt="Cauã Vitor Figueredo Silva — Applied AI, Machine Learning and NLP | Open portfolio" /></a>
+  <a href="https://takaokensei.github.io/takaokensei/?lang=en"><img width="100%" src="./assets/profile.svg" alt="Cauã Vitor — Applied AI, Machine Learning and NLP | Open portfolio" /></a>
   <br/><br/>
   <a href="https://www.linkedin.com/in/caua-vitor/"><img src="./assets/linkedin.svg" alt="LinkedIn" /></a>
   <a href="mailto:cauavitorfigueredo@gmail.com"><img src="./assets/email.svg" alt="Email" /></a>
@@ -25,7 +25,7 @@ My research focuses on **retrieval-augmented generation (RAG)** and **LLM evalua
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/jurix">Jurix</a></strong> · Legal search
       <p>For my <b>PIBIC research at UFRN</b>, I built a tool to find which laws applied in Natal on a given date and verify citations in the original PDFs.</p>
-      <sub>RAG · PostgreSQL · pgvector</sub>
+      <sub>RAG · PostgreSQL · pgvector</sub><p><a href="https://takaokensei.github.io/takaokensei/?lang=en#jurix">Try the legal search demo</a></p>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/takaokensei/newslens-classifier"><img width="100%" src="./assets/newslens.svg" alt="Loading and first prediction times for BERT and TF-IDF" /></a>
@@ -68,12 +68,14 @@ Selected public contributions to AI and data tooling. Links show the latest revi
 
 | Project | Contribution | Status |
 |---|---|---|
-| [Pydantic AI #19196](https://github.com/pydantic/pydantic-ai/pull/19196) | Proposed cancellation handling for background session scans, with a regression test | Draft |
-| [TanStack AI #2598](https://github.com/TanStack/ai/pull/2598) | Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests | Open |
-| [OSEL #108](https://github.com/orridian/osel/pull/108) | Proposed CSV export of per-example evaluation scores, with CLI tests | Open |
+| [Pydantic AI #19196](https://github.com/pydantic/pydantic-ai/pull/19196) · [Diff and tests](https://github.com/pydantic/pydantic-ai/pull/19196/files) | Proposed cancellation handling for background session scans, with a regression test | Draft |
+| [TanStack AI #2598](https://github.com/TanStack/ai/pull/2598) · [Diff and tests](https://github.com/TanStack/ai/pull/2598/files) | Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests | Open |
+| [OSEL #108](https://github.com/orridian/osel/pull/108) · [Diff and tests](https://github.com/orridian/osel/pull/108/files) | Proposed CSV export of per-example evaluation scores, with CLI tests | Open |
 | [Apple Design Skill #14](https://github.com/dickwu/apple-design-skill/pull/14) | Added web design tokens and automated contrast checks | Merged |
 
-## Technologies
+<details>
+<summary><b>Technologies</b></summary>
+
 
 <p align="center">
   <b>AI &amp; data</b><br/>
@@ -105,7 +107,11 @@ Selected public contributions to AI and data tooling. Links show the latest revi
   <img alt="Git" src="https://img.shields.io/badge/Git-B73821?style=flat-square&logo=git&logoColor=white" />
 </p>
 
-## GitHub activity
+</details>
+
+<details>
+<summary><b>GitHub activity</b></summary>
+
 
 <div align="center">
   <img width="335" src="https://readme-stats-mocha-xi.vercel.app/api?username=takaokensei&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0C1629&title_color=80DEEB&icon_color=80DEEB&text_color=D4E2FA&include_all_commits=true&count_private=true&border_radius=13&disable_animations=true&hide_rank=true&custom_title=GitHub%20activity&v=2" alt="GitHub activity for takaokensei" />
@@ -132,6 +138,7 @@ Selected public contributions to AI and data tooling. Links show the latest revi
 <sub>31 public + private repositories (forks excluded) · generated and vendored files ignored · updated 2026-12-07 (UTC)</sub>
 <!--LOC:END-->
 
+</details>
 </details>
 
 ---

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1080" height="296" viewBox="0 0 1080 296" role="img" aria-labelledby="title desc">
-  <title id="title">Cauã Vitor Figueredo Silva</title>
+  <title id="title">Cauã Vitor</title>
   <desc id="desc">Applied AI, Machine Learning and NLP. Luminous ribbons move around a common center.</desc>
   <defs>
     <clipPath id="canvas"><rect width="1080" height="296" rx="30"/></clipPath>
@@ -121,7 +121,7 @@
       </g>
     </g>
     <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
-      <text x="55" y="140" font-weight="700" font-size="48" letter-spacing="-1.7" fill="#f5f5f7">Cauã Vitor Figueredo Silva</text>
+      <text x="55" y="140" font-weight="700" font-size="48" letter-spacing="-1.7" fill="#f5f5f7">Cauã Vitor</text>
       <text x="58" y="194" font-weight="500" font-size="27" letter-spacing="-.5" fill="url(#label)">Applied AI · Machine Learning · NLP</text>
     </g>
   </g>
