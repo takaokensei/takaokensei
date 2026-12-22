@@ -13,11 +13,11 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=8">
+  <link rel="stylesheet" href="./style.css?v=10">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
   <link rel="stylesheet" href="./lab.css?v=6">
   <script defer src="./lab.js?v=8"></script>
-  <script defer src="./app.js?v=9"></script>
+  <script defer src="./app.js?v=10"></script>
   <script defer src="./art.js?v=6"></script>
   <script defer src="./glass.js?v=6"></script>
   <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.card-action{display:none}</style></noscript>
@@ -77,6 +77,7 @@
   <path d="M10 9H8" />
   <path d="M16 13H8" />
   <path d="M16 17H8" /></symbol>
+<symbol viewBox="0 0 24 24" id="i-pull-request"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12 0v-3a6 6 0 0 0-6-6h-2m3-3-3 3 3 3"/></symbol>
 </defs></svg>
 <a class="skip" href="#conteudo"><span data-en="Skip to content">Pular para o conteúdo</span></a>
 <header class="topbar">
@@ -94,6 +95,7 @@
       <span class="selection" aria-hidden="true"></span>
       <a href="#inicio" aria-current="location"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-en="Home">Início</span></a>
       <a href="#projetos" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg><span data-en="Projects">Projetos</span></a>
+      <a href="#opensource" aria-label="Open Source"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pull-request"/></svg><span class="oss-nav-long">Open Source</span><span class="oss-nav-short" aria-hidden="true">OSS</span></a>
       <a href="#notas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Notes">Notas</span></a>
       <a href="#sobre" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user-round"/></svg><span data-en="About">Sobre</span></a>
       <a href="#contato" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><span data-en="Contact">Contato</span></a>
@@ -255,6 +257,38 @@
     </div>
     <div class="dots" aria-hidden="true"></div>
     <span role="status" id="range" class="sr"></span>
+  </section>
+  <section id="opensource" class="wrap oss" aria-labelledby="oss-title">
+    <div class="oss-heading">
+      <p class="oss-kicker" data-en="Public contributions">Contribuições públicas</p>
+      <h2 id="oss-title">Open Source</h2>
+      <p data-en="Selected pull requests to AI and data tools, with the proposed change and review status.">Pull requests selecionados para ferramentas de IA e dados, com a mudança proposta e o status da revisão.</p>
+    </div>
+    <div class="oss-grid">
+      <article class="oss-card">
+        <div class="oss-meta"><span data-en="Python · Agents">Python · Agentes</span><span class="oss-status" data-en="Draft">Rascunho</span></div>
+        <h3>Pydantic AI</h3>
+        <p data-en="Proposed letting cancelled searches return while session scans finish in the background, with a regression test.">Propus que buscas canceladas retornem sem aguardar a leitura das sessões, com teste de regressão.</p>
+        <a class="oss-link" href="https://github.com/pydantic/pydantic-ai/pull/19196" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #19196 do Pydantic AI" data-label-en="View Pydantic AI PR #19196"><span data-en="View PR #19196">Ver PR #19196</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="oss-card">
+        <div class="oss-meta"><span>TypeScript · AI SDK</span><span class="oss-status" data-en="Open">Aberto</span></div>
+        <h3>TanStack AI</h3>
+        <p data-en="Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests.">Propus corrigir lotes de chamadas de ferramentas na reprodução de conversas, com testes unitários e de ponta a ponta.</p>
+        <a class="oss-link" href="https://github.com/TanStack/ai/pull/2598" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #2598 do TanStack AI" data-label-en="View TanStack AI PR #2598"><span data-en="View PR #2598">Ver PR #2598</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="oss-card">
+        <div class="oss-meta"><span data-en="Python · Evaluation">Python · Avaliação</span><span class="oss-status" data-en="Open">Aberto</span></div>
+        <h3>OSEL</h3>
+        <p data-en="Proposed CSV export of per-example evaluation scores, with CLI tests.">Propus exportar pontuações de avaliação por exemplo em CSV, com testes da interface de linha de comando.</p>
+        <a class="oss-link" href="https://github.com/orridian/osel/pull/108" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #108 do OSEL" data-label-en="View OSEL PR #108"><span data-en="View PR #108">Ver PR #108</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+    </div>
+    <article class="oss-merged">
+      <div class="oss-merged-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></div>
+      <div><span class="oss-status merged" data-en="Merged">Integrado</span><h3>Apple Design Skill</h3><p data-en="Web design tokens and automated contrast checks.">Tokens de design web e verificações automáticas de contraste.</p></div>
+      <a class="oss-link" href="https://github.com/dickwu/apple-design-skill/pull/14" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #14 do Apple Design Skill" data-label-en="View Apple Design Skill PR #14"><span data-en="View PR #14">Ver PR #14</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+    </article>
   </section>
   <section id="notas" class="wrap notes" aria-labelledby="notes-title">
     <h2 id="notes-title" data-en="Research notes">Notas de pesquisa</h2>

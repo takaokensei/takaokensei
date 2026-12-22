@@ -62,6 +62,17 @@ My research focuses on **retrieval-augmented generation (RAG)** and **LLM evalua
 
 </details>
 
+## Open source
+
+Selected public contributions to AI and data tooling. Links show the latest review status.
+
+| Project | Contribution | Status |
+|---|---|---|
+| [Pydantic AI #19196](https://github.com/pydantic/pydantic-ai/pull/19196) | Proposed cancellation handling for background session scans, with a regression test | Draft |
+| [TanStack AI #2598](https://github.com/TanStack/ai/pull/2598) | Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests | Open |
+| [OSEL #108](https://github.com/orridian/osel/pull/108) | Proposed CSV export of per-example evaluation scores, with CLI tests | Open |
+| [Apple Design Skill #14](https://github.com/dickwu/apple-design-skill/pull/14) | Added web design tokens and automated contrast checks | Merged |
+
 ## Technologies
 
 <p align="center">
