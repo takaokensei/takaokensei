@@ -13,11 +13,11 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=8">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
   <link rel="stylesheet" href="./lab.css?v=6">
-  <script defer src="./lab.js?v=6"></script>
-  <script defer src="./app.js?v=7"></script>
+  <script defer src="./lab.js?v=8"></script>
+  <script defer src="./app.js?v=8"></script>
   <script defer src="./art.js?v=6"></script>
   <script defer src="./glass.js?v=6"></script>
   <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.card-action{display:none}</style></noscript>
@@ -249,27 +249,6 @@
               <p data-en="I coordinated the tasks with CrewAI and used Streamlit to show the prediction alongside the original label. Separate stages make it possible to check whether the report is grounded in the sources found. A full run needs language models and web search access.">Organizei as tarefas com CrewAI e usei Streamlit para mostrar a classificação ao lado do rótulo original. A separação em etapas permite conferir se o relatório final se apoia nas fontes encontradas. A execução completa requer modelos e acesso à busca na web.</p>
               <ul class="tech"><li>CrewAI</li><li>Streamlit</li><li>Python</li></ul>
               <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow#quick-start"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow/blob/ad1b55d0d7a6c68ed67f1966410033fc2496f923/src/agents.py"><span data-en="Agents">Agentes</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/VerbaFlow/blob/ad1b55d0d7a6c68ed67f1966410033fc2496f923/src/tasks.py"><span data-en="Tasks">Tarefas</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
-            </div>
-          </template>
-        </article>
-        <article class="project bostonnet" id="bostonnet">
-          <a class="poster" aria-describedby="summary-bostonnet" href="https://github.com/takaokensei/ufrn-ele-neural-regression" aria-label="Explorar BostonNet" data-label-en="Explore BostonNet" target="_blank" rel="noopener noreferrer">
-            <span data-en="Neural networks" class="category">Redes neurais</span>
-            <h3>BostonNet</h3>
-            <p id="summary-bostonnet" data-en="Why do two records point in different directions?">Por que duas execuções apontam em direções diferentes?</p>
-            <img width="560" height="212" alt="" src="./assets/bostonnet.svg?v=6" decoding="async" loading="lazy">
-            <span class="card-action"><span data-en="Inspect the error">Investigar o erro</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
-          </a>
-          <template>
-            <h3 data-en="Did tuning improve the network?">O ajuste melhorou a rede?</h3>
-            <p class="explain" data-en="Compare mean squared error in two experiment records. Lower is better.">Compare o erro quadrático médio nos dois registros do experimento. Quanto menor o valor, melhor.</p>
-
-            <div class="lab"></div>
-            <div class="method">
-              <h3 data-en="What the records can tell us">O limite dos registros</h3>
-              <p data-en="I compared a baseline network with one tuned using Bayesian optimization. The report and the saved notebook contain different means after tuning. Explaining the discrepancy would require reproducing each run’s data splits, seeds, settings and environment.">Comparei uma rede de referência e uma rede ajustada com otimização bayesiana. O relatório e o notebook preservaram médias diferentes após o ajuste. Para identificar a causa, seria preciso reproduzir as partições, as sementes, os parâmetros e o ambiente de cada execução.</p>
-              <ul class="tech"><li>PyTorch</li><li>Optuna</li><li>Python</li></ul>
-              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression#-installation"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression/blob/ca132b823a311089982c53e448f5f38ba5cc6b91/reports/relatorio_final.tex"><span data-en="Report">Relatório</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/ufrn-ele-neural-regression/blob/ca132b823a311089982c53e448f5f38ba5cc6b91/notebooks/project_main.ipynb"><span data-en="Notebook">Notebook</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
             </div>
           </template>
         </article>

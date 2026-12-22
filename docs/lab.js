@@ -3,7 +3,7 @@
   'use strict';
   const cache = new Map();
   function getData(file) {
-    if(!cache.has(file)) cache.set(file,fetch('./assets/'+file+'.json?v=6',{referrerPolicy:'no-referrer'})
+    if(!cache.has(file)) cache.set(file,fetch('./assets/'+file+'.json?v=8',{referrerPolicy:'no-referrer'})
       .then(response=>{if(!response.ok)throw Error('data');return response.json();})
       .catch(err=>{cache.delete(file);throw err;}));
     return cache.get(file);
@@ -38,7 +38,6 @@
       case 'clustering': return {dataset:p.dataset==='20ng6'?'20ng6':'pt6',metric:p.metric==='nmi'?'nmi':'ari'};
       case 'newsgraph': return {records:p.records==='text'?'text':'full'};
       case 'verbaflow': return {step:['1','2','3'].includes(p.step)?p.step:'1'};
-      case 'bostonnet': return {record:p.record==='notebook'?'notebook':'report'};
       default: return {};
     }
   };
@@ -184,32 +183,7 @@
     }
     draw(options.step);
   }
-  function boston({box,t,options,num,data,save}){
-    const b=data.boston;
-    const records=group(t('Registro do experimento','Experiment record'),[['report',t('Relatório','Report')],['notebook','Notebook']],draw);
-    const msg=status(),detail=el('div','folds');
-    box.append(records,msg,detail);
-    function draw(k){
-      records.pick(k);save({record:k});
-      const change=100*(b[k]/b.base-1);
-      msg.textContent=t('Erro quadrático médio','Mean squared error')+' · '+num(b.base,4)+' → '+num(b[k],4)+' ('+(change>0?'+':'')+num(change,2)+'%)';
-      detail.replaceChildren();
-      if(k==='report'){
-        const table=el('table','fold-table');
-        const header=table.createTHead().insertRow();
-        for(const name of [t('Parte','Fold'),t('Base','Baseline'),t('Ajuste','Tuned'),t('Variação','Change')]){const h=el('th','',name);h.scope='col';header.append(h);}
-        const body=table.createTBody();
-        b.folds.forEach((f,i)=>{
-          const tr=body.insertRow(),diff=f.report-f.base;
-          const head=el('th','',String(i+1));head.scope='row';tr.append(head);
-          for(const text of [num(f.base,4),num(f.report,4),(diff>0?'+':'')+num(diff,4)])tr.insertCell().textContent=text;
-        });
-        detail.append(table,el('p','fine',t('No relatório, o erro caiu em três das cinco partes e subiu nas partes 3 e 5.','In the report, error fell in three folds and rose in folds 3 and 5.')));
-      } else detail.append(el('p','',t('Na saída salva do notebook, o erro quadrático médio aumentou. As divisões do relatório não podem ser atribuídas a esta execução.','In the saved notebook output, mean squared error rose. The report’s fold results cannot be attributed to this run.')));
-    }
-    draw(options.record);
-  }
-  const tools={jurix,newslens:lens,clustering:clusters,newsgraph:graph,verbaflow:flow,bostonnet:boston};
+  const tools={jurix,newslens:lens,clustering:clusters,newsgraph:graph,verbaflow:flow};
   window.openLab=async function(box,id,english,options,save){
     const t=(pt,en)=>english?en:pt;
     const num=(n,d=2)=>n.toLocaleString(english?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});

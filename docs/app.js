@@ -99,9 +99,13 @@
 
   function stepSize() {return cards[1].offsetLeft - cards[0].offsetLeft;}
   function updateTrack() {
-    if(all || compact.matches){
-      const count=all?6:3;
-      $('#range').textContent=english?count+' of 6 projects':count+' de 6 projetos';
+    if(all){
+      $('#range').textContent=english?'All '+cards.length+' projects':'Todos os '+cards.length+' projetos';
+      return;
+    }
+    if(compact.matches){
+      const count=Math.min(3,cards.length);
+      $('#range').textContent=english?count+' of '+cards.length+' projects':count+' de '+cards.length+' projetos';
       return;
     }
     const end = track.scrollWidth - track.clientWidth;
@@ -131,7 +135,6 @@
     section.classList.toggle('all',all);
     $('#grid').setAttribute('aria-pressed',String(all));
     track.scrollLeft=0;
-    if(all)$('#range').textContent=english?'All six projects':'Todos os seis projetos';
     cards.forEach(card=>card.getAnimations?.().forEach(anim=>anim.cancel()));
     if(all && !still() && track.animate) {
       cards.forEach((card,index)=>{

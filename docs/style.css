@@ -109,13 +109,18 @@ h2{font-size:clamp(2rem,3.05vw,2.9rem);font-weight:675;line-height:1.13;letter-s
 #track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 2 * var(--gap))/3);gap:var(--gap);overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:none;padding-block:5px}
 #track::-webkit-scrollbar{display:none}
 .all #track{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+@media(min-width:941px){
+  html:not(.large-type) .all #track{grid-template-columns:repeat(6,minmax(0,1fr))}
+  html:not(.large-type) .all #track .project{grid-column:span 2}
+  html:not(.large-type) .all #track .project:nth-last-child(2):nth-child(3n+1){grid-column:2 / span 2}
+  html:not(.large-type) .all #track .project:last-child:nth-child(3n+2){grid-column:4 / span 2}
+}
 .project{position:relative;scroll-snap-align:start;--tint:#cdd6ff;--sky:#181d35;--sky2:#13182b}
 .jurix{--tint:#b7dcff;--sky:#13233b;--sky2:#0f172c}
 .newslens{--tint:#d2c4ff;--sky:#271e41;--sky2:#1c1733}
 .newsgraph{--tint:#92eadf;--sky:#0b2b31;--sky2:#0b1d24}
 .clustering{--tint:#fbc4f4;--sky:#321a30;--sky2:#211729}
 .verbaflow{--tint:#ffdbbe;--sky:#392339;--sky2:#251921}
-.bostonnet{--tint:#9fe5ff;--sky:#142b48;--sky2:#122035}
 .poster{display:flex;flex-direction:column;height:100%;border-radius:1.75rem;isolation:isolate;overflow:hidden;position:relative;padding:clamp(1.45rem,2.28vw,2.1rem) clamp(1.45rem,2.18vw,2rem) 0;min-height:var(--tile);color:#f9faff;background:linear-gradient(146deg,var(--sky),var(--sky2) 54%,#090b13)}
 .poster:focus-visible{outline-offset:-4px;outline-color:#93ceff}
 .category{font-size:.83rem;font-weight:600;line-height:1.25;letter-spacing:.012em;color:var(--tint);max-width:82%}

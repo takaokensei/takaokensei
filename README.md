@@ -54,12 +54,11 @@ My research focuses on **retrieval-augmented generation (RAG)** and **LLM evalua
 </table>
 
 <details>
-<summary><b>More projects</b> · Multi-agent systems, neural networks and visualization</summary>
+<summary><b>More projects</b> · Multi-agent systems and visualization</summary>
 
 - [VerbaFlow](https://github.com/takaokensei/VerbaFlow) · Multi-agent workflows with CrewAI
 - [News Clustering + LLM](https://github.com/takaokensei/news-clustering-llm) · Topic discovery and automatic labels for Portuguese news
 - [IntraSOM Kohonen](https://github.com/takaokensei/intrasom-kohonen) · Interactive React dashboard for self-organizing maps
-- [BostonNet](https://github.com/takaokensei/ufrn-ele-neural-regression) · Neural regression with PyTorch and Optuna
 
 </details>
 
