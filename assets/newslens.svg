@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="560" height="212" viewBox="0 0 560 212" role="img" aria-labelledby="title desc">
   <title id="title">NewsLens</title>
-  <desc id="desc">Cold start on the news classifier. BERT took 2.23 seconds and TF-IDF took 0.08 seconds. A stopwatch hand turns while the bars stay fixed.</desc>
+  <desc id="desc">Mean loading and first prediction times over five runs. BERT took 2.23 seconds and TF-IDF took 0.08 seconds. BERT was cached after the first run.</desc>
   <defs>
     <clipPath id="canvas"><rect width="560" height="212" rx="22"/></clipPath>
     <linearGradient id="base" x1="0" y1="0" x2="1" y2="0.6"><stop offset="0%" stop-color="#10121a"/><stop offset="50%" stop-color="#05060a"/><stop offset="100%" stop-color="#0c0e18"/></linearGradient>
@@ -48,7 +48,7 @@
       <circle r="4" fill="#271959"/>
     </g>
     <g font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
-      <text x="218" y="52" fill="#f9f9ff" font-size="29" letter-spacing="-.7" font-weight="bold">Cold start</text>
+      <text x="218" y="52" fill="#f9f9ff" font-size="25" letter-spacing="-.7" font-weight="bold">Load + first prediction</text>
       <g font-size="23" font-weight="bold">
         <text x="218" y="94" fill="#e1e5f7">BERT</text><text x="523" y="94" text-anchor="end" fill="#e4c1ff">2.23 s</text>
         <text x="218" y="151" fill="#e1e5f7">TF-IDF</text><text x="523" y="151" text-anchor="end" fill="#76ffe9">0.08 s</text>

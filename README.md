@@ -9,10 +9,10 @@
 <p align="center">
   <strong>Open to internships and junior roles in applied AI, machine learning and NLP research.</strong><br/>
   Remote in Brazil · Hybrid or on-site in Natal, RN<br/>
-  <strong><a href="https://takaokensei.github.io/takaokensei/?lang=en">Explore my portfolio ↗</a></strong>
+  <strong><a href="https://takaokensei.github.io/takaokensei/?lang=en">Explore my portfolio ↗</a> · <a href="./docs/assets/caua-vitor-en.pdf">English résumé ↗</a></strong>
 </p>
 
-I study Electrical Engineering at **UFRN** and hold an undergraduate AI fellowship on a joint project with **MPRN** and **FUNPEC**. Our team builds tools for analyzing legal documents. I work on the Python API (FastAPI) and the chat interface (Streamlit).
+I study Electrical Engineering at **UFRN** and hold an undergraduate AI research fellowship on a joint project with **MPRN** and **FUNPEC**. I co-develop a Python API for legal document processing with **FastAPI**, **RabbitMQ** and **LangGraph**, and contribute to a **Streamlit** chat interface.
 
 My research focuses on **retrieval-augmented generation (RAG)** and **LLM evaluation**. I check whether the passages cited by a language model actually support its answers.
 
@@ -28,10 +28,10 @@ My research focuses on **retrieval-augmented generation (RAG)** and **LLM evalua
       <sub>RAG · PostgreSQL · pgvector</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/takaokensei/newslens-classifier"><img width="100%" src="./assets/newslens.svg" alt="Cold start time for BERT and TF-IDF" /></a>
+      <a href="https://github.com/takaokensei/newslens-classifier"><img width="100%" src="./assets/newslens.svg" alt="Loading and first prediction times for BERT and TF-IDF" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newslens-classifier">NewsLens</a></strong> · Text classification
-      <p>On 315 articles, switching from BERT to TF-IDF cut cold start time from <b>2.23 s to 0.08 s</b>. Test accuracy fell from 100% to 96.8%.</p>
+      <p>On 63 held-out articles, BERT + SVM scored 100% accuracy and TF-IDF + SVM 96.8%. Loading and prediction averaged <b>2.23 s and 0.08 s</b> over five runs, with BERT cached after the first run.</p>
       <sub>SVM · scikit-learn · FastAPI</sub>
     </td>
   </tr>
