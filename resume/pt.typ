@@ -1,0 +1,48 @@
+#import "base.typ": *
+#show heading: set block(above: 0pt, below: 0pt)
+#show: resume.with(lang: "pt", paper: "a4", k: 0.96, title: "Cauã Vitor Figueredo Silva | Estágio ou vaga júnior em IA aplicada e machine learning")
+#ln(27pt, weight: 700, fill: ink)[Cauã Vitor Figueredo Silva]
+#gap(22.7pt)
+#cols(text(size: 14pt, weight: 500, fill: blue)[IA aplicada e machine learning], text(size: 10.5pt, fill: muted)[Estágio ou vaga júnior · Natal/RN ou remoto no Brasil])
+#gap(13.6pt)
+#contact[Portfólio]
+#head[Experiência em pesquisa aplicada]
+#job[Bolsista de graduação em Inteligência Artificial][nov. 2026 - atual][Ministério Público do Estado do Rio Grande do Norte (MPRN) e UFRN]
+#dots(
+  [1º lugar na seleção para a bolsa de pesquisa em IA aplicada a documentos jurídicos.],
+  [Desenvolvo com a equipe uma API REST em Python com FastAPI. O RabbitMQ distribui tarefas e o LangGraph coordena os fluxos de IA.],
+  [Contribuo para o chat em Streamlit que acompanha as consultas à API e exibe os resultados.],
+)
+#gap(9.8pt)
+#job[Iniciação científica em processamento de linguagem natural (PLN)][2025 - 2026][PIBIC/UFRN · Jurix · #text(size: 10pt, a("https://github.com/takaokensei/jurix")[github.com/takaokensei/jurix])]
+#dots(
+  [Criei um protótipo RAG para pesquisar a legislação de Natal por assunto e vigência, com citações ligadas às páginas do PDF.],
+  [Combinei busca textual e vetorial no PostgreSQL com pgvector e reordenei os resultados.],
+  [Avaliei modelos locais e em nuvem quanto ao formato JSON e ao respaldo nas fontes.],
+)
+#head[Open Source]
+#dots(first: 0pt,
+  [#pr(ice + "4977")[Apache PyIceberg, PRs 4977] #text(weight: 600, fill: blue)[e] #pr(ice + "4978")[4978] (aprovados). Propus corrigir filtros e leituras que falhavam em tabelas com UUID, com testes de regressão.],
+  [#pr(ossie)[Apache Ossie, 8 PRs] (abertos). Propus corrigir métricas e buscas que mudavam de sentido ao converter modelos entre dbt, Tableau e Sigma.],
+  [#pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis, PR 12282] (aprovado). Propus preservar dados do PyArrow ao criar tabelas em memória.],
+  [#pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI, PR 2598] (aberto). Propus corrigir a reprodução de chamadas de ferramentas.],
+  [#pr("https://github.com/dickwu/apple-design-skill/pull/14")[Apple Design Skill, PR 14] (integrado). Adicionei tokens de design e testes de contraste.],
+)
+#head[Projetos]
+#project("takaokensei/newslens-classifier")[NewsLens · Classificação de notícias][Em 63 notícias de teste, BERT + SVM atingiu 100% de acurácia e TF-IDF + SVM, 96,8%. A carga e a previsão levaram em média 2,23 s e 0,08 s em cinco tentativas, com BERT em cache após a primeira.]
+#gap(7.8pt)
+#project("takaokensei/nlp-clustering-benchmark")[NLP Clustering · Agrupamento de textos][Testei seis algoritmos e quatro representações de texto em duas bases. Na PT-6, a combinação de BGE-M3 e K-Means atingiu índice de Rand ajustado (ARI) de 0,941.]
+#gap(7.8pt)
+#project("takaokensei/newsgraph")[NewsGraph · Grafos de conhecimento][Extraí nomes de pessoas, organizações e lugares de notícias com o Llama 3 executado localmente. Mapeei as relações entre essas entidades no Neo4j.]
+#head[Formação acadêmica]
+#job[Bacharelado em Engenharia Elétrica][Conclusão prevista em 2027][Universidade Federal do Rio Grande do Norte (UFRN)]
+#head[Competências]
+#skill[Programação e dados][Python, SQL, pandas, NumPy, PostgreSQL, pgvector, Elasticsearch]
+#gap(5.03pt)
+#skill[Machine learning][PyTorch, scikit-learn, NLP, embeddings, RAG, avaliação de LLMs]
+#gap(5.03pt)
+#skill[Desenvolvimento][APIs REST, FastAPI, Streamlit, LangGraph, RabbitMQ, pytest]
+#gap(5.03pt)
+#skill[Ferramentas][Git, Docker, Excel, PowerPoint]
+#gap(5.03pt)
+#skill[Idiomas][Português nativo e inglês profissional (B2-C1)]
