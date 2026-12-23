@@ -17,16 +17,18 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 
 ## Open source
 
-**<!--PR:total-->12<!--/PR--> pull requests merged into projects I don't own**, including Apache Otava and Apache PyIceberg.
+<!--OSS:START-->
+**15 pull requests merged into 4 projects I don’t own**, two of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
-| **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:apache/otava-->5<!--/PR--> | Fixed JSON imports with missing attributes, log reports that changed version numbers, and crashes on unknown or numeric metric names |
-| **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:dickwu/apple-design-skill-->4<!--/PR--> | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
-| **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:apache/iceberg-python-->2<!--/PR--> | Fixed filters and reads that failed or returned nothing on tables with UUID columns |
-| **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:orridian/osel-->1<!--/PR--> | Added CSV export of per-example evaluation scores |
+| **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names |
+| **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
+| **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests |
+| **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Added CSV export of per-example evaluation scores and documented the built-in metrics |
 
-<sub>Under review: [Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei) · [TanStack AI](https://github.com/TanStack/ai/pull/2598) · [Ibis](https://github.com/ibis-project/ibis/pull/12282)</sub>
+<sub>Under review: [Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei) · [TanStack AI](https://github.com/TanStack/ai/pull/2598) · [Ibis](https://github.com/ibis-project/ibis/pull/12282)</sub>
+<!--OSS:END-->
 
 ## Selected projects
 

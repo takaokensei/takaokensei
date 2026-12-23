@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Update the open source section of the README, website and resumes.
+
+Pull requests come from GitHub; names and descriptions come from open-source.json.
+A project appears only after it has a description there. Merged projects without
+one are written to new-projects.txt so the workflow can open an issue.
+"""
+import hashlib
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import urllib.request
+from collections import defaultdict
+from pathlib import Path
+
+RESUME_LINES = 5  # fixed size, so the resume stays on one page
+ROOT = Path(__file__).resolve().parents[2]
+QUERY = """query($q: String!, $after: String) {
+  search(query: $q, type: ISSUE, first: 100, after: $after) {
+    issueCount
+    pageInfo { hasNextPage endCursor }
+    nodes { ... on PullRequest { number url state isDraft reviewDecision repository { nameWithOwner } } }
+  }
+}"""
+WORDS = {
+    "en": ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
+    "pt": ["nenhum", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"],
+}
+
+
+def fetch(user, token):
+    pulls, after = [], None
+    while True:
+        variables = {"q": f"type:pr author:{user} -user:{user} is:public", "after": after}
+        request = urllib.request.Request(
+            "https://api.github.com/graphql",
+            data=json.dumps({"query": QUERY, "variables": variables}).encode(),
+            headers={"Authorization": f"Bearer {token}"},
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            data = json.load(response)
+        if data.get("errors"):
+            sys.exit(f"GitHub returned an error; nothing changed: {data['errors']}")
+        search = data["data"]["search"]
+        pulls += search["nodes"]
+        if not search["pageInfo"]["hasNextPage"]:
+            break
+        after = search["pageInfo"]["endCursor"]
+    if len(pulls) != search["issueCount"]:
+        sys.exit(f"Got {len(pulls)} of {search['issueCount']} pull requests; nothing changed.")
+    return pulls
+
+
+def group(config, pulls, user):
+    merged, opened = defaultdict(list), defaultdict(list)
+    for pull in pulls:
+        repo = pull["repository"]["nameWithOwner"].lower()
+        if pull["state"] == "MERGED":
+            merged[repo].append(pull)
+        elif pull["state"] == "OPEN" and not pull["isDraft"]:
+            opened[repo].append(pull)
+
+    def link(repo, found, query):
+        if len(found) == 1:
+            return found[0]["url"]
+        return f"https://github.com/{repo}/pulls?q=is%3Apr+{query}+author%3A{user}"
+
+    projects = []
+    for item in config["projects"]:
+        found = merged.pop(item["repo"].lower(), [])
+        if found:
+            projects.append({**item, "count": len(found), "number": found[0]["number"],
+                             "url": link(item["repo"], found, "is%3Amerged")})
+    projects.sort(key=lambda project: -project["count"])
+
+    shown = {project["repo"].lower() for project in projects}
+    review = []
+    for item in config["projects"]:
+        found = opened.get(item["repo"].lower(), [])
+        if found and item["repo"].lower() not in shown:
+            approved = all(pull["reviewDecision"] == "APPROVED" for pull in found)
+            review.append({**item, "count": len(found), "approved": approved,
+                           "url": link(item["repo"], found, "is%3Aopen")})
+    return projects, review, sorted(merged)
+
+
+def intro(projects, lang):
+    total = sum(project["count"] for project in projects)
+    size = len(projects)
+    apache = sum(project["repo"].startswith("apache/") for project in projects)
+    word = WORDS[lang][apache] if apache < len(WORDS[lang]) else str(apache)
+    if lang == "en":
+        start = f"{total} pull requests merged into {size} projects I don’t own"
+        return start, f", {word} of them at Apache" if apache else ""
+    start = f"{total} pull requests aceitos em {size} projetos de outras equipes"
+    return start, f", {word} deles da Apache" if apache else ""
+
+
+def render_readme(projects, review):
+    start, rest = intro(projects, "en")
+    lines = [f"**{start}**{rest}.", "", "| Project | Merged | What I did |", "|---|:-:|---|"]
+    lines += [f"| **[{p['name']}]({p['url']})** | {p['count']} | {p['text']['en'].rstrip('.')} |" for p in projects]
+    if review:
+        links = " · ".join(f"[{r['name']}]({r['url']})" for r in review)
+        lines += ["", f"<sub>Under review: {links}</sub>"]
+    return "\n".join(lines)
+
+
+def render_site(projects, review):
+    icon = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+            '<use href="#i-arrow-up-right"/></svg>')
+    esc = html.escape
+    out = [f'    <p class="oss-intro" data-en="{esc("".join(intro(projects, "en")))}.">{esc("".join(intro(projects, "pt")))}.</p>',
+           '    <div class="oss-grid">']
+    for p in projects:
+        n, name = p["count"], esc(p["name"])
+        one = n == 1
+        see_pt = f"Ver PR #{p['number']}" if one else f"Ver {n} PRs"
+        see_en = f"View PR #{p['number']}" if one else f"View {n} PRs"
+        label_en = f"View {name} PR #{p['number']}" if one else f"View {n} {name} PRs"
+        out.append(f'''      <article class="oss-card">
+        <div class="oss-meta"><span data-en="{esc(p["area"]["en"])}">{esc(p["area"]["pt"])}</span><span class="oss-status merged" data-en="{n} merged PR{"" if one else "s"}">{n} {"PR aceito" if one else "PRs aceitos"}</span></div>
+        <h3>{name}</h3>
+        <p data-en="{esc(p["text"]["en"])}">{esc(p["text"]["pt"])}</p>
+        <a class="oss-link" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{see_pt} do {name}" data-label-en="{label_en}"><span data-en="{see_en}">{see_pt}</span>{icon}</a>
+      </article>''')
+    out.append("    </div>")
+    if review:
+        out += ['    <div class="oss-review">', '      <span class="oss-status" data-en="Under review">Em revisão</span>']
+        out += [f'      <a class="oss-link" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer"><span>{esc(r["name"])}</span>{icon}</a>' for r in review]
+        out.append("    </div>")
+    return "\n".join(out)
+
+
+def render_resume(projects, review, lang):
+    start, rest = intro(projects, lang)
+    lines = ["#dots(first: 0pt,", f"  [#text(weight: 600, fill: ink)[{start}]{rest}:],"]
+    room = RESUME_LINES - bool(review)
+    full = room if len(projects) <= room else room - 1
+    for p in projects[:full]:
+        amount = f"PR {p['number']}" if p["count"] == 1 else f"{p['count']} PRs"
+        lines.append(f'  [#pr("{p["url"]}")[{p["name"]}, {amount}]. {p["resume"][lang]}],')
+    if projects[full:]:
+        items = [f'#pr("{p["url"]}")[{p["name"]}], {p["count"]} PR{"s" if p["count"] > 1 else ""}'
+                 for p in projects[full:]]
+        lines.append(f"  [{ {'en': 'Also', 'pt': 'Também'}[lang] }: {'; '.join(items)}.],")
+    if review:
+        approved = {"en": " (approved)", "pt": " (aprovado)"}[lang]
+        items = [f'#pr("{r["url"]}")[{r["name"]}], {r["count"]} PR{"s" if r["count"] > 1 else ""}'
+                 f'{approved if r["approved"] and r["count"] == 1 else ""}' for r in review]
+        lines.append(f"  [{ {'en': 'Under review', 'pt': 'Em revisão'}[lang] }: {'; '.join(items)}.],")
+    return "\n".join(lines + [")"])
+
+
+def replace_block(path, start, end, block):
+    old = path.read_text(encoding="utf-8")
+    before, found_start, tail = old.partition(start)
+    _, found_end, after = tail.partition(end)
+    if not (found_start and found_end):
+        sys.exit(f"Markers not found in {path.name}; nothing committed.")
+    new = f"{before}{start}\n{block}\n{end}{after}"
+    if new != old:
+        path.write_text(new, encoding="utf-8", newline="\n")
+    return new != old
+
+
+def build_resume(source, target):
+    fonts = ["--font-path", str(source.parent / "fonts"), "--ignore-system-fonts"]
+    with tempfile.TemporaryDirectory() as folder:
+        subprocess.run(["typst", "compile", *fonts, str(source), str(Path(folder) / "page-{p}.png")], check=True)
+        pages = len(list(Path(folder).glob("*.png")))
+    if pages != 1:
+        sys.exit(f"{source.name} now has {pages} pages; shorten a description in open-source.json.")
+    subprocess.run(["typst", "compile", *fonts, str(source), str(target)], check=True)
+
+
+def bust_cache(docs):
+    """Change the version in the resume links so visitors get the new PDFs."""
+    def digest(*paths):
+        return hashlib.sha256(b"".join(path.read_bytes() for path in paths)).hexdigest()[:8]
+
+    index, app = docs / "index.html", docs / "app.js"
+    version = digest(docs / "assets/caua-vitor-pt.pdf", docs / "assets/caua-vitor-en.pdf")
+    for path in (app, index):
+        text = re.sub(r"\.pdf\?v=\w+", f".pdf?v={version}", path.read_text(encoding="utf-8"))
+        if path == index:
+            text = re.sub(r"app\.js\?v=\w+", f"app.js?v={digest(app)}", text)
+        path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def main():
+    user = os.environ["GH_USER"]
+    config = json.loads((ROOT / "open-source.json").read_text(encoding="utf-8"))
+    projects, review, new = group(config, fetch(user, os.environ["GH_TOKEN"]), user)
+    if not projects:
+        sys.exit("No merged pull requests found; nothing changed.")
+
+    replace_block(ROOT / "README.md", "<!--OSS:START-->", "<!--OSS:END-->", render_readme(projects, review))
+    replace_block(ROOT / "docs/index.html", "<!--OSS:START-->", "<!--OSS:END-->", render_site(projects, review))
+    changed = False
+    for lang in ("pt", "en"):
+        source = ROOT / f"resume/{lang}.typ"
+        block = render_resume(projects, review, lang)
+        if replace_block(source, "// OSS:START", "// OSS:END", block) or "--pdf" in sys.argv:
+            build_resume(source, ROOT / f"docs/assets/caua-vitor-{lang}.pdf")
+            changed = True
+    if changed:
+        bust_cache(ROOT / "docs")
+
+    (ROOT / "new-projects.txt").write_text("".join(f"{repo}\n" for repo in new), encoding="utf-8")
+    print("Merged:", {p["name"]: p["count"] for p in projects})
+    print("Under review:", {r["name"]: r["count"] for r in review})
+    print("Waiting for a description:", new or "none")
+
+
+if __name__ == "__main__":
+    main()

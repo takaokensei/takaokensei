@@ -1,0 +1,116 @@
+{
+  "projects": [
+    {
+      "repo": "apache/otava",
+      "name": "Apache Otava",
+      "area": {
+        "en": "Python · Data",
+        "pt": "Python · Dados"
+      },
+      "text": {
+        "en": "Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names.",
+        "pt": "Corrigi a importação de JSON com atributos ausentes, relatórios que alteravam números de versão e falhas com nomes de métricas desconhecidos ou numéricos."
+      },
+      "resume": {
+        "en": "Fixed JSON imports, log reports and the handling of metric names.",
+        "pt": "Corrigi a importação de JSON, os relatórios e os nomes de métricas."
+      }
+    },
+    {
+      "repo": "dickwu/apple-design-skill",
+      "name": "Apple Design Skill",
+      "area": {
+        "en": "Web · Design",
+        "pt": "Web · Design"
+      },
+      "text": {
+        "en": "Added web design tokens, automated contrast checks and a review mode for touch on a Mac.",
+        "pt": "Adicionei tokens de design para web, verificações automáticas de contraste e um modo de revisão para toque no Mac."
+      },
+      "resume": {
+        "en": "Added web design tokens and automated contrast checks.",
+        "pt": "Criei tokens de design para web e testes de contraste."
+      }
+    },
+    {
+      "repo": "apache/iceberg-python",
+      "name": "Apache PyIceberg",
+      "area": {
+        "en": "Python · Data",
+        "pt": "Python · Dados"
+      },
+      "text": {
+        "en": "Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests.",
+        "pt": "Corrigi filtros e leituras que falhavam em colunas UUID e erros após remover um campo de partição ou reutilizar seu nome, com testes de regressão."
+      },
+      "resume": {
+        "en": "Fixed UUID reads and errors after removing partition fields.",
+        "pt": "Corrigi leituras com UUID e erros após remover partições."
+      }
+    },
+    {
+      "repo": "orridian/osel",
+      "name": "OSEL",
+      "area": {
+        "en": "Python · Evaluation",
+        "pt": "Python · Avaliação"
+      },
+      "text": {
+        "en": "Added CSV export of per-example evaluation scores and documented the built-in metrics.",
+        "pt": "Adicionei a exportação em CSV das pontuações de cada exemplo avaliado e documentei as métricas da ferramenta."
+      },
+      "resume": {
+        "en": "Added CSV export of evaluation scores and documented the metrics.",
+        "pt": "Adicionei a exportação das notas em CSV e documentei as métricas."
+      }
+    },
+    {
+      "repo": "apache/ossie-converters",
+      "name": "Apache Ossie",
+      "area": {
+        "en": "Python · Data",
+        "pt": "Python · Dados"
+      },
+      "text": {
+        "en": "Fixed errors when converting data models between BI tools, with regression tests.",
+        "pt": "Corrigi erros na conversão de modelos de dados entre ferramentas de BI, com testes de regressão."
+      },
+      "resume": {
+        "en": "Fixed errors when converting data models between BI tools.",
+        "pt": "Corrigi erros ao converter modelos de dados entre ferramentas de BI."
+      }
+    },
+    {
+      "repo": "TanStack/ai",
+      "name": "TanStack AI",
+      "area": {
+        "en": "TypeScript · AI SDK",
+        "pt": "TypeScript · AI SDK"
+      },
+      "text": {
+        "en": "Fixed tool-call batches during transcript replay, with unit and end-to-end tests.",
+        "pt": "Corrigi lotes de chamadas de ferramentas na reprodução de conversas, com testes unitários e de ponta a ponta."
+      },
+      "resume": {
+        "en": "Fixed tool-call replay, with end-to-end tests.",
+        "pt": "Corrigi a reprodução de chamadas de ferramentas."
+      }
+    },
+    {
+      "repo": "ibis-project/ibis",
+      "name": "Ibis",
+      "area": {
+        "en": "Python · Data",
+        "pt": "Python · Dados"
+      },
+      "text": {
+        "en": "Kept PyArrow data intact when creating in-memory tables.",
+        "pt": "Preservei dados do PyArrow ao criar tabelas em memória."
+      },
+      "resume": {
+        "en": "Kept PyArrow data intact in in-memory tables.",
+        "pt": "Preservei dados do PyArrow ao criar tabelas em memória."
+      }
+    }
+  ]
+}

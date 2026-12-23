@@ -21,14 +21,16 @@
   [Avaliei modelos locais e em nuvem quanto ao formato JSON e ao respaldo nas fontes.],
 )
 #head[Open Source]
+// OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[12 pull requests aceitos em 4 projetos de outras equipes], dois deles da Apache:],
+  [#text(weight: 600, fill: ink)[15 pull requests aceitos em 4 projetos de outras equipes], dois deles da Apache:],
   [#pr("https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Otava, 5 PRs]. Corrigi a importação de JSON, os relatórios e os nomes de métricas.],
   [#pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill, 4 PRs]. Criei tokens de design para web e testes de contraste.],
-  [#pr(ice + "4977")[Apache PyIceberg, PRs 4977] #text(weight: 600, fill: blue)[e] #pr(ice + "4978")[4978]. Corrigi filtros e leituras em tabelas com UUID.],
-  [#pr("https://github.com/orridian/osel/pull/108")[OSEL, PR 108]. Adicionei a exportação em CSV das notas de cada exemplo avaliado.],
-  [Em revisão: #pr(ossie)[Apache Ossie], 8 PRs; #pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis], 1 PR (aprovado); #pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI], 1 PR.],
+  [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 4 PRs]. Corrigi leituras com UUID e erros após remover partições.],
+  [#pr("https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[OSEL, 2 PRs]. Adicionei a exportação das notas em CSV e documentei as métricas.],
+  [Em revisão: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei")[Apache Ossie], 8 PRs; #pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI], 1 PR; #pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis], 1 PR (aprovado).],
 )
+// OSS:END
 #head[Projetos]
 #project("takaokensei/newslens-classifier")[NewsLens · Classificação de notícias][Em 63 notícias de teste, BERT + SVM atingiu 100% de acurácia e TF-IDF + SVM, 96,8%. A carga e a previsão levaram em média 2,23 s e 0,08 s em cinco tentativas, com BERT em cache após a primeira.]
 #gap(7.8pt)
