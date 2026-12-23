@@ -13,11 +13,11 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=10">
+  <link rel="stylesheet" href="./style.css?v=11">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
   <link rel="stylesheet" href="./lab.css?v=6">
   <script defer src="./lab.js?v=8"></script>
-  <script defer src="./app.js?v=11"></script>
+  <script defer src="./app.js?v=12"></script>
   <script defer src="./art.js?v=6"></script>
   <script defer src="./glass.js?v=6"></script>
   <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.card-action{display:none}</style></noscript>
@@ -103,7 +103,7 @@
     <div class="tools">
       <button class="lang" type="button" aria-label="Switch to English" data-label-en="Mudar para português"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> <span data-en="PT">EN</span></button>
       <button type="button" id="theme" aria-label="Usar tema claro" title="Usar tema claro"><span class="hemisphere" aria-hidden="true"></span></button>
-      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf?v=11"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf?v=12"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </header>
@@ -266,34 +266,34 @@
     </div>
     <div class="oss-grid">
       <article class="oss-card">
+        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="Merged">Integrado</span></div>
+        <h3>Apache PyIceberg</h3>
+        <p data-en="Fixed filters and reads that failed on tables with UUID columns, with regression tests.">Corrigi filtros e leituras que falhavam em tabelas com colunas UUID, com testes de regressão.</p>
+        <a class="oss-link" href="https://github.com/apache/iceberg-python/pull/4977" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #4977 do Apache PyIceberg" data-label-en="View Apache PyIceberg PR #4977"><span data-en="View PR #4977">Ver PR #4977</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="oss-card">
+        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="Merged">Integrado</span></div>
+        <h3>Apache Otava</h3>
+        <p data-en="Fixed JSON imports with missing attributes and reports that changed version numbers, with regression tests.">Corrigi a importação de JSON com atributos ausentes e relatórios que alteravam números de versão, com testes de regressão.</p>
+        <a class="oss-link" href="https://github.com/apache/otava/pull/221" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #221 do Apache Otava" data-label-en="View Apache Otava PR #221"><span data-en="View PR #221">Ver PR #221</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="oss-card">
+        <div class="oss-meta"><span data-en="Python · Evaluation">Python · Avaliação</span><span class="oss-status merged" data-en="Merged">Integrado</span></div>
+        <h3>OSEL</h3>
+        <p data-en="Added CSV export of per-example evaluation scores, with CLI tests.">Adicionei a exportação em CSV das pontuações de avaliação por exemplo, com testes da interface de linha de comando.</p>
+        <a class="oss-link" href="https://github.com/orridian/osel/pull/108" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #108 do OSEL" data-label-en="View OSEL PR #108"><span data-en="View PR #108">Ver PR #108</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
+      <article class="oss-card">
         <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status" data-en="Open">Aberto</span></div>
         <h3>Apache Ossie</h3>
         <p data-en="Proposed fixes for formulas that changed meaning when converted between Sigma, dbt, Tableau and SQL, with regression tests.">Propus corrigir fórmulas que mudavam de sentido na conversão entre Sigma, dbt, Tableau e SQL, com testes de regressão.</p>
         <a class="oss-link" href="https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 8 PRs do Apache Ossie" data-label-en="View Apache Ossie PRs"><span data-en="View 8 PRs">Ver 8 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       </article>
       <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status" data-en="Open">Aberto</span></div>
-        <h3>Apache PyIceberg</h3>
-        <p data-en="Proposed fixes for scans that fail on UUID columns, with regression tests.">Propus corrigir consultas que falham em colunas UUID, com testes de regressão.</p>
-        <a class="oss-link" href="https://github.com/apache/iceberg-python/pull/4977" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #4977 do Apache PyIceberg" data-label-en="View Apache PyIceberg PR #4977"><span data-en="View PR #4977">Ver PR #4977</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Agents">Python · Agentes</span><span class="oss-status" data-en="Draft">Rascunho</span></div>
-        <h3>Pydantic AI</h3>
-        <p data-en="Proposed letting cancelled searches return while session scans finish in the background, with a regression test.">Propus que buscas canceladas retornem sem aguardar a leitura das sessões, com teste de regressão.</p>
-        <a class="oss-link" href="https://github.com/pydantic/pydantic-ai/pull/19196" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #19196 do Pydantic AI" data-label-en="View Pydantic AI PR #19196"><span data-en="View PR #19196">Ver PR #19196</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
         <div class="oss-meta"><span>TypeScript · AI SDK</span><span class="oss-status" data-en="Open">Aberto</span></div>
         <h3>TanStack AI</h3>
         <p data-en="Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests.">Propus corrigir lotes de chamadas de ferramentas na reprodução de conversas, com testes unitários e de ponta a ponta.</p>
         <a class="oss-link" href="https://github.com/TanStack/ai/pull/2598" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #2598 do TanStack AI" data-label-en="View TanStack AI PR #2598"><span data-en="View PR #2598">Ver PR #2598</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Evaluation">Python · Avaliação</span><span class="oss-status" data-en="Open">Aberto</span></div>
-        <h3>OSEL</h3>
-        <p data-en="Proposed CSV export of per-example evaluation scores, with CLI tests.">Propus exportar pontuações de avaliação por exemplo em CSV, com testes da interface de linha de comando.</p>
-        <a class="oss-link" href="https://github.com/orridian/osel/pull/108" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #108 do OSEL" data-label-en="View OSEL PR #108"><span data-en="View PR #108">Ver PR #108</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       </article>
     </div>
     <article class="oss-merged">
@@ -380,7 +380,7 @@
     </div>
     <span id="notice" role="status"></span>
     <div class="contacts">
-      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf?v=11"><span data-en="English résumé (PDF)">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf?v=12"><span data-en="English résumé (PDF)">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://www.linkedin.com/in/caua-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://github.com/takaokensei/" target="_blank" rel="noopener noreferrer">GitHub <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
     </div>

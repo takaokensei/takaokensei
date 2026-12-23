@@ -54,7 +54,7 @@
     document.title = english ? 'Cauã Vitor — Applied AI & Machine Learning' : 'Cauã Vitor — IA aplicada e machine learning';
     translate(document);
     themeLabel();
-    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=11');
+    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=12');
     $('#notice').textContent = '';
     $('.newslens .poster img').src = artwork(english?'./assets/newslens.svg?v=6':'./assets/newslens-pt.svg?v=6');
     motionLabel();

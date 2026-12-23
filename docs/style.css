@@ -526,6 +526,7 @@ html.keys .segments:before,html.keys .measure i:before{transition:none!important
 .oss-merged>div:nth-child(2){flex:1}
 .oss-merged-icon{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--fill-2);color:var(--accent-text)}
 .oss-status.merged{color:var(--accent-text);margin-bottom:.35rem}
+.oss-meta .merged{margin-bottom:0}
 @media(max-width:1100px) and (min-width:781px){
   .top{grid-template-columns:auto 1fr auto}
   nav{justify-self:center}

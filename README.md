@@ -68,12 +68,13 @@ Selected public contributions to AI and data tooling. Links show the latest revi
 
 | Project | Contribution | Status |
 |---|---|---|
-| [Apache Ossie #747](https://github.com/apache/ossie-converters/pull/747) · [#755](https://github.com/apache/ossie-converters/pull/755) · [#757](https://github.com/apache/ossie-converters/pull/757) · [All 8 PRs](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei) | Proposed fixes for formulas that changed meaning when converted between Sigma, dbt, Tableau and SQL, with regression tests | Open |
-| [Apache PyIceberg #4977](https://github.com/apache/iceberg-python/pull/4977) · [#4978](https://github.com/apache/iceberg-python/pull/4978) | Proposed fixes for scans that fail on UUID columns, with regression tests | Open |
-| [Pydantic AI #19196](https://github.com/pydantic/pydantic-ai/pull/19196) · [Diff and tests](https://github.com/pydantic/pydantic-ai/pull/19196/files) | Proposed cancellation handling for background session scans, with a regression test | Draft |
-| [TanStack AI #2598](https://github.com/TanStack/ai/pull/2598) · [Diff and tests](https://github.com/TanStack/ai/pull/2598/files) | Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests | Open |
-| [OSEL #108](https://github.com/orridian/osel/pull/108) · [Diff and tests](https://github.com/orridian/osel/pull/108/files) | Proposed CSV export of per-example evaluation scores, with CLI tests | Open |
+| [Apache PyIceberg #4977](https://github.com/apache/iceberg-python/pull/4977) · [#4978](https://github.com/apache/iceberg-python/pull/4978) | Fixed filters and reads that failed on tables with UUID columns, with regression tests | Merged |
+| [Apache Otava #221](https://github.com/apache/otava/pull/221) · [#222](https://github.com/apache/otava/pull/222) | Fixed JSON imports with missing attributes and log reports that changed version numbers, with regression tests | Merged |
+| [OSEL #108](https://github.com/orridian/osel/pull/108) · [Diff and tests](https://github.com/orridian/osel/pull/108/files) | Added CSV export of per-example evaluation scores, with CLI tests | Merged |
 | [Apple Design Skill #14](https://github.com/dickwu/apple-design-skill/pull/14) | Added web design tokens and automated contrast checks | Merged |
+| [Apache Ossie #747](https://github.com/apache/ossie-converters/pull/747) · [#755](https://github.com/apache/ossie-converters/pull/755) · [#757](https://github.com/apache/ossie-converters/pull/757) · [All 8 PRs](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei) | Proposed fixes for formulas that changed meaning when converted between Sigma, dbt, Tableau and SQL, with regression tests | Open |
+| [TanStack AI #2598](https://github.com/TanStack/ai/pull/2598) · [Diff and tests](https://github.com/TanStack/ai/pull/2598/files) | Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests | Open |
+| [Pydantic AI #19196](https://github.com/pydantic/pydantic-ai/pull/19196) · [Diff and tests](https://github.com/pydantic/pydantic-ai/pull/19196/files) | Proposed cancellation handling for background session scans, with a regression test | Draft |
 
 <details>
 <summary><b>Technologies</b></summary>
