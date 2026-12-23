@@ -16,6 +16,7 @@ on:
 permissions:
   contents: write   # commit the updated files
   issues: write     # ask for a description when a new project appears
+  pull-requests: read   # without it, the search hides pull requests
   pages: write      # rebuild the website after the commit
 
 concurrency:
