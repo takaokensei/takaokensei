@@ -7,43 +7,54 @@
 </div>
 
 <p align="center">
+  <em>I check whether the passages cited by a language model actually support its answers.</em><br/><br/>
   <strong>Open to internships and junior roles in applied AI, machine learning and NLP research.</strong><br/>
   Remote in Brazil · Hybrid or on-site in Natal, RN<br/>
   <strong><a href="https://takaokensei.github.io/takaokensei/?lang=en">Explore my portfolio ↗</a> · <a href="./docs/assets/caua-vitor-en.pdf">English résumé ↗</a></strong>
 </p>
 
-I study Electrical Engineering at **UFRN** and hold an undergraduate AI research fellowship on a joint project with **MPRN** and **FUNPEC**. I co-develop a Python API for legal document processing with **FastAPI**, **RabbitMQ** and **LangGraph**, and contribute to a **Streamlit** chat interface.
+I study Electrical Engineering at **UFRN** and hold an undergraduate AI research fellowship on a joint project with **MPRN** and **FUNPEC**. I co-develop a Python API for legal document processing with **FastAPI**, **RabbitMQ** and **LangGraph**, and contribute to a **Streamlit** chat interface. My research focuses on **retrieval-augmented generation (RAG)** and **LLM evaluation**.
 
-My research focuses on **retrieval-augmented generation (RAG)** and **LLM evaluation**. I check whether the passages cited by a language model actually support its answers.
+## Open source
+
+**<!--PR:total-->12<!--/PR--> pull requests merged into projects I don't own**, including Apache Otava and Apache PyIceberg.
+
+| Project | Merged | What I did |
+|---|:-:|---|
+| **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:apache/otava-->5<!--/PR--> | Fixed JSON imports with missing attributes, log reports that changed version numbers, and crashes on unknown or numeric metric names |
+| **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:dickwu/apple-design-skill-->4<!--/PR--> | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
+| **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:apache/iceberg-python-->2<!--/PR--> | Fixed filters and reads that failed or returned nothing on tables with UUID columns |
+| **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | <!--PR:orridian/osel-->1<!--/PR--> | Added CSV export of per-example evaluation scores |
+
+<sub>Under review: [Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei) · [TanStack AI](https://github.com/TanStack/ai/pull/2598) · [Ibis](https://github.com/ibis-project/ibis/pull/12282)</sub>
 
 ## Selected projects
 
+<a href="https://github.com/takaokensei/jurix"><img width="100%" src="./assets/jurix.svg" alt="Retrieving and checking a legal citation" /></a>
+
+**[Jurix](https://github.com/takaokensei/jurix)** · Legal search
+
+For my **PIBIC research at UFRN**, I built a tool to find which laws applied in Natal on a given date and verify citations in the original PDFs.
+
+<sub>RAG · PostgreSQL · pgvector</sub> · **[Try the legal search demo ↗](https://takaokensei.github.io/takaokensei/?lang=en#jurix)**
+
 <table>
   <tr>
-    <td width="50%" valign="top">
-      <a href="https://github.com/takaokensei/jurix"><img width="100%" src="./assets/jurix.svg" alt="Retrieving and checking a legal citation" /></a>
-      <br/><br/>
-      <strong><a href="https://github.com/takaokensei/jurix">Jurix</a></strong> · Legal search
-      <p>For my <b>PIBIC research at UFRN</b>, I built a tool to find which laws applied in Natal on a given date and verify citations in the original PDFs.</p>
-      <sub>RAG · PostgreSQL · pgvector</sub><p><a href="https://takaokensei.github.io/takaokensei/?lang=en#jurix">Try the legal search demo</a></p>
-    </td>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://github.com/takaokensei/newslens-classifier"><img width="100%" src="./assets/newslens.svg" alt="Loading and first prediction times for BERT and TF-IDF" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newslens-classifier">NewsLens</a></strong> · Text classification
-      <p>On 63 held-out articles, BERT + SVM scored 100% accuracy and TF-IDF + SVM 96.8%. Loading and prediction averaged <b>2.23 s and 0.08 s</b> over five runs, with BERT cached after the first run.</p>
+      <p>TF-IDF + SVM got 96.8% of 63 held-out articles right and was <b>about 28 times faster</b> than BERT + SVM, which got all 63.</p>
       <sub>SVM · scikit-learn · FastAPI</sub>
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://github.com/takaokensei/nlp-clustering-benchmark"><img width="100%" src="./assets/clustering.svg" alt="Illustration of six distinct topic clusters" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/nlp-clustering-benchmark">NLP Clustering</a></strong> · Embeddings
       <p>I grouped short Portuguese texts by topic. On PT-6, BGE-M3 with K-Means reached an <b>adjusted Rand index of 0.941</b>.</p>
       <sub>BGE-M3 · K-Means · TF-IDF</sub>
     </td>
-    <td width="50%" valign="top">
+    <td width="33%" valign="top">
       <a href="https://github.com/takaokensei/newsgraph"><img width="100%" src="./assets/newsgraph.svg" alt="A news article connected to people and places" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newsgraph">NewsGraph</a></strong> · Knowledge graphs
@@ -54,27 +65,14 @@ My research focuses on **retrieval-augmented generation (RAG)** and **LLM evalua
 </table>
 
 <details>
-<summary><b>More projects</b> · Multi-agent systems and visualization</summary>
+<summary><b>More projects</b> · Agents and visualization</summary>
 
+- [Research agent](https://huggingface.co/spaces/takaokensei/Research-Agent-Agents-Course) · Open-model agent that scored 55% (11/20) on the Hugging Face Agents Course final, a set of GAIA questions; built with AI assistance ([what failed and why](https://huggingface.co/spaces/takaokensei/Research-Agent-Agents-Course/blob/main/ESTUDO_DE_CASO.md))
 - [VerbaFlow](https://github.com/takaokensei/VerbaFlow) · Multi-agent workflows with CrewAI
 - [News Clustering + LLM](https://github.com/takaokensei/news-clustering-llm) · Topic discovery and automatic labels for Portuguese news
 - [IntraSOM Kohonen](https://github.com/takaokensei/intrasom-kohonen) · Interactive React dashboard for self-organizing maps
 
 </details>
-
-## Open source
-
-Selected public contributions to AI and data tooling. Links show the latest review status.
-
-| Project | Contribution | Status |
-|---|---|---|
-| [Apache PyIceberg #4977](https://github.com/apache/iceberg-python/pull/4977) · [#4978](https://github.com/apache/iceberg-python/pull/4978) | Fixed filters and reads that failed on tables with UUID columns, with regression tests | Merged |
-| [Apache Otava #221](https://github.com/apache/otava/pull/221) · [#222](https://github.com/apache/otava/pull/222) | Fixed JSON imports with missing attributes and log reports that changed version numbers, with regression tests | Merged |
-| [OSEL #108](https://github.com/orridian/osel/pull/108) · [Diff and tests](https://github.com/orridian/osel/pull/108/files) | Added CSV export of per-example evaluation scores, with CLI tests | Merged |
-| [Apple Design Skill #14](https://github.com/dickwu/apple-design-skill/pull/14) | Added web design tokens and automated contrast checks | Merged |
-| [Apache Ossie #747](https://github.com/apache/ossie-converters/pull/747) · [#755](https://github.com/apache/ossie-converters/pull/755) · [#757](https://github.com/apache/ossie-converters/pull/757) · [All 8 PRs](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei) | Proposed fixes for formulas that changed meaning when converted between Sigma, dbt, Tableau and SQL, with regression tests | Open |
-| [TanStack AI #2598](https://github.com/TanStack/ai/pull/2598) · [Diff and tests](https://github.com/TanStack/ai/pull/2598/files) | Proposed a fix for tool-call batches during transcript replay, with unit and end-to-end tests | Open |
-| [Pydantic AI #19196](https://github.com/pydantic/pydantic-ai/pull/19196) · [Diff and tests](https://github.com/pydantic/pydantic-ai/pull/19196/files) | Proposed cancellation handling for background session scans, with a regression test | Draft |
 
 <details>
 <summary><b>Technologies</b></summary>
@@ -121,27 +119,6 @@ Selected public contributions to AI and data tooling. Links show the latest revi
   <img width="339" src="https://readme-stats-mocha-xi.vercel.app/api/top-langs/?username=takaokensei&layout=compact&theme=tokyonight&hide_border=true&bg_color=0C1629&title_color=80DEEB&text_color=D4E2FA&icon_color=80DEEB&hide=jupyter%20notebook&langs_count=8&border_radius=13&disable_animations=true&custom_title=Languages&v=2" alt="Most used languages across GitHub repositories" />
 </div>
 
-<details>
-<summary>Lines of code by language · Updated weekly</summary>
-
-<!--LOC:START-->
-| Language | Lines of code | Share | |
-|---|--:|--:|---|
-| Python | 142,166 | 38.6% | `████████░░░░░░░░░░░░` |
-| TypeScript | 77,893 | 21.1% | `████░░░░░░░░░░░░░░░░` |
-| Kotlin | 61,965 | 16.8% | `███░░░░░░░░░░░░░░░░░` |
-| JavaScript | 40,752 | 11.1% | `██░░░░░░░░░░░░░░░░░░` |
-| CSS | 10,925 | 3.0% | `█░░░░░░░░░░░░░░░░░░░` |
-| HTML | 7,790 | 2.1% | `░░░░░░░░░░░░░░░░░░░░` |
-| Java | 7,089 | 1.9% | `░░░░░░░░░░░░░░░░░░░░` |
-| Rust | 5,362 | 1.5% | `░░░░░░░░░░░░░░░░░░░░` |
-| Other | 14,814 | 4.0% | `█░░░░░░░░░░░░░░░░░░░` |
-| **Total** | **368,756** | 100% | |
-
-<sub>31 public + private repositories (forks excluded) · generated and vendored files ignored · updated 2026-12-07 (UTC)</sub>
-<!--LOC:END-->
-
-</details>
 </details>
 
 ---
