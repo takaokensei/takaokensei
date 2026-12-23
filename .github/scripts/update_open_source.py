@@ -13,55 +13,61 @@ import re
 import subprocess
 import sys
 import tempfile
+import urllib.parse
 import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
 RESUME_LINES = 5  # fixed size, so the resume stays on one page
 ROOT = Path(__file__).resolve().parents[2]
-QUERY = """query($q: String!, $after: String) {
-  search(query: $q, type: ISSUE, first: 100, after: $after) {
-    issueCount
-    pageInfo { hasNextPage endCursor }
-    nodes { ... on PullRequest { number url state isDraft reviewDecision repository { nameWithOwner } } }
-  }
-}"""
 WORDS = {
     "en": ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
     "pt": ["nenhum", "um", "dois", "três", "quatro", "cinco", "seis", "sete", "oito", "nove", "dez"],
 }
 
 
-def fetch(user, token):
-    pulls, after = [], None
+def search(query, token):
+    """Use the REST search: the workflow token gets empty pull requests from GraphQL."""
+    items, page = [], 1
     while True:
-        variables = {"q": f"type:pr author:{user} -user:{user} is:public", "after": after}
         request = urllib.request.Request(
-            "https://api.github.com/graphql",
-            data=json.dumps({"query": QUERY, "variables": variables}).encode(),
-            headers={"Authorization": f"Bearer {token}"},
+            f"https://api.github.com/search/issues?q={urllib.parse.quote(query)}&per_page=100&page={page}",
+            headers={"Accept": "application/vnd.github+json"},
         )
+        if token:
+            request.add_header("Authorization", f"Bearer {token}")
         with urllib.request.urlopen(request, timeout=30) as response:
             data = json.load(response)
-        if data.get("errors"):
-            sys.exit(f"GitHub returned an error; nothing changed: {data['errors']}")
-        search = data["data"]["search"]
-        pulls += search["nodes"]
-        if not search["pageInfo"]["hasNextPage"]:
-            break
-        after = search["pageInfo"]["endCursor"]
-    if len(pulls) != search["issueCount"]:
-        sys.exit(f"Got {len(pulls)} of {search['issueCount']} pull requests; nothing changed.")
-    return pulls
+        if data["incomplete_results"]:
+            sys.exit("GitHub returned incomplete results; nothing changed.")
+        items += data["items"]
+        if len(items) >= data["total_count"]:
+            return items
+        if not data["items"]:
+            sys.exit(f"Got {len(items)} of {data['total_count']} pull requests; nothing changed.")
+        page += 1
+
+
+def fetch(user, token):
+    query = f"type:pr author:{user} -user:{user} is:public"
+    approved = {item["html_url"] for item in search(f"{query} is:open review:approved", token)}
+    return [{
+        "repo": item["repository_url"].split("/repos/")[1],
+        "number": item["number"],
+        "url": item["html_url"],
+        "state": "MERGED" if item["pull_request"]["merged_at"] else item["state"].upper(),
+        "draft": item["draft"],
+        "approved": item["html_url"] in approved,
+    } for item in search(query, token)]
 
 
 def group(config, pulls, user):
     merged, opened = defaultdict(list), defaultdict(list)
     for pull in pulls:
-        repo = pull["repository"]["nameWithOwner"].lower()
+        repo = pull["repo"].lower()
         if pull["state"] == "MERGED":
             merged[repo].append(pull)
-        elif pull["state"] == "OPEN" and not pull["isDraft"]:
+        elif pull["state"] == "OPEN" and not pull["draft"]:
             opened[repo].append(pull)
 
     def link(repo, found, query):
@@ -82,7 +88,7 @@ def group(config, pulls, user):
     for item in config["projects"]:
         found = opened.get(item["repo"].lower(), [])
         if found and item["repo"].lower() not in shown:
-            approved = all(pull["reviewDecision"] == "APPROVED" for pull in found)
+            approved = all(pull["approved"] for pull in found)
             review.append({**item, "count": len(found), "approved": approved,
                            "url": link(item["repo"], found, "is%3Aopen")})
     return projects, review, sorted(merged)
@@ -195,7 +201,7 @@ def bust_cache(docs):
 def main():
     user = os.environ["GH_USER"]
     config = json.loads((ROOT / "open-source.json").read_text(encoding="utf-8"))
-    projects, review, new = group(config, fetch(user, os.environ["GH_TOKEN"]), user)
+    projects, review, new = group(config, fetch(user, os.environ.get("GH_TOKEN")), user)
     if not projects:
         sys.exit("No merged pull requests found; nothing changed.")
 
