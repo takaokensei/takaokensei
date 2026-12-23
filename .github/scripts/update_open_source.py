@@ -27,7 +27,7 @@ WORDS = {
 
 
 def search(query, token):
-    """Use the REST search: the workflow token gets empty pull requests from GraphQL."""
+    """Return every issue or pull request that matches a GitHub search."""
     items, page = [], 1
     while True:
         request = urllib.request.Request(
@@ -49,16 +49,21 @@ def search(query, token):
 
 
 def fetch(user, token):
-    query = f"type:pr author:{user} -user:{user} is:public"
-    approved = {item["html_url"] for item in search(f"{query} is:open review:approved", token)}
+    """Filter in the query: the workflow token gets results without state or draft fields."""
+    def find(filters):
+        items = search(f"type:pr author:{user} -user:{user} is:public {filters}", token)
+        return {(item["repository_url"].split("/repos/")[1], item["number"]) for item in items}
+
+    merged = find("is:merged")
+    approved = find("is:open draft:false review:approved")
+    opened = find("is:open draft:false")
     return [{
-        "repo": item["repository_url"].split("/repos/")[1],
-        "number": item["number"],
-        "url": item["html_url"],
-        "state": "MERGED" if item["pull_request"]["merged_at"] else item["state"].upper(),
-        "draft": item["draft"],
-        "approved": item["html_url"] in approved,
-    } for item in search(query, token)]
+        "repo": repo,
+        "number": number,
+        "url": f"https://github.com/{repo}/pull/{number}",
+        "state": "MERGED" if (repo, number) in merged else "OPEN",
+        "approved": (repo, number) in approved,
+    } for repo, number in sorted(merged | opened)]
 
 
 def group(config, pulls, user):
@@ -67,7 +72,7 @@ def group(config, pulls, user):
         repo = pull["repo"].lower()
         if pull["state"] == "MERGED":
             merged[repo].append(pull)
-        elif pull["state"] == "OPEN" and not pull["draft"]:
+        elif pull["state"] == "OPEN":
             opened[repo].append(pull)
 
     def link(repo, found, query):
