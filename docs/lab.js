@@ -43,7 +43,7 @@
     }
   };
   function jurix({box,t,options,save,data}){
-    const samples=[['260','Art. 260'],['pinturas','pinturas'],['protocolo','protocolo']];
+    const samples=[['protocolo','protocolo'],['260','Art. 260'],['pinturas','pinturas']];
     const field=el('div','lookup'),input=el('input'),results=el('div','hits'),msg=status();
     input.type='search';input.placeholder=t('Ex. 260 ou pinturas','Try 260 or pinturas');
     input.autocomplete='off';input.maxLength=90;input.spellcheck=false;input.lang='pt-BR';
@@ -71,7 +71,7 @@
       }
     }
     input.oninput=()=>run(input.value);
-    input.value=samples.some(([q])=>q===options.example)?options.example:'260';run(input.value);
+    input.value=samples.some(([q])=>q===options.example)?options.example:'protocolo';run(input.value);
     return {capture:()=>input.value,restore:value=>{input.value=value;run(value);}};
   }
 

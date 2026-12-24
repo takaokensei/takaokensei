@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 212" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title desc">
+  <title id="title">Jurix</title>
+  <desc id="desc">Trecho do artigo 259 da Lei Complementar nº 258/2024 de Natal, página 59, com a frase encontrada em destaque.</desc>
+  <defs>
+    <radialGradient id="cast"><stop stop-color="#00061a" stop-opacity=".62"/><stop offset="1" stop-color="#00061a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="folder" x2=".9" y2="1"><stop stop-color="#b0e4ff"/><stop offset=".3" stop-color="#53a7ff"/><stop offset=".77" stop-color="#2748d6"/><stop offset="1" stop-color="#5767ee"/></linearGradient>
+    <linearGradient id="paper" x1=".15" y1="0" x2=".88" y2="1"><stop stop-color="#fff"/><stop offset=".6" stop-color="#f5f9ff"/><stop offset="1" stop-color="#c9daf6"/></linearGradient>
+    <linearGradient id="fold" x2="1" y2="1"><stop stop-color="#d7e9ff"/><stop offset=".66" stop-color="#9ebce4"/><stop offset="1" stop-color="#f5fbff"/></linearGradient>
+    <radialGradient id="mint" cx=".25" cy=".13" r=".94"><stop stop-color="#adffed"/><stop offset=".51" stop-color="#26dfb9"/><stop offset="1" stop-color="#008c74"/></radialGradient>
+  </defs>
+  <style>
+    .compact{display:none}@media(max-aspect-ratio:2/1){.wide{display:none}.compact{display:inline}}
+    @media(prefers-reduced-motion:no-preference){
+      .mark{transform-box:fill-box;transform-origin:left;animation:mark 9s cubic-bezier(.45,0,.3,1) infinite}
+      .second{animation-name:second}
+      .seal{animation:found 9s ease-in-out infinite}
+      .check{animation:confirm 9s ease-in-out infinite}
+      @keyframes mark{0%{transform:scaleX(0)}7%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+      @keyframes second{0%,6%{transform:scaleX(0)}12%,95%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+      @keyframes found{0%,11%,100%{transform:scale(0)}17%{transform:scale(1.13)}22%,97%{transform:scale(1)}}
+      @keyframes confirm{0%,15%{stroke-dashoffset:1}22%,100%{stroke-dashoffset:0}}
+    }
+  </style>
+  <g class="wide">
+    <ellipse cx="280" cy="190" rx="240" ry="20" fill="url(#cast)"/>
+    <rect x="58" y="22" width="444" height="164" rx="20" fill="url(#folder)" stroke="#bbb9ff" stroke-width="1.8" transform="rotate(-3.2 280 104)"/>
+    <rect x="52" y="18" width="456" height="166" rx="19" fill="url(#folder)" stroke="#b4efff" stroke-width="2" transform="rotate(1.5 280 104)"/>
+    <path d="M47 29q0-17 17-17H477l36 36V169q0 17-17 17H64q-17 0-17-17Z" fill="url(#paper)" stroke="#fff" stroke-width="1.6"/>
+    <path d="M477 12v20q0 16 16 16h20Z" fill="url(#fold)"/>
+    <g font-family="system-ui,Segoe UI,Arial,sans-serif">
+      <text x="76" y="53" font-size="28" font-weight="700" fill="#12305f" textLength="105" lengthAdjust="spacingAndGlyphs">Art. 259</text><text x="466" y="53" font-size="23.5" font-weight="500" fill="#435f8c" text-anchor="end" textLength="77" lengthAdjust="spacingAndGlyphs">pág. 59</text>
+      <rect x="76" y="68" width="390" height="7" rx="3.5" fill="#b9c9e4"/>
+    <g class="mark "><rect x="69" y="84" width="367" height="35" rx="6" fill="#bfe1ff"/><rect x="69" y="117" width="367" height="3" rx="1.5" fill="#0a6fe6"/></g>
+    <text x="76" y="110" font-size="25" font-weight="600" fill="#0f2a55" textLength="353" lengthAdjust="spacingAndGlyphs">as legislações vigentes na data</text>
+    <g class="mark second"><rect x="69" y="123" width="316" height="35" rx="6" fill="#bfe1ff"/><rect x="69" y="156" width="316" height="3" rx="1.5" fill="#0a6fe6"/></g>
+    <text x="76" y="149" font-size="25" font-weight="600" fill="#0f2a55" textLength="302" lengthAdjust="spacingAndGlyphs">do protocolo do processo.</text>
+      <rect x="76" y="168" width="236" height="7" rx="3.5" fill="#b9c9e4"/>
+    </g>
+    <g transform="translate(487 162) scale(0.962)">
+      <g class="seal">
+        <circle cy="4" r="28" fill="url(#cast)"/><circle r="26" fill="url(#mint)" stroke="#dafff5" stroke-width="2"/>
+        <path d="M-15-11q9-11 23-9q-15 1-23 9" fill="#fff" opacity=".6"/>
+        <path class="check" pathLength="1" stroke-dasharray="1" d="M-11 1-3 9 12-8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+  <g class="compact">
+    <ellipse cx="280" cy="196" rx="98" ry="15" fill="url(#cast)"/>
+    <rect x="200" y="18" width="156" height="176" rx="19" fill="url(#folder)" stroke="#bbb9ff" stroke-width="1.8" transform="rotate(-9 278 106)"/>
+    <rect x="200" y="14" width="156" height="180" rx="19" fill="url(#folder)" stroke="#b4efff" stroke-width="2" transform="rotate(4 278 106)"/>
+    <path d="M198 28q0-17 17-17H331l31 31V181q0 17-17 17H215q-17 0-17-17Z" fill="url(#paper)" stroke="#fff" stroke-width="1.6"/>
+    <path d="M331 11v17q0 14 14 14h17Z" fill="url(#fold)"/>
+    <g font-family="system-ui,Segoe UI,Arial,sans-serif"><text x="215" y="62" font-size="29" font-weight="700" fill="#12305f" textLength="109" lengthAdjust="spacingAndGlyphs">Art. 259</text></g>
+    <rect x="216" y="78" width="122" height="9" rx="4.5" fill="#b9c9e4"/>
+    <g class="mark"><rect x="210" y="97" width="136" height="22" rx="5" fill="#bfe1ff"/></g><g class="mark second"><rect x="210" y="123" width="104" height="22" rx="5" fill="#bfe1ff"/></g>
+    <rect x="216" y="103.5" width="124" height="9" rx="4.5" fill="#1f5fc4"/><rect x="216" y="129.5" width="92" height="9" rx="4.5" fill="#1f5fc4"/>
+    <rect x="216" y="156" width="118" height="9" rx="4.5" fill="#b9c9e4"/><rect x="216" y="174" width="84" height="9" rx="4.5" fill="#b9c9e4"/>
+    <g transform="translate(352 178) scale(1.038)">
+      <g class="seal">
+        <circle cy="4" r="28" fill="url(#cast)"/><circle r="26" fill="url(#mint)" stroke="#dafff5" stroke-width="2"/>
+        <path d="M-15-11q9-11 23-9q-15 1-23 9" fill="#fff" opacity=".6"/>
+        <path class="check" pathLength="1" stroke-dasharray="1" d="M-11 1-3 9 12-8" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+</svg>

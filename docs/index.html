@@ -13,10 +13,10 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=13">
+  <link rel="stylesheet" href="./style.css?v=14">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
-  <link rel="stylesheet" href="./lab.css?v=7">
-  <script defer src="./lab.js?v=9"></script>
+  <link rel="stylesheet" href="./lab.css?v=8">
+  <script defer src="./lab.js?v=10"></script>
   <script defer src="./app.js?v=5a65bd3f"></script>
   <script defer src="./art.js?v=7"></script>
   <script defer src="./glass.js?v=7"></script>
@@ -142,12 +142,12 @@
     </div>
     <div id="track">
         <article class="project jurix" id="jurix">
-          <a class="poster" aria-describedby="summary-jurix stack-jurix" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-jurix art-jurix stack-jurix" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
             <span data-en="Legal search" class="category">Busca jurídica</span>
             <h3>Jurix</h3>
             <p id="summary-jurix" data-en="Which passage of the law supports an answer?">Onde está o trecho da lei que sustenta uma resposta?</p>
             <span class="stack" id="stack-jurix">RAG, PostgreSQL, pgvector, Django</span>
-            <img width="560" height="212" alt="" src="./assets/jurix.svg?v=6" decoding="async" >
+            <img width="560" height="212" id="art-jurix" alt="Exemplo de resultado: artigo 259, página 59, com o trecho “as legislações vigentes na data do protocolo do processo” em destaque." data-alt-en="Sample result: article 259, page 59, with the matching passage highlighted in Portuguese." src="./assets/jurix-pt.svg?v=7" data-src-en="./assets/jurix.svg?v=7" decoding="async">
             <span class="card-action"><span data-en="Search the law">Pesquisar na lei</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
@@ -192,7 +192,7 @@
             <h3>NewsLens</h3>
             <p id="summary-newslens" data-en="How much extra time is higher accuracy worth?">Quanto tempo vale um ganho de acurácia?</p>
             <span class="stack" id="stack-newslens">Python, BERT, scikit-learn, Streamlit</span>
-            <img width="560" height="212" alt="" src="./assets/newslens-pt.svg?v=6" decoding="async" >
+            <img width="560" height="212" alt="" src="./assets/newslens-pt.svg?v=6" data-src-en="./assets/newslens.svg?v=6" decoding="async">
             <span class="card-action"><span data-en="Compare models">Comparar modelos</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
@@ -209,12 +209,12 @@
           </template>
         </article>
         <article class="project clustering" id="clustering">
-          <a class="poster" aria-describedby="summary-clustering stack-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-clustering art-clustering stack-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
             <span data-en="Unsupervised learning" class="category">Aprendizado não supervisionado</span>
             <h3>NLP Clustering</h3>
             <p id="summary-clustering" data-en="Does the best clustering method change with the texts?">O melhor método de agrupamento muda com os textos?</p>
             <span class="stack" id="stack-clustering">BGE-M3, K-Means, TF-IDF, Python</span>
-            <img width="560" height="212" alt="" src="./assets/clustering.svg?v=6" decoding="async">
+            <img width="560" height="212" id="art-clustering" alt="Notas de 48 combinações. Em português, vence BGE-M3 com K-Means, ARI 0,941. Em inglês, vence GTE com GMM, ARI 0,638." data-alt-en="Scores of 48 combinations. In Portuguese, BGE-M3 with K-Means wins, ARI 0.941. In English, GTE with GMM wins, ARI 0.638." src="./assets/clustering-pt.svg?v=7" data-src-en="./assets/clustering.svg?v=7" decoding="async">
             <span class="card-action"><span data-en="Explore results">Explorar resultados</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
@@ -224,19 +224,19 @@
             <div class="lab"></div>
             <div class="method">
               <h3 data-en="How I compared methods">Como fiz a comparação</h3>
-              <p data-en="I used the original labels to evaluate agreement between the clusters and known topics. Higher scores mean better agreement on that dataset. The illustration is conceptual. The table shows the measurements.">Usei os rótulos originais para avaliar a concordância entre os grupos descobertos e os temas conhecidos. Uma pontuação maior indica maior concordância nessa base. A ilustração é conceitual. A tabela mostra os resultados do experimento.</p>
+              <p data-en="I used the original labels to evaluate agreement between the clusters and known topics. Higher scores mean better agreement on that dataset. In the illustration, each square is one of the 48 ARI scores. Lighter squares scored higher, and the outline marks the best one for each dataset: PT-6 in Portuguese and 20NG6 in English.">Usei os rótulos originais para avaliar a concordância entre os grupos descobertos e os temas conhecidos. Uma pontuação maior indica maior concordância nessa base. Na ilustração, cada quadrado é uma das 48 notas de ARI. Quanto mais claro, maior a nota. O contorno marca a melhor de cada base: PT-6, em português, e 20NG6, em inglês.</p>
               <ul class="tech"><li>BGE-M3</li><li>K-Means</li><li>TF-IDF</li><li>Python</li></ul>
               <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/nlp-clustering-benchmark"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/nlp-clustering-benchmark#run-it"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://github.com/takaokensei/nlp-clustering-benchmark/blob/c6344bfca6c1828d633560d45bfee0d1c7a6fe03/results/tables/clustering_results.csv"><span data-en="Original table">Tabela original</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a class="to-note" href="#nota-clustering"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Read research note">Ler nota técnica</span></a></div>
             </div>
           </template>
         </article>
         <article class="project newsgraph" id="newsgraph">
-          <a class="poster" aria-describedby="summary-newsgraph stack-newsgraph" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-newsgraph art-newsgraph stack-newsgraph" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
             <span data-en="Knowledge graphs" class="category">Grafos de conhecimento</span>
             <h3>NewsGraph</h3>
             <p id="summary-newsgraph" data-en="Which entities connect one article to another?">Que entidades ligam uma notícia a outra?</p>
             <span class="stack" id="stack-newsgraph">Llama 3, Neo4j, Python</span>
-            <img width="560" height="212" alt="" src="./assets/newsgraph.svg?v=6" decoding="async" loading="lazy" >
+            <img width="560" height="212" id="art-newsgraph" alt="Exemplo do grafo: São Paulo liga a notícia sobre startups brasileiras à notícia sobre a indústria automobilística." data-alt-en="Example from the graph: São Paulo connects the article on Brazilian startups to the article on the automotive industry." src="./assets/newsgraph-pt.svg?v=7" data-src-en="./assets/newsgraph.svg?v=7" decoding="async" loading="lazy">
             <span class="card-action"><span data-en="Explore the graph">Explorar o grafo</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>
@@ -265,12 +265,12 @@
           </template>
         </article>
         <article class="project verbaflow" id="verbaflow">
-          <a class="poster" aria-describedby="summary-verbaflow stack-verbaflow" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-verbaflow art-verbaflow stack-verbaflow" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
             <span data-en="Multi-agent systems" class="category">Sistemas multiagentes</span>
             <h3>VerbaFlow</h3>
             <p id="summary-verbaflow" data-en="How do three agents investigate a text’s context?">Como três agentes investigam o contexto de um texto?</p>
             <span class="stack" id="stack-verbaflow">CrewAI, Streamlit, Python</span>
-            <img width="560" height="212" alt="" src="./assets/verbaflow.svg?v=6" decoding="async" loading="lazy">
+            <img width="560" height="212" id="art-verbaflow" alt="Três etapas em sequência: classificar, pesquisar e sintetizar." data-alt-en="Three steps in sequence: classify, research and synthesize." src="./assets/verbaflow-pt.svg?v=7" data-src-en="./assets/verbaflow.svg?v=7" decoding="async" loading="lazy">
             <span class="card-action"><span data-en="Follow the steps">Seguir as etapas</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
           <template>

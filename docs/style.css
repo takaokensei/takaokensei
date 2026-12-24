@@ -369,9 +369,8 @@ html:has(body.paused){scroll-behavior:auto}
 @media(prefers-reduced-transparency:reduce){nav,.topbar{background:var(--bg)}}
 @media(forced-colors:active){.role{color:CanvasText}.poster,.round,.btn,.social{border:1px solid ButtonText}}
 
-.project.newslens .poster img,.project.newsgraph .poster img{width:110%;margin-bottom:1.6rem}
-.project.jurix .poster img{width:132%;margin-bottom:1.2rem}
-@media(max-width:700px){.project.newslens .poster img,.project.newsgraph .poster img{width:108%;margin-bottom:1.55rem}}
+.project.newslens .poster img{width:110%;margin-bottom:1.6rem}
+@media(max-width:700px){.project.newslens .poster img{width:108%;margin-bottom:1.55rem}}
 @media(max-width:405px){
   .social{width:44px;height:44px}
   .actions{gap:.5rem}

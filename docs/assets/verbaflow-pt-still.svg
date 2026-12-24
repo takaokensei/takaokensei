@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 212" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title desc">
+  <title id="title">VerbaFlow</title>
+  <desc id="desc">Três agentes em sequência: um classifica o texto, outro pesquisa o contexto e o último sintetiza o relatório.</desc>
+  <defs>
+    <radialGradient id="cast"><stop stop-color="#00061a" stop-opacity=".62"/><stop offset="1" stop-color="#00061a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="peach" cx=".32" cy=".15" r=".93"><stop stop-color="#fff2c8"/><stop offset=".41" stop-color="#ffad65"/><stop offset=".79" stop-color="#fa633e"/><stop offset="1" stop-color="#cc2a5a"/></radialGradient>
+    <radialGradient id="azure" cx=".32" cy=".15" r=".93"><stop stop-color="#c8ffff"/><stop offset=".42" stop-color="#53daff"/><stop offset=".8" stop-color="#2574ff"/><stop offset="1" stop-color="#4938cb"/></radialGradient>
+    <radialGradient id="orchid" cx=".32" cy=".15" r=".93"><stop stop-color="#fff0ff"/><stop offset=".39" stop-color="#f19cff"/><stop offset=".76" stop-color="#ad51ff"/><stop offset="1" stop-color="#6321c4"/></radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".36" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".44"/><stop offset=".69" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity=".73"/></linearGradient>
+    <linearGradient id="screen" x1=".32" y1="0" x2=".61" y2="1"><stop stop-color="#040521"/><stop offset=".43" stop-color="#101733"/><stop offset="1" stop-color="#292244"/></linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2=".2" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="150" x2="410"><stop stop-color="#ff9562"/><stop offset=".5" stop-color="#86e9ff"/><stop offset="1" stop-color="#e999ff"/></linearGradient>
+    <path id="shell" d="M0-59C28-59 42-59 51-48S59-23 59 0 60 37 49 49 25 59 0 59-37 60-49 49-59 25-59 0-60-37-49-49-25-59 0-59Z"/>
+    <g id="finish">
+      <use href="#shell" fill="none" stroke="url(#rim)" stroke-width="2.5"/>
+      <path d="M-54-12Q-58-53-20-54H21Q47-54 51-35Q24-45-12-31T-54-12" fill="url(#glint)"/>
+      <rect x="-42" y="-42" width="84" height="84" rx="27" fill="#0c113a" fill-opacity=".38" stroke="url(#rim)" stroke-width="2"/>
+      <rect x="-39" y="-39" width="78" height="78" rx="24" fill="url(#screen)"/>
+      <path d="M-37-9Q-35-37-13-37H15Q30-36 35-24Q14-29-6-20T-37-9" fill="url(#glint)" opacity=".34"/>
+    </g>
+  </defs>
+  <style>
+    .compact{display:none}@media(max-aspect-ratio:2/1){.wide{display:none}.compact{display:inline}}
+  </style>
+  <g class="wide">
+    <g fill="none" stroke="url(#wire)" stroke-linecap="round"><g stroke-width="13.0" opacity=".13"><path d="M150 80H234"/><path d="M326 80H410"/></g><g stroke-width="5" opacity=".83"><path d="M150 80H234"/><path d="M326 80H410"/></g><g stroke="#fff" stroke-width="6.5"><path class="packet step1" pathLength="100" stroke-dasharray="13 110" opacity="0" d="M150 80H234"/><path class="packet step2" pathLength="100" stroke-dasharray="13 110" opacity="0" d="M326 80H410"/></g></g>
+    <ellipse cx="104" cy="137" rx="64" ry="11" fill="url(#cast)"/>
+    <g transform="translate(104 80) scale(0.92)"><g class="relay step1">
+      <use href="#shell" y="4" fill="#ac2d50"/><use href="#shell" fill="url(#peach)"/><use href="#finish"/>
+      <g fill="none" stroke="#ffe9cf" color="#ffe9cf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.06)"><path d="M-19-15H1L20 3 4 20-19-1Z"/><circle cx="-10" cy="-6" r="2.6" fill="currentColor"/></g>
+    </g></g>
+    <ellipse cx="280" cy="137" rx="64" ry="11" fill="url(#cast)"/>
+    <g transform="translate(280 80) scale(0.92)"><g class="relay step2">
+      <use href="#shell" y="4" fill="#3738bb"/><use href="#shell" fill="url(#azure)"/><use href="#finish"/>
+      <g fill="none" stroke="#c9fbff" color="#c9fbff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.06)"><circle cx="-3" cy="-3" r="15"/><path d="M8.500 8.500 19 19M-18-3H12M-3-18C4-10 4 4-3 12M-3-18C-10-10-10 4-3 12"/></g>
+    </g></g>
+    <ellipse cx="456" cy="137" rx="64" ry="11" fill="url(#cast)"/>
+    <g transform="translate(456 80) scale(0.92)"><g class="relay step3">
+      <use href="#shell" y="4" fill="#621abc"/><use href="#shell" fill="url(#orchid)"/><use href="#finish"/>
+      <g fill="none" stroke="#f9deff" color="#f9deff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.06)"><path d="M-14-20H6L16-10V20H-14Z"/><path d="M-6-4H8M-6 4H8M-6 12H3"/></g>
+    </g></g>
+    <g font-family="system-ui,Segoe UI,Arial,sans-serif"><text x="104" y="182" font-size="23.5" font-weight="600" fill="#fff6ef" text-anchor="middle" textLength="109" lengthAdjust="spacingAndGlyphs">Classificar</text><text x="280" y="182" font-size="23.5" font-weight="600" fill="#fff6ef" text-anchor="middle" textLength="104" lengthAdjust="spacingAndGlyphs">Pesquisar</text><text x="456" y="182" font-size="23.5" font-weight="600" fill="#fff6ef" text-anchor="middle" textLength="101" lengthAdjust="spacingAndGlyphs">Sintetizar</text></g>
+  </g>
+  <g class="compact">
+    <g fill="none" stroke="url(#wire)" stroke-linecap="round"><g stroke-width="18.2" opacity=".13"><path d="M212 42C268 42 276 60 280 104"/><path d="M280 108C284 152 292 170 348 170"/></g><g stroke-width="7" opacity=".83"><path d="M212 42C268 42 276 60 280 104"/><path d="M280 108C284 152 292 170 348 170"/></g><g stroke="#fff" stroke-width="9.1"><path class="packet step1" pathLength="100" stroke-dasharray="13 110" opacity="0" d="M212 42C268 42 276 60 280 104"/><path class="packet step2" pathLength="100" stroke-dasharray="13 110" opacity="0" d="M280 108C284 152 292 170 348 170"/></g></g>
+    <ellipse cx="211" cy="76" rx="40" ry="7" fill="url(#cast)"/>
+    <g transform="translate(211 41) scale(0.57)"><g class="relay step1">
+      <use href="#shell" y="4" fill="#ac2d50"/><use href="#shell" fill="url(#peach)"/><use href="#finish"/>
+      <g fill="none" stroke="#ffe9cf" color="#ffe9cf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.06)"><path d="M-19-15H1L20 3 4 20-19-1Z"/><circle cx="-10" cy="-6" r="2.6" fill="currentColor"/></g>
+    </g></g>
+    <ellipse cx="280" cy="141" rx="40" ry="7" fill="url(#cast)"/>
+    <g transform="translate(280 106) scale(0.57)"><g class="relay step2">
+      <use href="#shell" y="4" fill="#3738bb"/><use href="#shell" fill="url(#azure)"/><use href="#finish"/>
+      <g fill="none" stroke="#c9fbff" color="#c9fbff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.06)"><circle cx="-3" cy="-3" r="15"/><path d="M8.500 8.500 19 19M-18-3H12M-3-18C4-10 4 4-3 12M-3-18C-10-10-10 4-3 12"/></g>
+    </g></g>
+    <ellipse cx="349" cy="206" rx="40" ry="7" fill="url(#cast)"/>
+    <g transform="translate(349 171) scale(0.57)"><g class="relay step3">
+      <use href="#shell" y="4" fill="#621abc"/><use href="#shell" fill="url(#orchid)"/><use href="#finish"/>
+      <g fill="none" stroke="#f9deff" color="#f9deff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="scale(1.06)"><path d="M-14-20H6L16-10V20H-14Z"/><path d="M-6-4H8M-6 4H8M-6 12H3"/></g>
+    </g></g>
+  </g>
+</svg>

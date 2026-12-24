@@ -25,6 +25,15 @@
       el.dataset.labelPt ??= el.getAttribute('aria-label');
       el.setAttribute('aria-label', english ? el.dataset.labelEn : el.dataset.labelPt);
     }
+    for (const el of root.querySelectorAll('[data-alt-en]')) {
+      el.dataset.altPt ??= el.alt;
+      el.alt = english ? el.dataset.altEn : el.dataset.altPt;
+    }
+    // Drawings with words or decimal marks have one file per language.
+    for (const el of root.querySelectorAll('[data-src-en]')) {
+      el.dataset.srcPt ??= el.getAttribute('src');
+      el.src = artwork(english ? el.dataset.srcEn : el.dataset.srcPt);
+    }
   }
   // Text enlargement is independent of viewport zoom on a number of devices.
   function typeScale(){
@@ -56,7 +65,6 @@
     themeLabel();
     $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=ae240cd9');
     $('#notice').textContent = '';
-    $('.newslens .poster img').src = artwork(english?'./assets/newslens.svg?v=6':'./assets/newslens-pt.svg?v=6');
     motionLabel();
   }
   $('.lang').onclick = $('#case-lang').onclick = () => {

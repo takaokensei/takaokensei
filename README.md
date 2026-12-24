@@ -37,7 +37,7 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 
 ## Selected projects
 
-<a href="https://github.com/takaokensei/jurix"><img width="100%" src="./assets/jurix.svg" alt="Retrieving and checking a legal citation" /></a>
+<a href="https://github.com/takaokensei/jurix"><img width="100%" src="./assets/jurix.svg" alt="Article 259, page 59, with the matching passage highlighted in Portuguese" /></a>
 
 **[Jurix](https://github.com/takaokensei/jurix)** · Legal search
 
@@ -55,14 +55,14 @@ For my **PIBIC research at UFRN**, I built a tool to find which laws applied in 
       <sub>BERT · SVM · scikit-learn</sub>
     </td>
     <td width="33%" valign="top">
-      <a href="https://github.com/takaokensei/nlp-clustering-benchmark"><img width="100%" src="./assets/clustering.svg" alt="Illustration of six distinct topic clusters" /></a>
+      <a href="https://github.com/takaokensei/nlp-clustering-benchmark"><img width="100%" src="./assets/clustering.svg" alt="Scores of 48 combinations. BGE-M3 with K-Means wins in Portuguese and GTE with GMM wins in English" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/nlp-clustering-benchmark">NLP Clustering</a></strong> · Embeddings
       <p>I grouped short Portuguese texts by topic. On PT-6, BGE-M3 with K-Means reached an <b>adjusted Rand index of 0.941</b>.</p>
       <sub>BGE-M3 · K-Means · TF-IDF</sub>
     </td>
     <td width="33%" valign="top">
-      <a href="https://github.com/takaokensei/newsgraph"><img width="100%" src="./assets/newsgraph.svg" alt="A news article connected to people and places" /></a>
+      <a href="https://github.com/takaokensei/newsgraph"><img width="100%" src="./assets/newsgraph.svg" alt="São Paulo connects an article on Brazilian startups to one on the automotive industry" /></a>
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newsgraph">NewsGraph</a></strong> · Knowledge graphs
       <p>I ran <b>Llama 3 locally</b> to identify people, places and organizations in news stories, then mapped their connections in Neo4j.</p>

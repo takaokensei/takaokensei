@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 212" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="title desc">
+  <title id="title">NewsGraph</title>
+  <desc id="desc">Trecho do grafo: São Paulo liga a notícia sobre startups brasileiras à notícia sobre a indústria automobilística.</desc>
+  <defs>
+    <radialGradient id="cast"><stop stop-color="#00061a" stop-opacity=".62"/><stop offset="1" stop-color="#00061a" stop-opacity="0"/></radialGradient>
+    <radialGradient id="aqua" cx=".52" cy=".5" r=".54" fx=".3" fy=".12"><stop stop-color="#e1ffff"/><stop offset=".25" stop-color="#59ffe5"/><stop offset=".5" stop-color="#11c8bd"/><stop offset=".75" stop-color="#00757f"/><stop offset="1" stop-color="#6fffd6"/></radialGradient>
+    <linearGradient id="edge" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".25" stop-color="#dcfbff" stop-opacity=".53"/><stop offset=".5" stop-color="#6d86cb" stop-opacity=".36"/><stop offset=".75" stop-color="#abe7ff" stop-opacity=".74"/><stop offset="1" stop-color="#eff"/></linearGradient>
+    <linearGradient id="shine" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".62"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="paper" x1=".35" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".333" stop-color="#f2f7ff"/><stop offset=".667" stop-color="#cde3ff"/><stop offset="1" stop-color="#a4c5f8"/></linearGradient>
+    <linearGradient id="fold" x1=".85" y1=".1" x2=".15" y2=".92"><stop stop-color="#6b9ad4"/><stop offset=".5" stop-color="#b4d6ff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <linearGradient id="cover" x2=".28" y2="1"><stop stop-color="#1e67fe"/><stop offset=".5" stop-color="#5cacf9"/><stop offset="1" stop-color="#88e5ff"/></linearGradient>
+    <linearGradient id="spine" x2="0" y2="1"><stop stop-color="#d8eeff"/><stop offset=".5" stop-color="#6da1ff"/><stop offset="1" stop-color="#3d55d1"/></linearGradient>
+    <g id="news">
+      <ellipse cy="8" rx="74" ry="70" fill="url(#cast)"/>
+      <rect x="-50" y="-55" width="99" height="119" rx="17" transform="rotate(-10)" fill="url(#spine)" stroke="#accfff" stroke-width="2"/>
+      <path d="M-31-61H21L48-34V39Q48 56 31 56H-31Q-48 56-48 39V-44Q-48-61-31-61Z" fill="url(#paper)" stroke="#f9fcff" stroke-width="2.5"/>
+      <path d="M21-61V-43Q21-34 30-34H48Z" fill="url(#fold)" stroke="#faffff" stroke-width="1.3"/>
+      <rect x="-33" y="-43" width="41" height="9" rx="4.5" fill="#2b54b1"/><rect x="-33" y="-21" width="35" height="33" rx="5" fill="url(#cover)"/><circle cx="-23" cy="-11" r="4" fill="#fff"/>
+      <path d="M-33 5-22-5-15 1-6-9 2 0V7Q2 12-3 12H-28Q-33 12-33 7Z" fill="#2954d1"/>
+      <path d="M12-17H32M12-5H32M12 7H29M-30 23H31M-30 36H21" stroke="#4f74ac" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <g id="place">
+      <ellipse cy="6" rx="50" ry="46" fill="url(#cast)"/>
+      <circle r="37" fill="url(#aqua)" stroke="url(#edge)" stroke-width="2"/><circle cy="-1" r="33.8" stroke="#fff" stroke-opacity=".24" fill="none"/>
+      <path d="M-26-15C-20-39 25-39 28-15Q26-6 7-4Q-28 5-26-15Z" fill="url(#shine)"/>
+      <path fill="none" stroke="#fff" stroke-opacity=".67" stroke-width="2" stroke-linecap="round" d="M-29-17Q-22-29-12-31M15 30Q25 25 29 17"/>
+      <path fill="#fff" fill-rule="evenodd" d="M0 22C-3 22-17 4-17-6a17 17 0 0 1 34 0C17 4 3 22 0 22ZM-6.5-6a6.5 6.5 0 1 0 13 0a6.5 6.5 0 1 0-13 0"/>
+    </g>
+  </defs>
+  <style>
+    .compact{display:none}@media(max-aspect-ratio:2/1){.wide{display:none}.compact{display:inline}}
+  </style>
+  <g class="wide">
+    <path d="M122 68L50 25M122 68L47 101M122 68L194 19M122 68L203 117M438 68L512 25" fill="none" stroke="#7fc7d6" stroke-width="1.6" opacity=".5"/><g fill="#9fe3ee" opacity=".85"><circle cx="50" cy="25" r="5.5"/><circle cx="47" cy="101" r="5.5"/><circle cx="194" cy="19" r="5.5"/><circle cx="203" cy="117" r="5.5"/><circle cx="512" cy="25" r="5.5"/></g>
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#55efdb" stroke-width="4" opacity=".85"><path d="M158 70C186 70 206 72 234 72"/><path d="M402 70C374 70 354 72 326 72"/></g>
+      <g stroke="#fff" stroke-width="6.0" stroke-dasharray="12 110" opacity="0"><path class="packet" pathLength="100" d="M158 70C186 70 206 72 234 72"/><path class="packet" pathLength="100" d="M402 70C374 70 354 72 326 72"/></g>
+    </g>
+    <use href="#news" transform="translate(122 70) scale(.8)"/><use href="#news" transform="translate(438 70) scale(.8)"/>
+    <g transform="translate(280 72) scale(1.2)"><g class="target"><use href="#place"/></g></g>
+    <g font-family="system-ui,Segoe UI,Arial,sans-serif">
+      <text x="280" y="159" font-size="26" font-weight="700" fill="#92eadf" text-anchor="middle" textLength="121" lengthAdjust="spacingAndGlyphs">São Paulo</text>
+      <text x="122" y="159" font-size="23.5" font-weight="600" fill="#fff" text-anchor="middle" textLength="90" lengthAdjust="spacingAndGlyphs">Startups</text><text x="122" y="186.0" font-size="23.5" font-weight="600" fill="#fff" text-anchor="middle" textLength="110" lengthAdjust="spacingAndGlyphs">brasileiras</text><text x="438" y="159" font-size="23.5" font-weight="600" fill="#fff" text-anchor="middle" textLength="95" lengthAdjust="spacingAndGlyphs">Indústria</text><text x="438" y="186.0" font-size="23.5" font-weight="600" fill="#fff" text-anchor="middle" textLength="166" lengthAdjust="spacingAndGlyphs">automobilística</text>
+    </g>
+  </g>
+  <g class="compact">
+    <g fill="none" stroke-linecap="round">
+      <g stroke="#55efdb" stroke-width="5.5" opacity=".85"><path d="M206 76C208 104 222 115 244 115"/><path d="M354 76C352 104 338 115 316 115"/></g>
+      <g stroke="#fff" stroke-width="8.25" stroke-dasharray="12 110" opacity="0"><path class="packet" pathLength="100" d="M206 76C208 104 222 115 244 115"/><path class="packet" pathLength="100" d="M354 76C352 104 338 115 316 115"/></g>
+    </g>
+    <use href="#news" transform="translate(208 46) scale(.6)"/><use href="#news" transform="translate(352 46) scale(.6)"/>
+    <g transform="translate(280 112) scale(1.1)"><g class="target"><use href="#place"/></g></g>
+    <g font-family="system-ui,Segoe UI,Arial,sans-serif"><text x="280" y="196" font-size="32" font-weight="700" fill="#92eadf" text-anchor="middle" textLength="149" lengthAdjust="spacingAndGlyphs">São Paulo</text></g>
+  </g>
+</svg>
