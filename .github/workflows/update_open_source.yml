@@ -3,7 +3,7 @@ name: Update open source section
 
 on:
   schedule:
-    - cron: "17 9 * * *"   # every day, 06:17 in Natal
+    - cron: "17 */6 * * *"   # every 6 hours, because GitHub can start a run hours late
   workflow_dispatch:
   push:
     branches: [main]
@@ -63,6 +63,6 @@ jobs:
             title="Describe new project: $repo"
             found=$(gh issue list --state all --limit 200 --json title --jq '.[].title' | grep -Fxc "$title" || true)
             if [ "$found" = 0 ]; then
-              gh issue create --title "$title" --body "A pull request was merged in $repo. Add it to open-source.json to show it in the README, website and resumes. Close this issue to leave it out."
+              gh issue create --title "$title" --body "A pull request was merged in $repo. The README and website show it with the pull request titles. Add a description to open-source.json to replace them."
             fi
           done < new-projects.txt

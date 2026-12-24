@@ -2,8 +2,8 @@
 """Update the open source section of the README, website and resumes.
 
 Pull requests come from GitHub; names and descriptions come from open-source.json.
-A project appears only after it has a description there. Merged projects without
-one are written to new-projects.txt so the workflow can open an issue.
+A project without a description there appears with its pull request titles, and is
+written to new-projects.txt so the workflow can open an issue.
 """
 import hashlib
 import html
@@ -50,9 +50,13 @@ def search(query, token):
 
 def fetch(user, token):
     """Filter in the query: the workflow token gets results without state or draft fields."""
+    titles = {}
+
     def find(filters):
         items = search(f"type:pr author:{user} -user:{user} is:public {filters}", token)
-        return {(item["repository_url"].split("/repos/")[1], item["number"]) for item in items}
+        found = {(item["repository_url"].split("/repos/")[1], item["number"]): item["title"] for item in items}
+        titles.update(found)
+        return set(found)
 
     merged = find("is:merged")
     approved = find("is:open draft:false review:approved")
@@ -60,10 +64,20 @@ def fetch(user, token):
     return [{
         "repo": repo,
         "number": number,
+        "title": titles[repo, number],
         "url": f"https://github.com/{repo}/pull/{number}",
         "state": "MERGED" if (repo, number) in merged else "OPEN",
         "approved": (repo, number) in approved,
     } for repo, number in sorted(merged | opened)]
+
+
+def from_titles(pulls):
+    """Describe a new project with up to two pull request titles, without prefixes such as "fix(api):"."""
+    titles = [re.sub(r"^\w+(\([^)]*\))?!?:\s*", "", pull["title"]).replace("`", "").strip(" .") for pull in pulls[:2]]
+    text = "; ".join(title[:1].upper() + title[1:] for title in titles) + "."
+    repo = pulls[0]["repo"]
+    return {"repo": repo, "name": repo.split("/")[1], "area": {"en": "Open source", "pt": "Open source"},
+            "text": {"en": text, "pt": text}, "resume": {"en": "", "pt": ""}}
 
 
 def group(config, pulls, user):
@@ -80,9 +94,11 @@ def group(config, pulls, user):
             return found[0]["url"]
         return f"https://github.com/{repo}/pulls?q=is%3Apr+{query}+author%3A{user}"
 
+    known = {item["repo"].lower() for item in config["projects"]}
+    new = sorted(repo for repo in merged if repo not in known)
     projects = []
-    for item in config["projects"]:
-        found = merged.pop(item["repo"].lower(), [])
+    for item in config["projects"] + [from_titles(merged[repo]) for repo in new]:
+        found = merged.get(item["repo"].lower(), [])
         if found:
             projects.append({**item, "count": len(found), "number": found[0]["number"],
                              "url": link(item["repo"], found, "is%3Amerged")})
@@ -96,7 +112,7 @@ def group(config, pulls, user):
             approved = all(pull["approved"] for pull in found)
             review.append({**item, "count": len(found), "approved": approved,
                            "url": link(item["repo"], found, "is%3Aopen")})
-    return projects, review, sorted(merged)
+    return projects, review, new
 
 
 def intro(projects, lang):
@@ -111,10 +127,14 @@ def intro(projects, lang):
     return start, f", {word} deles da Apache" if apache else ""
 
 
+def cell(text):
+    return html.escape(text.rstrip("."), quote=False).replace("|", "\\|")
+
+
 def render_readme(projects, review):
     start, rest = intro(projects, "en")
     lines = [f"**{start}**{rest}.", "", "| Project | Merged | What I did |", "|---|:-:|---|"]
-    lines += [f"| **[{p['name']}]({p['url']})** | {p['count']} | {p['text']['en'].rstrip('.')} |" for p in projects]
+    lines += [f"| **[{p['name']}]({p['url']})** | {p['count']} | {cell(p['text']['en'])} |" for p in projects]
     if review:
         links = " · ".join(f"[{r['name']}]({r['url']})" for r in review)
         lines += ["", f"<sub>Under review: {links}</sub>"]
@@ -147,17 +167,21 @@ def render_site(projects, review):
     return "\n".join(out)
 
 
-def render_resume(projects, review, lang):
+def render_resume(projects, review, lang, unnamed=0):
     start, rest = intro(projects, lang)
     lines = ["#dots(first: 0pt,", f"  [#text(weight: 600, fill: ink)[{start}]{rest}:],"]
     room = RESUME_LINES - bool(review)
     full = room if len(projects) <= room else room - 1
     for p in projects[:full]:
         amount = f"PR {p['number']}" if p["count"] == 1 else f"{p['count']} PRs"
-        lines.append(f'  [#pr("{p["url"]}")[{p["name"]}, {amount}]. {p["resume"][lang]}],')
+        text = f"[{p['name']}, {amount}]. {p['resume'][lang]}".rstrip()
+        lines.append(f'  [#pr("{p["url"]}"){text}],')
     if projects[full:]:
         items = [f'#pr("{p["url"]}")[{p["name"]}], {p["count"]} PR{"s" if p["count"] > 1 else ""}'
-                 for p in projects[full:]]
+                 for p in projects[full:len(projects) - unnamed]]
+        if unnamed:
+            items.append({"en": f"and {unnamed} more project{'s' if unnamed > 1 else ''}",
+                          "pt": f"e mais {unnamed} projeto{'s' if unnamed > 1 else ''}"}[lang])
         lines.append(f"  [{ {'en': 'Also', 'pt': 'Também'}[lang] }: {'; '.join(items)}.],")
     if review:
         approved = {"en": " (approved)", "pt": " (aprovado)"}[lang]
@@ -179,14 +203,22 @@ def replace_block(path, start, end, block):
     return new != old
 
 
-def build_resume(source, target):
+def compile_resume(source, target):
     fonts = ["--font-path", str(source.parent / "fonts"), "--ignore-system-fonts"]
-    with tempfile.TemporaryDirectory() as folder:
-        subprocess.run(["typst", "compile", *fonts, str(source), str(Path(folder) / "page-{p}.png")], check=True)
-        pages = len(list(Path(folder).glob("*.png")))
-    if pages != 1:
-        sys.exit(f"{source.name} now has {pages} pages; shorten a description in open-source.json.")
     subprocess.run(["typst", "compile", *fonts, str(source), str(target)], check=True)
+
+
+def write_resume(source, projects, review, lang):
+    """Update the list, naming fewer projects in its last line until the resume fits on one page."""
+    before = source.read_text(encoding="utf-8")
+    for unnamed in range(max(1, len(projects) - RESUME_LINES + 1)):
+        replace_block(source, "// OSS:START", "// OSS:END", render_resume(projects, review, lang, unnamed))
+        with tempfile.TemporaryDirectory() as folder:
+            compile_resume(source, Path(folder) / "page-{p}.png")
+            pages = len(list(Path(folder).glob("*.png")))
+        if pages == 1:
+            return source.read_text(encoding="utf-8") != before
+    sys.exit(f"{source.name} now has {pages} pages; shorten a description in open-source.json.")
 
 
 def bust_cache(docs):
@@ -215,9 +247,8 @@ def main():
     changed = False
     for lang in ("pt", "en"):
         source = ROOT / f"resume/{lang}.typ"
-        block = render_resume(projects, review, lang)
-        if replace_block(source, "// OSS:START", "// OSS:END", block) or "--pdf" in sys.argv:
-            build_resume(source, ROOT / f"docs/assets/caua-vitor-{lang}.pdf")
+        if write_resume(source, projects, review, lang) or "--pdf" in sys.argv:
+            compile_resume(source, ROOT / f"docs/assets/caua-vitor-{lang}.pdf")
             changed = True
     if changed:
         bust_cache(ROOT / "docs")
