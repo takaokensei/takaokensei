@@ -75,9 +75,10 @@ dialog{scroll-padding-top:4.6rem}
 .lab .fine{margin-top:.88rem}
 .lab .fine a,.doc,.plain,.rank-extra summary{color:var(--accent-text);font-weight:570;cursor:pointer}
 .plain,.doc{min-height:44px;display:inline-flex;align-items:center}
-.choices{display:flex;gap:.18rem;min-width:0;padding:.2rem;background:var(--fill-2);border-radius:1.8rem;max-width:100%}
+.choices{position:relative;isolation:isolate;display:flex;gap:.18rem;min-width:0;padding:.2rem;background:var(--fill-2);border-radius:1.8rem;max-width:100%}
 .choices button{font-weight:550;font-size:.94rem;flex:1 1 auto;min-width:0;min-height:44px;padding:.4rem .68rem;border-radius:1.65rem;letter-spacing:-.015em;line-height:1.24}
-.choices button[aria-pressed=true]{background:var(--bg-cell);box-shadow:0 .07rem .29rem #0002,inset 0 0 0 1px var(--separator);color:var(--accent-text);font-weight:630}
+.choices button[aria-pressed=true]{color:var(--accent-text);font-weight:630}
+.thumb{position:absolute;z-index:-1;top:0;left:0;border-radius:1.65rem;background:var(--bg-cell);box-shadow:0 .07rem .29rem #0002,inset 0 0 0 1px var(--separator)}
 .choices button:focus-visible{outline-offset:0}
 .lab button:active{transform:scale(.974)}
 .split,.lookup,.limit,.cite{display:flex;align-items:center;gap:.8rem;justify-content:space-between}
@@ -205,13 +206,24 @@ dialog{scroll-padding-top:4.6rem}
   .gbar{font-size:.855rem}
   .case-art h2{font-size:1.44rem}
 }
+/* The text of a note opens and closes with its height, so the page below slides along. */
+.fold{min-height:0;overflow:clip}
 @media(prefers-reduced-motion:no-preference){
-  body:not(.paused) .essay[open] .prose{animation:read-in .24s var(--ease-out)}
-  body:not(.paused) .gbar i{animation:read-bar .21s var(--ease-out);transform-origin:left}
-  body:not(.paused) .choices button{transition:color .14s,background-color .14s,transform .14s var(--ease-out)}
+  html:not(.keys) body:not(.paused) .essay::details-content{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .36s var(--ease-drawer),opacity .22s ease,content-visibility .36s allow-discrete}
+  html:not(.keys) body:not(.paused) .essay[open]::details-content{grid-template-rows:1fr;opacity:1}
+  html:not(.keys) body:not(.paused) .thumb{transition:transform .28s var(--ease-out),width .28s var(--ease-out)}
+  html:not(.keys) body:not(.paused) .gbar i{transition:width .32s var(--ease-out)}
+  html:not(.keys) body:not(.paused) :is(.answers i,.matrix td,.duration){transition:background-color .22s ease,box-shadow .22s ease}
+  html:not(.keys) body:not(.paused) .pipeline.moved>*{animation:step-in .24s var(--ease-out)}
+  html:not(.keys) body:not(.paused) .scores.moved>.ranking{animation:step-in .2s ease}
+  body:not(.paused) .choices button{transition:color .14s,transform .14s var(--ease-out)}
 }
-@keyframes read-in{from{opacity:.2;transform:translateY(.4rem)}}
-@keyframes read-bar{from{transform:scaleX(.72)}}
+@supports not selector(::details-content){
+  @media(prefers-reduced-motion:no-preference){
+    html:not(.keys) body:not(.paused) .essay[open] .prose{animation:step-in .24s var(--ease-out)}
+  }
+}
+@keyframes step-in{from{opacity:0;transform:translateX(calc(var(--side,0)*.9rem))}}
 @media(prefers-reduced-motion:reduce){.lab button:active{transform:none}}
 .paused .lab button:active{transform:none}
 @media(forced-colors:active){.essay-art{color:CanvasText}.choices button[aria-pressed=true],.best{outline:2px solid Highlight}}
@@ -264,6 +276,10 @@ dialog[open]{overflow-x:hidden}
 .large-type .poster{padding:22px}
 .large-type .poster img{max-width:100%}
 .large-type .card-action{padding:0}
+.large-type .about{grid-template:none / minmax(0,1fr);gap:1.4rem}
+.large-type .about>*{grid-area:auto}
+.large-type .portrait{width:min(9rem,100%)}
+.large-type :is(.facts,.facts div,.path li){grid-template-columns:1fr}
 .large-type .contact h2{font-size:1.8rem}
 .large-type .map-actions{flex-wrap:wrap}
 @media(min-width:781px){
@@ -286,6 +302,7 @@ dialog[open]{overflow-x:hidden}
   .large-type .row h2,.large-type h2{font-size:1.42rem}
   .large-type .poster{display:flex;min-width:0}
   .large-type .poster h3{font-size:1.25rem}
+  .large-type .path h3{font-size:1.12rem}
   .large-type .poster p{padding-right:0}
   .large-type #track .project.newslens img{clip-path:none}
   .large-type .essay summary{display:flex;flex-direction:column;align-items:flex-start}

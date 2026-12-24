@@ -1,24 +1,38 @@
 /* Interactive, local experiments. Only predefined scenarios may enter a shared URL. */
 (() => {
   'use strict';
-  const cache = new Map();
+  const cache = new Map(), loaded = new Set();
   function getData(file) {
     if(!cache.has(file)) cache.set(file,fetch('./assets/'+file+'.json?v=8',{referrerPolicy:'no-referrer'})
       .then(response=>{if(!response.ok)throw Error('data');return response.json();})
+      .then(data=>{loaded.add(file);return data;})
       .catch(err=>{cache.delete(file);throw err;}));
     return cache.get(file);
   }
+  const fileOf=id=>id==='jurix'?'jurix-data':['verbaflow','research-agent'].includes(id)?null:'results';
+  window.labReady=id=>!fileOf(id)||loaded.has(fileOf(id));
+  window.labWarm=()=>{for(const file of ['jurix-data','results'])getData(file).catch(()=>{});};
   const el=(tag,cls='',label='')=>{
     const x=document.createElement(tag);x.className=cls;x.textContent=label;return x;
   };
   const button=(text,cls,fn)=>{const x=el('button',cls,text);x.type='button';x.onclick=fn;return x;};
   const status=()=>{const x=el('p','lab-status');x.setAttribute('role','status');x.setAttribute('aria-atomic','true');return x;};
   function group(title,options,select) {
-    const g=el('div','choices');g.setAttribute('role','group');g.setAttribute('aria-label',title);
-    for(const [key,label] of options){
-      const b=button(label,'',()=>select(key));b.dataset.key=key;g.append(b);
-    }
-    g.pick=key=>{for(const b of g.children)b.setAttribute('aria-pressed',String(b.dataset.key===key));};
+    const g=el('div','choices'),thumb=el('span','thumb');thumb.hidden=true;g.setAttribute('role','group');g.setAttribute('aria-label',title);
+    const keys=options.map(([key,label])=>{
+      const b=button(label,'',()=>select(key));b.dataset.key=key;return b;
+    });
+    thumb.setAttribute('aria-hidden','true');g.append(thumb,...keys);
+    // One highlight glides between the options, as in a segmented control.
+    const place=()=>{
+      const on=keys.find(b=>b.getAttribute('aria-pressed')==='true');
+      if(!on?.offsetWidth){thumb.hidden=true;return;}
+      // Shown only after it is in place, so its first appearance does not glide.
+      thumb.style.cssText=`width:${on.offsetWidth}px;height:${on.offsetHeight}px;transform:translate(${on.offsetLeft}px,${on.offsetTop}px)`;
+      thumb.hidden=false;
+    };
+    g.pick=key=>{for(const b of keys)b.setAttribute('aria-pressed',String(b.dataset.key===key));place();};
+    new ResizeObserver(place).observe(g);
     return g;
   }
   const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -93,7 +107,7 @@
     function set(budget,keep=false){
       if(!keep)amount.value=budget.toFixed(2);
       slider.value=String(budget);slider.style.setProperty('--progress',(budget/3*100)+'%');
-      presets.pick(budget.toFixed(2));save({limit:budget.toFixed(2)});
+      save({limit:budget.toFixed(2)});
       let count=0;
       rows.forEach((r,i)=>{
         const within=r.time<=budget;
@@ -103,6 +117,7 @@
         cards[i].firstChild.textContent=r.name;
         cards[i].firstChild.prepend(el('small','fitmark',status));
       });
+      presets.pick(budget.toFixed(2));
       msg.textContent=count===0?t('Nenhuma opção. O menor tempo foi ','No match. The shortest time was ')+num(rows[0].time,4)+' s.':
         count+t(' de 4 dentro do limite',' of 4 within the limit');
     }
@@ -119,25 +134,26 @@
     const metrics=group(t('Métrica','Metric'),[['ari','ARI'],['nmi','NMI']],v=>{metric=v;draw();});
     const msg=status(),grid=el('div','scores'),definition=el('p','fine');
     toggle.append(datasets,metrics);box.append(toggle,msg,grid,definition);
+    // The cells stay in place, so a new filter shows which ones changed.
+    const reps=[...new Set(data.clustering.map(r=>r.rep))],methods=[...new Set(data.clustering.map(r=>r.method))];
+    const table=el('table','matrix'),head=table.createTHead().insertRow(),body=table.createTBody(),cells=new Map();
+    for(const name of [t('Método','Method'),...reps]){const th=el('th','',name);th.scope='col';head.append(th);}
+    for(const method of methods){
+      const tr=body.insertRow(),th=el('th','',method);th.scope='row';tr.append(th);
+      for(const rep of reps)cells.set(rep+'|'+method,tr.insertCell());
+    }
+    grid.append(table);
     function draw(){
-      datasets.pick(dataset);metrics.pick(metric);save({dataset,metric});
+      save({dataset,metric});
       const records=data.clustering.filter(r=>r.dataset===dataset).sort((a,b)=>b[metric]-a[metric]),best=records[0];
-      const reps=[...new Set(data.clustering.map(r=>r.rep))],methods=[...new Set(data.clustering.map(r=>r.method))];
-      const table=el('table','matrix');
       table.setAttribute('aria-label',metric.toUpperCase()+' · '+dataset.toUpperCase());
-      const row=table.createTHead().insertRow();
-      for(const name of [t('Método','Method'),...reps]){const th=el('th','',name);th.scope='col';row.append(th);}
-      const body=table.createTBody();
-      for(const method of methods){
-        const tr=body.insertRow(),th=el('th','',method);th.scope='row';tr.append(th);
-        for(const rep of reps){
-          const r=records.find(x=>x.rep===rep&&x.method===method);
-          const cell=tr.insertCell();
-          cell.classList.toggle('best',r===best);
-          cell.textContent=num(r[metric],4);
-          cell.style.setProperty('--weight',Math.max(0,r[metric])*32+'%');
-        }
+      for(const r of records){
+        const cell=cells.get(r.rep+'|'+r.method);
+        cell.classList.toggle('best',r===best);
+        cell.textContent=num(r[metric],4);
+        cell.style.setProperty('--weight',Math.max(0,r[metric])*32+'%');
       }
+      datasets.pick(dataset);metrics.pick(metric);
       const ranking=el('ol','ranking'),more=el('ol','ranking');more.start=6;
       records.forEach((r,i)=>{
         const li=el('li');li.append(el('span','',r.rep+' · '+r.method),el('strong','',num(r[metric],4)));
@@ -145,7 +161,10 @@
       });
       const details=el('details','rank-extra');
       details.append(el('summary','',t('Ver as outras 19 combinações','See the remaining 19 combinations')),more);
-      grid.replaceChildren(table,ranking,details);
+      const before=grid.querySelectorAll(':scope > .ranking, .rank-extra');
+      grid.classList.toggle('moved',before.length>0);
+      before.forEach(x=>x.remove());
+      grid.append(ranking,details);
       msg.textContent=t('Maior ','Highest ')+metric.toUpperCase()+' · '+best.rep+' + '+best.method+' · '+num(best[metric],4);
       definition.textContent=metric==='ari'?t('ARI mede a concordância dos grupos com os temas originais, descontando o acaso.','ARI measures agreement with the original topics, adjusted for chance.'):t('NMI mede quanta informação os grupos e os temas originais compartilham, em uma escala de 0 a 1.','NMI measures how much information the clusters share with the original topics, on a scale from 0 to 1.');
     }
@@ -155,15 +174,19 @@
     const modes=group(t('Registros','Records'),[['full',t('Todos','All')],['text',t('Com texto','With text')]],draw);
     const msg=status(),list=el('div','bar-set');
     box.append(el('h3','',t('Textos por categoria','Articles by category')),modes,msg,list,el('p','fine',t('A seleção filtra as contagens abaixo do grafo. Quatro registros estão sem texto.','The filter changes the counts below the graph. Four records have no text.')));
+    const rows=data.graph.map(g=>{
+      const row=el('div','gbar'),bar=el('i'),count=el('strong');
+      row.append(el('span','',t(g.name,g.en)),bar,count);list.append(row);
+      return {g,bar,count};
+    });
     function draw(mode){
-      modes.pick(mode);save({records:mode});list.replaceChildren();
+      save({records:mode});
       let total=0;
-      for(const g of data.graph){
+      for(const {g,bar,count} of rows){
         const n=mode==='text'?g.count-g.empty:g.count;
-        const row=el('div','gbar'),bar=el('i');
-        bar.style.setProperty('--size',n/60*100+'%');total+=n;
-        row.append(el('span','',t(g.name,g.en)),bar,el('strong','',n));list.append(row);
+        bar.style.setProperty('--size',n/60*100+'%');count.textContent=n;total+=n;
       }
+      modes.pick(mode);
       msg.textContent=total+t(' registros em seis categorias',' records across six categories');
     }
     draw(options.records);
@@ -177,8 +200,11 @@
     const controls=group(t('Etapas','Steps'),list.map((r,i)=>[String(i+1),r[0]]),draw);
     const body=el('div','pipeline');body.setAttribute('aria-live','polite');
     box.append(controls,body,el('p','fine',t('Percurso guiado com as saídas esperadas. Nenhum agente é executado nesta página.','Guided walkthrough of expected outputs. No agents run on this page.')));
+    let last=0;
     function draw(k){
       controls.pick(k);save({step:k});
+      body.classList.toggle('moved',!!last);
+      body.style.setProperty('--side',last&&+k!==last?Math.sign(+k-last):0);last=+k;
       const [,input,task,output]=list[+k-1];
       body.replaceChildren(el('small','',t('Entrada','Input')),el('strong','',input),el('p','',task),el('small','',t('Saída','Output')),el('strong','',output));
     }
@@ -205,16 +231,18 @@
     const choices=group(t('Rodadas','Runs'),list.map((r,i)=>[String(i+1),t('Rodada ','Run ')+(i+1)]),draw);
     const msg=status(),answers=el('div','answers'),key=el('ul','key'),body=el('div','changes');
     answers.setAttribute('aria-hidden','true');
+    const marks=Array.from({length:total},()=>el('i'));answers.append(...marks);
     box.append(choices,msg,answers,key,body);
     function draw(k){
-      choices.pick(k);save({run:k});
+      save({run:k});
       const {answered,right,fixes}=list[+k-1], blank=total-answered;
       const parts=right===undefined?
         [['wrong',answered,t(' respondidas',' answered')],['blank',blank,t(' sem resposta',' not answered')]]:
         [['right',right,t(' certas',' correct')],['wrong',answered-right,t(' erradas',' incorrect')],['blank',blank,t(' sem resposta',' not answered')]];
       msg.textContent=right===undefined?t('Sem nota. Esta rodada não foi enviada.','No score. This run was not submitted.'):
         right+t(' de ',' of ')+total+t(' certas · ',' correct · ')+num(right/total*100,0)+'%';
-      answers.replaceChildren(...parts.flatMap(([type,n])=>Array.from({length:n},()=>el('i',type))));
+      parts.flatMap(([type,n])=>Array(n).fill(type)).forEach((type,i)=>{marks[i].className=type;});
+      choices.pick(k);
       key.replaceChildren(...parts.map(([type,n,label])=>{
         const li=el('li',type);li.append(el('i'),n+label);return li;
       }));
@@ -233,11 +261,11 @@
     const t=(pt,en)=>english?en:pt;
     const num=(n,d=2)=>n.toLocaleString(english?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
     options=window.labScenario(id,options);
-    const file=id==='jurix'?'jurix-data':'results';
+    const file=fileOf(id);
     box.setAttribute('aria-busy','true');
     box.replaceChildren(el('p','fine',t('Carregando dados…','Loading data…')));
     try{
-      const data=['verbaflow','research-agent'].includes(id)?null:await getData(file);
+      const data=file?await getData(file):null;
       if(!box.isConnected)return;
       box.replaceChildren();
       return tools[id]({box,t,num,options,save,data});

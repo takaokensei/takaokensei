@@ -142,17 +142,25 @@ h2{font-size:clamp(2rem,3.05vw,2.9rem);font-weight:675;line-height:1.13;letter-s
 #track.dragging{scroll-snap-type:none}
 #track.dragging .poster{cursor:grabbing}
 
-.experience{margin:1.72rem 0}
-.experience>div+div{border-top:1px solid var(--separator);padding-top:1.55rem;margin-top:1.55rem}
-.experience h3{font-size:1.3rem;font-weight:630;letter-spacing:-.02em;line-height:1.25;margin-bottom:.22rem}
-.experience span{color:var(--accent-text);font-size:.95rem;font-weight:550}
-.bio .experience p{margin-top:.58rem;font-size:1.075rem}
-.about{display:grid;grid-template-columns:8.25rem minmax(0,44rem);gap:6%;justify-content:center;padding:4.8rem 4%;align-items:start;border-block:1px solid var(--separator)}
-.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:.9rem clamp(1.2rem,2.2vw,1.9rem);margin:1.5rem 0 0}
+.about{display:grid;grid-template:"photo bio" auto "facts path" 1fr / 17rem minmax(0,1fr);gap:2.9rem clamp(2.75rem,7vw,6rem);align-items:start;padding-block:4.8rem;border-block:1px solid var(--separator)}
+.portrait{grid-area:photo;display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:1.75rem}
+.bio{grid-area:bio}
+.bio p{max-width:43rem}
+.bio .lead{text-wrap:balance;margin-top:1.05rem;max-width:36rem;color:var(--label);font-size:clamp(1.35rem,2.15vw,1.72rem);font-weight:620;line-height:1.27;letter-spacing:-.032em}
+.facts{grid-area:facts;display:grid;gap:1.15rem;margin:0;padding-top:1.45rem;border-top:1px solid var(--separator)}
+.path{grid-area:path;list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:9.5rem minmax(0,1fr);gap:.3rem 1.5rem;padding:1.45rem 0;border-top:1px solid var(--separator)}
+.path li:last-child{padding-bottom:0}
+.when{padding-top:.2rem;font-size:.95rem;font-weight:550;color:var(--label-2);font-variant-numeric:tabular-nums}
+.path h3{font-size:1.3rem;font-weight:630;letter-spacing:-.02em;line-height:1.25;margin-bottom:.22rem}
+.org{color:var(--accent-text);font-size:.95rem;font-weight:550}
+.path p{max-width:38rem;margin-top:.58rem;font-size:1.075rem;line-height:1.52;letter-spacing:-.016em;color:var(--label-2);text-wrap:pretty}
+.path .uses{margin-top:.62rem;font-size:.92rem;font-weight:540;letter-spacing:-.01em}
+.path .quiet{margin-top:.3rem}
 .facts dt{font-size:.88rem;font-weight:550;color:var(--label-2)}
 .facts dd{margin:.12rem 0 0;font-weight:600;line-height:1.35;letter-spacing:-.016em}
 .level{white-space:nowrap}
-.portrait img{width:100%;height:auto;display:block;border-radius:50%;aspect-ratio:1;object-fit:cover}
+.facts .quiet{margin-block:min(0px,.675em - 22px)}
 .bio p,.contact p{font-size:1.14rem;line-height:1.54;letter-spacing:-.016em;color:var(--label-2);margin-top:1.2rem;text-wrap:pretty}
 .quiet,.contacts a,footer a{font-weight:560;gap:.38rem;min-height:44px}
 .quiet{margin-top:.94rem;width:fit-content;color:var(--accent-text)}
@@ -170,11 +178,9 @@ footer{border-top:1px solid var(--separator);padding-block:1.3rem;justify-conten
 footer a{white-space:nowrap}
 /* Project detail sheets. The first row always exposes the repository and the link. */
 .sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-html{scrollbar-gutter:stable}
+html{scrollbar-gutter:stable;background-color:var(--bg)}
 html:has(dialog[open]){overflow:hidden}
-dialog{--pad:clamp(1.25rem,4.5vw,2.2rem);color:var(--label);padding:0;border:0;background:var(--bg-cell);border-radius:1.85rem;width:min(41rem,94%);max-width:100%;max-height:91dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 25px 90px #0003}
-dialog[open]{animation:open-sheet .29s var(--ease-drawer)}
-@keyframes open-sheet{from{transform:translate(var(--from-x,0px),var(--from-y,14px)) scale(.955);opacity:.35}to{transform:none;opacity:1}}
+dialog{--pad:clamp(1.25rem,4.5vw,2.2rem);color:var(--label);padding:0;border:0;background:var(--bg-cell);border-radius:1.85rem;width:min(41rem,94%);max-width:100%;max-height:91dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 25px 90px #0003;transform-origin:0 0}
 dialog::backdrop{background:rgba(0,0,0,.54);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .case-bar{display:flex;align-items:center;gap:.18rem;padding:.52rem .95rem;position:sticky;top:0;z-index:2}
 .case-bar form{margin:0}
@@ -263,7 +269,6 @@ details[open] .trace{animation:arrive .22s ease-out}
 }
 @media(max-width:1080px){
   :root{--gutter:5vw}
-  .about{padding-inline:1%;gap:7%}
   .poster p{font-size:1rem}
   .tools{gap:.7rem}
 }
@@ -272,7 +277,9 @@ details[open] .trace{animation:arrive .22s ease-out}
   .all #track{grid-template-columns:repeat(2,minmax(0,1fr))}
   h1{font-size:clamp(3.75rem,8vw,4.5rem)}
   .hero{min-height:21rem;padding-block:2rem}
-  .about{gap:5%}
+  .about{grid-template-columns:13rem minmax(0,1fr);column-gap:2.5rem}
+  .path li{grid-template-columns:1fr}
+  .when{padding:0}
   .motion{bottom:1rem}
   .art{left:51%;right:-2%}
 }
@@ -288,8 +295,10 @@ details[open] .trace{animation:arrive .22s ease-out}
   nav a{flex:1 1 auto;flex-direction:column;border-radius:2.5rem;font-size:.76rem;min-height:3.18rem;gap:1px}
   nav a[aria-current]{color:var(--accent-text);background:var(--fill-2)}
   nav a .icon{display:block;width:1.28rem;height:1.28rem}
-  .about{padding-block:3.8rem;grid-template-columns:1fr;gap:1.9rem}
-  .portrait{max-width:5.5rem}
+  .about{padding-block:3.8rem;grid-template:none / minmax(0,1fr);gap:1.7rem}
+  .about>*{grid-area:auto}
+  .portrait{width:9rem;border-radius:1.5rem}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 2rem}
   .contact{padding:4.3rem 0}
   footer{padding-bottom:calc(6.2rem + env(safe-area-inset-bottom));font-size:.8rem}
 }
@@ -332,12 +341,11 @@ details[open] .trace{animation:arrive .22s ease-out}
   .case-body .finding{font-size:.92rem}
   .map:not(.zoomed){overscroll-behavior:auto}
   .contact .email a{min-height:44px}
-  @keyframes open-sheet{from{transform:translateY(2.4rem);opacity:.35}to{transform:none;opacity:1}}
   .poster h3{font-size:2rem}
   .poster img{width:122%}
   .poster p{font-size:1rem}
   .bio p,.contact p{font-size:1.06rem}
-  .facts{grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--separator)}
+  .facts{grid-template-columns:1fr;gap:0;padding-top:0;border-top:0}
   .facts div{display:grid;grid-template-columns:6.2rem minmax(0,1fr);align-items:baseline;padding:.72rem 0;border-top:1px solid var(--separator)}
   .facts dd{margin:0}
   .email{gap:.33rem}
@@ -357,7 +365,7 @@ details[open] .trace{animation:arrive .22s ease-out}
   .poster h3{margin-top:.4rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.motion{display:none}}
-html:has(body.paused){scroll-behavior:auto}
+html:has(body.paused){scroll-behavior:auto;transition:none}
 .paused .poster:hover:after{opacity:0}
 @media(prefers-reduced-motion:reduce){.poster:hover:after{opacity:0}}
 .paused *,.paused *::before,.paused *::after{animation:none!important;transition:none!important}
@@ -507,9 +515,9 @@ nav>.glaze{display:none}
   html:not(.keys) body:not(.paused) .poster:active .expand{transform:scale(.93)}
   html:not(.keys) body:not(.paused) .poster:active img{transform:scale(1.015)}
 }
-html.keys{scroll-behavior:auto}
-html.keys :is(dialog,dialog::backdrop,.trace,.poster,.expand,.segments:before,.measure i:before){animation:none!important;transition:none!important}
-html.keys dialog[open],html.keys details[open] .trace{animation:none!important}
+html.keys{scroll-behavior:auto;transition:none}
+html.keys :is(.trace,.poster,.expand,.segments:before,.measure i:before,#link-status>*,#notice,.done .icon){animation:none!important;transition:none!important}
+html.keys details[open] .trace{animation:none!important}
 html.keys .segments:before,html.keys .measure i:before{transition:none!important}
 @media(prefers-reduced-motion:reduce){
   .glaze .spec,.glaze .spec:before{display:none}
@@ -549,3 +557,28 @@ html.keys .segments:before,html.keys .measure i:before{transition:none!important
   .oss:not(.all) .oss-card:nth-child(n+5){display:none}
   .oss-more{display:flex;justify-content:center;width:100%;margin-top:1rem;background:var(--fill-2);color:var(--accent-text)}
 }
+
+/* Changes of state start from what is on screen. app.js moves the cards and the sheet. */
+.lifted{opacity:0}
+.face{position:absolute;inset:0 0 auto;z-index:4;overflow:hidden;pointer-events:none;background:#090b13}
+.face .project{transform-origin:0 0}
+.case-panel{position:relative;z-index:1}
+.page{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.page .case-panel{position:absolute;inset-inline:0}
+.ghost{position:fixed;margin:0;pointer-events:none}
+.project.ghost{display:block!important}
+.oss-card.ghost{display:flex!important}
+/* The strip kept for the scrollbar is outside the backdrop, so it darkens with it. */
+@media(hover:hover) and (pointer:fine){
+  html{transition:background-color .3s ease}
+  html:has(dialog[open]:not([data-leaving])){background-color:color-mix(in srgb,#000 54%,var(--bg))}
+}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.24s;animation-timing-function:ease}
+.swap,.swap *,.swap *::before,.swap *::after{transition:none!important}
+.swap .essay::details-content{transition:none!important}
+#link-status>span{animation:toast 2.3s var(--ease-out) both}
+#notice:not(:empty){animation:toast 3.2s var(--ease-out) both}
+#copy.done svg+svg,#share.done .icon:last-child{animation:tick .24s var(--ease-out)}
+@keyframes toast{0%{opacity:0;transform:translateY(-.4rem)}8%,94%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes tick{from{opacity:0;transform:scale(.6)}}

@@ -14,7 +14,41 @@
   document.addEventListener('keydown',()=>document.documentElement.classList.add('keys'),true);
   document.addEventListener('pointerdown',()=>document.documentElement.classList.remove('keys'),true);
   document.addEventListener('wheel',()=>document.documentElement.classList.remove('keys'),{passive:true});
-  let panelMotion=null;
+  const OUT='cubic-bezier(.23,1,.32,1)', SHEET='cubic-bezier(.32,.72,0,1)';
+  // Theme and language repaint everything, so the page cross-fades as one picture.
+  let swaps=0, fading=null;
+  function swap(change) {
+    const root=document.documentElement, turn=++swaps;
+    if(still() || !document.startViewTransition || document.hidden) {change();return;}
+    const fade=document.startViewTransition(async()=>{
+      root.classList.add('swap');
+      change();
+      // A drawing in the other language may still be on its way.
+      const late=$$('.poster img, .case-art img').filter(img=>{
+        const r=img.getBoundingClientRect();
+        return !img.complete && r.width && r.bottom>0 && r.top<innerHeight;
+      }).map(img=>img.decode().catch(()=>{}));
+      if(late.length)await Promise.race([Promise.all(late),new Promise(done=>setTimeout(done,180))]);
+    });
+    fading=fade;
+    fade.ready.catch(()=>{});
+    fade.finished.catch(()=>{}).then(()=>{if(turn===swaps){root.classList.remove('swap');fading=null;}});
+  }
+  // During the fade the page is a picture. A press ends it and still reaches the control below.
+  addEventListener('click',e=>{
+    if(!fading || e.target!==document.documentElement)return;
+    fading.skipTransition();
+    document.elementFromPoint(e.clientX,e.clientY)?.closest('a,button,summary')?.click();
+  });
+  // A picture of an element for the moment it takes to leave. It never takes focus.
+  function picture(el) {
+    const image=el.cloneNode(true);
+    for(const x of [image,...image.querySelectorAll('[id]')])x.removeAttribute('id');
+    for(const x of image.querySelectorAll('img')) {x.loading='eager';x.decoding='sync';}
+    image.inert=true;
+    image.setAttribute('aria-hidden','true');
+    return image;
+  }
 
   function translate(root) {
     for (const el of root.querySelectorAll('[data-en]')) {
@@ -50,13 +84,13 @@
     $('#theme').setAttribute('aria-label',label);
     $('#theme').title=label;
   }
-  $('#theme').onclick=()=>{
+  $('#theme').onclick=()=>swap(()=>{
     const next=night()?'light':'dark';
     document.documentElement.dataset.theme=next;
     try {localStorage.setItem('portfolio:theme',next);}catch{}
     themeLabel();
     document.dispatchEvent(new Event('motionchange'));
-  };
+  });
   system.addEventListener('change',themeLabel);
   function language() {
     document.documentElement.lang = english ? 'en' : 'pt-BR';
@@ -67,7 +101,7 @@
     $('#notice').textContent = '';
     motionLabel();
   }
-  $('.lang').onclick = $('#case-lang').onclick = () => {
+  $('.lang').onclick = $('#case-lang').onclick = () => swap(() => {
     english = !english;
     const url = new URL(location.href);
     if (english) url.searchParams.set('lang','en');
@@ -76,7 +110,7 @@
     language();
     updateTrack();
     if(dialog.open)renderCase(active,true);
-  };
+  });
   function motionLabel() {
     const label = paused ? (english?'Play animations':'Reproduzir animações') : (english?'Pause animations':'Pausar animações');
     $('.motion').setAttribute('aria-label',label);
@@ -138,27 +172,72 @@
   }
   $('#next').onclick = () => go(current+1);
   $('#prev').onclick = () => go(current-1);
-  $('#grid').onclick = () => {
+  // Cards that stay on screen glide to their new places. Only the others fade,
+  // and the content below slides along instead of jumping.
+  let moving=[];
+  function rearrange(items,change,frame) {
+    if(still() || dialog.open || !track.animate) {change();return;}
+    const host=items[0].closest('section'), below=[...$$('main > section'),$('footer')];
+    const later=[...host.querySelectorAll('.oss-more, .oss-review'),...below.slice(below.indexOf(host)+1)];
+    const look=()=>{
+      const clip=frame && !all && !compact.matches ? frame.getBoundingClientRect() : {left:0,right:innerWidth};
+      return items.map(item=>{
+        const r=item.getBoundingClientRect();
+        return {r,seen:r.width>0 && r.bottom>0 && r.top<innerHeight && r.right>clip.left+1 && r.left<clip.right-1};
+      });
+    };
+    const was=look(), tops=later.map(el=>el.getBoundingClientRect().top);
+    moving.forEach(run=>run.cancel());
+    moving=[];
+    change();
+    const now=look();
+    const play=(el,frames,options)=>{
+      const run=el.animate(frames,{fill:'backwards',...options});
+      moving.push(run);
+      return run;
+    };
+    // New cards wait only for the ones that leave the same place.
+    let order=was.some((a,i)=>a.seen && !now[i].seen) ? 2 : 1;
+    items.forEach((item,i)=>{
+      const a=was[i], b=now[i];
+      if(a.seen && b.seen) {
+        const k=a.r.width/b.r.width, x=a.r.left-b.r.left, y=a.r.top-b.r.top;
+        if(Math.abs(x)+Math.abs(y)>1 || Math.abs(k-1)>.01)
+          play(item,[{transformOrigin:'0 0',transform:`translate(${x}px,${y}px) scale(${k})`},{transformOrigin:'0 0',transform:'none'}],{duration:380,easing:SHEET});
+      } else if(b.seen) {
+        play(item,[{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:280,delay:order++*35,easing:OUT});
+      } else if(a.seen) {
+        const ghost=picture(item);
+        ghost.classList.add('ghost');
+        ghost.style.cssText=`left:${a.r.left}px;top:${a.r.top}px;width:${a.r.width}px;height:${a.r.height}px`;
+        item.parentElement.append(ghost);
+        const run=play(ghost,[{opacity:1},{opacity:0}],{duration:110,easing:'ease',fill:'both'});
+        run.onfinish=run.oncancel=()=>ghost.remove();
+      }
+    });
+    later.forEach((el,i)=>{
+      const y=tops[i]-el.getBoundingClientRect().top;
+      if(Math.abs(y)>1)play(el,[{transform:`translateY(${y}px)`},{transform:'none'}],{duration:380,easing:SHEET});
+    });
+  }
+  $('#grid').onclick = () => rearrange(cards,()=>{
     all = !all;
     section.classList.toggle('all',all);
     $('#grid').setAttribute('aria-pressed',String(all));
     track.scrollLeft=0;
-    cards.forEach(card=>card.getAnimations?.().forEach(anim=>anim.cancel()));
-    if(all && !still() && track.animate) {
-      cards.forEach((card,index)=>{
-        card.animate([{opacity:.68,transform:'translateY(10px)'},{opacity:1,transform:'none'}],
-          {duration:235,delay:(index%3)*36,fill:'backwards',easing:'cubic-bezier(.23,1,.32,1)'});
-      });
-    }
     updateTrack();
-  };
+  },track);
   // On phones the open source list starts with four projects.
   const oss=$('#opensource'), more=$('.oss-more');
   if(more)more.onclick=()=>{
-    const open=oss.classList.toggle('all');
-    more.setAttribute('aria-expanded',String(open));
+    const open=!oss.classList.contains('all'), y=more.getBoundingClientRect().top;
+    rearrange($$('.oss-card'),()=>{
+      oss.classList.toggle('all',open);
+      more.setAttribute('aria-expanded',String(open));
+      // Closing keeps the button under the finger that pressed it.
+      if(!open)scrollBy({top:more.getBoundingClientRect().top-y,behavior:'instant'});
+    });
     if(open)oss.querySelector('.oss-card:nth-child(5) a').focus({preventScroll:true});
-    else more.scrollIntoView({block:'center',behavior:'instant'});
   };
   // Native touch scrolling, plus click-and-drag for mice.
   let drag=null;
@@ -205,8 +284,9 @@
   });
   // Fits the original image first. Subsequent zooms keep the same point in view.
   function bindMap() {
-    const map = $('.map'), img = $('.map img');
-    const smaller = $('.smaller'), larger = $('.larger'), fit = $('.fit');
+    const find=s=>copy.querySelector(s);
+    const map = find('.map'), img = find('.map img'), scale = find('.map-actions output');
+    const smaller = find('.smaller'), larger = find('.larger'), fit = find('.fit');
     const levels = [1,2,4,8,16];
     let level=0;
     function show(n, x=map.clientWidth/2, y=map.clientHeight/2) {
@@ -225,7 +305,7 @@
       smaller.disabled=level===0;
       larger.disabled=level===levels.length-1;
       fit.disabled=level===0;
-      $('.map-actions output').textContent=(level===0?'1':new Intl.NumberFormat(english?'en':'pt-BR',{maximumFractionDigits:1}).format(width/base))+'×';
+      scale.textContent=(level===0?'1':new Intl.NumberFormat(english?'en':'pt-BR',{maximumFractionDigits:1}).format(width/base))+'×';
     }
     smaller.onclick=()=>show(level-1);
     larger.onclick=()=>show(level+1);
@@ -293,7 +373,127 @@
     }
   };
 
+  // The sheet grows out of its card and goes back to it. On phones it slides
+  // from the bottom edge. Interrupting a movement continues from where it is.
+  const narrow=matchMedia('(max-width:700px)');
+  let journey=[], leaving=false, lifted=-1, face=null;
+  function halt() {
+    journey.forEach(run=>{run.onfinish=null;run.cancel();});
+    journey=[];
+    face?.remove();
+    face=null;
+  }
+  function setLeaving(value) {
+    leaving=value;
+    dialog.toggleAttribute('data-leaving',value);
+  }
+  // The card that became the sheet leaves its place empty.
+  function lift(i) {
+    lifted=i;
+    cards.forEach((card,n)=>card.classList.toggle('lifted',n===i));
+  }
+  function cardBox(i) {
+    const r=cards[i].getBoundingClientRect(), view=all?{left:0,right:innerWidth}:track.getBoundingClientRect();
+    return r.width && r.bottom>0 && r.top<innerHeight && r.right>view.left+8 && r.left<view.right-8 ? r : null;
+  }
+  // Not every browser animates the backdrop. There it changes at once.
+  function dim(frames,options) {
+    try {return [dialog.animate(frames.map(opacity=>({opacity})),{...options,pseudoElement:'::backdrop'})];}
+    catch {return [];}
+  }
+  const shade=()=>getComputedStyle(dialog,'::backdrop').opacity || 1;
+  // The sheet always opens and closes, even where a movement cannot run.
+  function travel(out) {
+    try {move(out);}
+    catch {
+      halt();
+      if(out)dialog.close();
+    }
+  }
+  function move(out) {
+    const style=getComputedStyle(dialog), veil=shade();
+    const here=journey.length ? {transform:style.transform,opacity:style.opacity} : {};
+    if(journey.length && style.clipPath!=='none')here.clipPath=style.clipPath;
+    const cover=face ? getComputedStyle(face).opacity : 0, ink=face ? getComputedStyle(face.querySelector('h3')).opacity : 0;
+    const size=face ? getComputedStyle(face.firstChild).transform : '';
+    halt();
+    const sheet=dialog.getBoundingClientRect(), card=!narrow.matches && lifted===active ? cardBox(active) : null;
+    let there, rest={transform:'none',opacity:1}, time, growth;
+    if(narrow.matches) {
+      there={transform:'translateY(100%)',opacity:1};
+      time=out?280:420;
+    } else if(card) {
+      const across=card.width/sheet.width, down=card.height/sheet.height;
+      const k=Math.max(across,down), wide=card.width/k, high=card.height/k;
+      there={transform:`translate(${card.left-sheet.left}px,${card.top-sheet.top}px) scale(${k})`,opacity:1,
+        clipPath:`inset(0px ${sheet.width-wide}px ${sheet.height-high}px 0px round ${28/k}px)`};
+      rest.clipPath=`inset(0px 0px 0px 0px round ${parseFloat(style.borderTopLeftRadius)}px)`;
+      time=out?300:440;
+      // While it is small, the sheet wears the face of the card.
+      face=document.createElement('div');
+      face.className='face';
+      const image=picture(cards[active]);
+      image.classList.remove('lifted');
+      image.style.cssText=`width:${card.width}px;height:${card.height}px`;
+      face.style.cssText=`top:${dialog.scrollTop}px;height:${sheet.height}px`;
+      // It grows with the opening, so that no edge of the sheet shows beside it.
+      growth=[`scale(${1/k})`,`scale(${1/Math.min(across,down)})`];
+      face.append(image);
+      dialog.append(face);
+    } else {
+      there={transform:'translate(2%,calc(2% + 14px)) scale(.96)',opacity:0};
+      time=out?170:240;
+    }
+    const fill=out?'forwards':'none';
+    journey=[
+      dialog.animate(out?[{...rest,...here},there]:[there,rest],{duration:time,easing:SHEET,fill}),
+      ...dim([out?veil:0,out?0:1],{duration:out?time:Math.min(time,320),easing:'ease',fill})
+    ];
+    // Words never overlap: those that leave go first, then the colour changes under them.
+    if(face)journey.push(face.firstChild.animate(out?[{transform:size||growth[1]},{transform:growth[0]}]:[{transform:growth[0]},{transform:growth[1]}],{duration:time,easing:SHEET,fill:'both'}),
+      face.animate([{opacity:out?cover:1},{opacity:out?1:0}],{duration:out?110:150,delay:out?0:70,easing:'ease',fill:'both'}),
+      ...[...face.querySelectorAll('.poster > *')].map(x=>x.animate([{opacity:out?ink:1},{opacity:out?1:0}],{duration:out?130:90,delay:out?100:0,easing:'ease',fill:'both'})));
+    journey[0].onfinish=()=>{
+      if(out) {lift(-1);dialog.close();}
+      halt();
+    };
+  }
+  // Between two projects, the old panel leaves as the new one arrives beside it.
+  function turnPage(direction) {
+    const panel=$('.case-panel'), sheet=dialog.getBoundingClientRect(), height=dialog.offsetHeight;
+    const old=picture(panel), holder=document.createElement('div');
+    const fields=panel.querySelectorAll('input');
+    old.querySelectorAll('input').forEach((x,n)=>{x.value=fields[n].value;});
+    const look=getComputedStyle(dialog), visual=$('.case-visual'), art=$('.case-art img');
+    for(const name of ['--tint','--sky','--sky2'])old.style.setProperty(name,look.getPropertyValue(name));
+    old.querySelector('.case-visual').style.cssText=`flex:none;width:${visual.offsetWidth}px;margin-right:${getComputedStyle(visual).marginRight}`;
+    old.querySelector('.case-art img').style.cssText=`width:${art.offsetWidth}px;height:${art.offsetHeight}px`;
+    old.style.top=panel.getBoundingClientRect().top-sheet.top+'px';
+    holder.className='page';
+    holder.append(old);
+    return ready=>{
+      dialog.append(holder);
+      const slide=(el,frames,options)=>{const run=el.animate(frames,options);pages.push(run);return run;};
+      const parts=el=>el.querySelectorAll('.case-art > *, .case-body');
+      for(const x of parts(old))slide(x,[{opacity:1,transform:'none'},{opacity:0,transform:`translateX(${-14*direction}px)`}],{duration:90,easing:'ease-out',fill:'forwards'});
+      for(const x of parts(panel))slide(x,[{opacity:0,transform:`translateX(${20*direction}px)`},{opacity:1,transform:'none'}],{duration:240,delay:70,easing:OUT,fill:'backwards'});
+      const tint=slide($('.case-art'),[{opacity:0},{opacity:1}],{duration:200,easing:'ease'});
+      tint.onfinish=tint.oncancel=()=>holder.remove();
+      ready.then(()=>{
+        const next=dialog.offsetHeight;
+        if(dialog.open && Math.abs(next-height)>1)slide(dialog,[{height:height+'px'},{height:next+'px'}],{duration:300,easing:SHEET});
+      });
+    };
+  }
+  let pages=[];
   function renderCase(i,switching=false) {
+    setLeaving(false);
+    pages.forEach(run=>run.cancel());
+    pages=[];
+    dialog.querySelectorAll('.page').forEach(old=>old.remove());
+    const turning=!switching && dialog.open && active!==-1 && i!==active && !still() && dialog.animate;
+    if(turning && journey.length)halt();
+    const turn=turning ? turnPage(i===(active+1)%cards.length?1:-1) : null;
     const previous=switching?session?.capture?.():undefined;
     const offset=switching?dialog.scrollTop:0;
     session=null;
@@ -302,8 +502,9 @@
     releaseMap?.();
     releaseMap=null;
     clearShare();
-    const item=cards[i], prior=active;
+    const item=cards[i];
     active=i;
+    if(lifted!==-1)lift(i);
     const title=item.querySelector('h3').textContent;
     const link=item.querySelector('.poster');
     const art=$('.case-art img');
@@ -319,13 +520,8 @@
     for(const b of $$('.case-bar button, .case-bar a')) b.title=b.getAttribute('aria-label');
     copy.replaceChildren(item.querySelector('template').content.cloneNode(true));
     translate(copy);
-    if(!dialog.open) {
-      const r=item.getBoundingClientRect();
-      const origin=history.state?.fromGallery && !still();
-      dialog.style.setProperty('--from-x',(origin?(r.left+r.width/2-innerWidth/2)*.1:0)+'px');
-      dialog.style.setProperty('--from-y',(origin?(r.top+r.height/2-innerHeight/2)*.12:14)+'px');
-      dialog.showModal();
-    }
+    const opening=!dialog.open;
+    if(opening)dialog.showModal();
     dialog.scrollTop=0;
     dialog.scrollLeft=0;
     if(compact.matches && i>2 && !all) $('#grid').click();
@@ -339,18 +535,21 @@
     // Use only validated public scenarios for both deep links and copying,
     // including when the data is still on its way.
     save(window.labScenario(item.id,options));
-    window.openLab(box,item.id,english,options,save).then(api=>{
+    const warm=window.labReady(item.id);
+    const ready=window.openLab(box,item.id,english,options,save).then(api=>{
       if(!box.isConnected || !dialog.open)return;
       session=api;
       if(previous!==undefined)api?.restore?.(previous);
       if(switching)dialog.scrollTop=offset;
     });
-    if($('.network')) releaseMap=bindMap();
-    panelMotion?.cancel();
-    if(!switching && prior!==-1 && !still() && $('.case-panel').animate) {
-      const direction=i===(prior+1)%cards.length?1:-1;
-      panelMotion=$('.case-panel').animate([{opacity:.68,transform:'translateX('+direction*16+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.23,1,.32,1)'});
+    if(copy.querySelector('.network')) releaseMap=bindMap();
+    if(opening && !still() && dialog.animate) {
+      if(!narrow.matches && source?.closest('.project')===item)lift(i);
+      // With the data at hand the sheet already has its final height here.
+      if(warm)ready.then(()=>{if(dialog.open && active===i && !leaving)travel(false);});
+      else travel(false);
     }
+    turn?.(ready);
     document.dispatchEvent(new Event('motionchange'));
   }
   function moveCase(step) {
@@ -384,9 +583,10 @@
     requestAnimationFrame(()=>{
       if(!dialog.open && returning===link){
         link.focus({preventScroll:true});
-        const r=link.getBoundingClientRect();
-        if(r.bottom>innerHeight-(innerWidth<=780?90:0) || r.top<80)
-          link.scrollIntoView({block:'center',behavior:'instant'});
+        const r=link.getBoundingClientRect(), floor=innerHeight-(innerWidth<=780?90:0);
+        // A keyboard needs the whole link in view. A pointer finds the page where it left it.
+        const lost=document.documentElement.classList.contains('keys') ? r.bottom>floor || r.top<80 : r.bottom<80 || r.top>floor;
+        if(lost)link.scrollIntoView({block:'center',behavior:'instant'});
       }
       returning=null;
     });
@@ -399,7 +599,10 @@
       if(!returning && !note.contains(document.activeElement) && (!source || !note.contains(source))) requestAnimationFrame(()=>note.scrollIntoView({behavior:'instant',block:'start'}));
     }
     if(i===-1) {
-      if(dialog.open)dialog.close();
+      if(dialog.open)dismiss();
+    } else if(leaving && i===active) {
+      setLeaving(false);
+      halt();
     } else if(i!==active || !dialog.open) {
       if (!dialog.open && !all && !compact.matches) track.scrollLeft=stepSize()*i;
       renderCase(i);
@@ -408,6 +611,8 @@
   for (const link of $$('.poster,.to-case')) {
     const i=cards.findIndex(card=>card===link.closest('.project') || '#'+card.id===link.hash);
     link.setAttribute('aria-haspopup','dialog');
+    // The data is ready by the time the link is pressed.
+    link.addEventListener('pointerenter',()=>window.labWarm(),{once:true});
     link.addEventListener('click',event=>{
       if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal)return;
       event.preventDefault();
@@ -428,11 +633,15 @@
     const link=e.target.closest('.to-note');
     if(!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)return;
     e.preventDefault();
-    source=null;
-    history.replaceState(null,'',pageURL(link.hash));
-    dialog.close();
-    syncProject();
-    document.querySelector(link.hash+' summary').focus({preventScroll:true});
+    swap(()=>{
+      source=null;
+      history.replaceState(null,'',pageURL(link.hash));
+      dialog.close();
+      syncProject();
+      const note=document.querySelector(link.hash);
+      note.scrollIntoView({behavior:'instant',block:'start'});
+      note.querySelector('summary').focus({preventScroll:true});
+    });
   });
   dialog.addEventListener('close',()=>{
     if(dialog.open)return;
@@ -469,20 +678,59 @@
       }
     } else restoreLink(trigger);
   });
-  // Pointer dismissal follows the opening path. Escape and browser history remain instant.
-  let leaving = null;
+  // Closing follows the opening path backwards. With a keyboard it is immediate.
   function dismiss() {
-    if (leaving) return;
-    if(still() || !dialog.animate) { dialog.close(); return; }
-    const mobile=matchMedia('(max-width:700px)').matches;
-    const to=mobile?'translateY(2.4rem)':'translate(var(--from-x,0px),var(--from-y,14px)) scale(.955)';
-    leaving=dialog.animate([{opacity:1,transform:'none'},{opacity:0,transform:to}],{
-      duration:mobile?235:180,easing:mobile?'cubic-bezier(.32,.72,0,1)':'cubic-bezier(.23,1,.32,1)'
-    });
-    leaving.onfinish=()=>{leaving=null;dialog.close();};
+    if(leaving)return;
+    if(still() || !dialog.animate) {dialog.close();return;}
+    setLeaving(true);
+    travel(true);
   }
   dialog.querySelector('form').onsubmit=e=>{e.preventDefault();dismiss();};
-  dialog.addEventListener('close',()=>{leaving?.cancel();leaving=null;});
+  // The system's back gesture arrives as a cancel event.
+  dialog.addEventListener('cancel',e=>{
+    if(e.target!==dialog || still())return;
+    e.preventDefault();
+    dismiss();
+  });
+  dialog.addEventListener('close',()=>{setLeaving(false);halt();lift(-1);});
+  // At the top of its content, the phone sheet follows a finger that pulls it down.
+  let pull=null;
+  dialog.addEventListener('touchstart',e=>{
+    pull=null;
+    if(!narrow.matches || still() || leaving || e.touches.length!==1 || dialog.scrollTop>0 || e.target.closest('.map, input'))return;
+    pull={x:e.touches[0].clientX,y:e.touches[0].clientY,at:e.timeStamp,down:0,speed:0,on:false};
+  },{passive:true});
+  dialog.addEventListener('touchmove',e=>{
+    if(!pull)return;
+    const x=e.touches[0].clientX-pull.x, y=e.touches[0].clientY-pull.y;
+    if(!pull.on) {
+      if(Math.hypot(x,y)<4)return;
+      if(y<=0 || Math.abs(x)>y || !e.cancelable) {pull=null;return;}
+      pull.on=true;
+      halt();
+      const drag={duration:1000,fill:'both',easing:'linear'};
+      journey=[dialog.animate([{transform:'none'},{transform:'translateY(100%)'}],drag),...dim([1,0],drag)];
+      journey.forEach(run=>run.pause());
+    }
+    e.preventDefault();
+    const down=Math.max(0,y), passed=Math.max(1,e.timeStamp-pull.at);
+    pull.speed=(down-pull.down)/passed;
+    pull.down=down;
+    pull.at=e.timeStamp;
+    journey.forEach(run=>{run.currentTime=Math.min(999,down/dialog.offsetHeight*1000);});
+  },{passive:false});
+  function release(e) {
+    const last=pull;
+    pull=null;
+    if(!last?.on)return;
+    if(e.type==='touchend' && (last.down>dialog.offsetHeight*.28 || last.speed>.5 && e.timeStamp-last.at<90)) {dismiss();return;}
+    const from=getComputedStyle(dialog).transform, veil=shade();
+    halt();
+    journey=[dialog.animate([{transform:from},{transform:'none'}],{duration:260,easing:SHEET}),...dim([veil,1],{duration:260,easing:'ease'})];
+    journey[0].onfinish=halt;
+  }
+  dialog.addEventListener('touchend',release);
+  dialog.addEventListener('touchcancel',release);
   dialog.addEventListener('click',e=>{
     if(e.target!==dialog)return;
     const r=dialog.getBoundingClientRect();

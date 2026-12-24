@@ -13,11 +13,11 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./style.css?v=15">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
-  <link rel="stylesheet" href="./lab.css?v=8">
-  <script defer src="./lab.js?v=10"></script>
-  <script defer src="./app.js?v=5a65bd3f"></script>
+  <link rel="stylesheet" href="./lab.css?v=9">
+  <script defer src="./lab.js?v=11"></script>
+  <script defer src="./app.js?v=e33abfcd"></script>
   <script defer src="./art.js?v=7"></script>
   <script defer src="./glass.js?v=7"></script>
   <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.oss:not(.all) .oss-card:nth-child(n+5){display:flex}.oss .oss-more{display:none}.card-action{display:none}</style></noscript>
@@ -368,7 +368,7 @@
     <strong data-en="Does the best method change across datasets?">O melhor método muda com a base?</strong>
     <span class="readtime" data-en="2 min read">2 min de leitura</span>
   <span class="unfold"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></span></summary>
-  <div class="prose">
+  <div class="fold"><div class="prose">
     <p class="byline" data-en="Cauã Vitor · December 12, 2026">Cauã Vitor · 12 de dezembro de 2026</p>
     <p data-en="On PT-6, two methods tied for first place when I rounded the scores to three decimal places. Both scored 0.941. A fourth decimal place broke the tie. Switching to a different collection of texts changed which method I would pick.">Na base PT-6, dois métodos dividiram o primeiro lugar quando arredondei os resultados para três casas decimais. Ambos marcaram 0,941. A quarta casa desfez o empate. Quando troquei de base, outra combinação assumiu a liderança.</p>
     <h3 data-en="What I measured">O que eu medi</h3>
@@ -380,7 +380,7 @@
     <div class="refs"><a class="to-case" href="#clustering"><span data-en="Open experiment">Abrir experimento</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
       <a href="https://github.com/takaokensei/nlp-clustering-benchmark/blob/c6344bfca6c1828d633560d45bfee0d1c7a6fe03/results/tables/clustering_results.csv" rel="noopener noreferrer" target="_blank" data-en="Compare all 48 results (CSV)">Comparar os 48 resultados (CSV)</a>
     </div>
-  </div>
+  </div></div>
 </details>
 <details class="essay" id="nota-newslens" data-project="newslens">
   <summary><span class="essay-art" aria-hidden="true" data-en="2.23 s → 0.08 s">2,23 s → 0,08 s</span>
@@ -388,7 +388,7 @@
     <strong data-en="What did those 2.23 seconds measure?">O que medi em 2,23 segundos?</strong>
     <span class="readtime" data-en="2 min read">2 min de leitura</span>
   <span class="unfold"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></span></summary>
-  <div class="prose">
+  <div class="fold"><div class="prose">
     <p class="byline" data-en="Cauã Vitor · December 12, 2026">Cauã Vitor · 12 de dezembro de 2026</p>
     <p data-en="I tested two ways to represent news articles while keeping the same type of classifier, a support vector machine (SVM). BERT took 2.23 seconds on average to load and make a first prediction. TF-IDF took about 79 milliseconds. The key to reading those figures is what stayed in memory between runs.">Testei duas formas de representar notícias mantendo o mesmo tipo de classificador, uma máquina de vetores de suporte (SVM). Com BERT, a carga e a primeira previsão levaram em média 2,23 segundos. Com TF-IDF, levaram cerca de 79 milissegundos. Para interpretar esses tempos, importa saber o que ficou na memória entre as tentativas.</p>
     <h3 data-en="Five runs, one cached model">Cinco tentativas e um modelo em cache</h3>
@@ -402,37 +402,45 @@
       <a href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/src/benchmark.py#L75-L141" rel="noopener noreferrer" target="_blank" data-en="Timing and cache logic">Medição e cache</a>
       <a href="https://github.com/takaokensei/newslens-classifier/blob/8e9d552814be8d05ef72a358001b997b7048915f/scripts/run_phase2.py#L87-L117" rel="noopener noreferrer" target="_blank" data-en="How the table was built">Geração da tabela</a>
     </div>
-  </div>
+  </div></div>
 </details>
 
 
   </section>
   <section id="sobre" class="about wrap" aria-labelledby="about-title">
-    <div class="portrait">
-      <img src="./assets/caua.jpg" alt="Cauã Vitor Figueredo Silva" width="460" height="460" loading="lazy">
-    </div>
+    <img class="portrait" src="./assets/caua.jpg" alt="Cauã Vitor Figueredo Silva de perfil, em silhueta, à beira-mar" data-alt-en="Cauã Vitor Figueredo Silva in profile, in silhouette, by the sea" width="460" height="460" loading="lazy">
     <div class="bio">
       <h2 data-en="About me" id="about-title">Sobre mim</h2>
-      <p data-en="I’m Cauã Vitor Figueredo Silva, an Electrical Engineering student at the Federal University of Rio Grande do Norte in Natal, Brazil.">Sou Cauã Vitor Figueredo Silva, estudante de Engenharia Elétrica na Universidade Federal do Rio Grande do Norte, em Natal.</p>
-      <dl class="facts">
-        <div><dt data-en="Graduation">Formatura</dt><dd data-en="Expected in 2027">Prevista para 2027</dd></div>
-        <div><dt data-en="Languages">Idiomas</dt><dd><span data-en="Native Portuguese, professional English">Português nativo, inglês profissional</span> <span class="level">(B2-C1)</span></dd></div>
-        <div><dt data-en="Location">Local</dt><dd data-en="Remote or in Natal, Brazil">Natal (RN) ou remoto</dd></div>
-      </dl>
-      <div class="experience">
+      <p class="lead" data-en="A lot of AI looks great until someone checks whether the cited source supports the answer. That’s the part I work on.">Muita IA parece ótima até alguém conferir se a fonte citada sustenta a resposta. É&nbsp;nessa parte que eu trabalho.</p>
+      <p data-en="I’m Cauã Vitor Figueredo Silva, an Electrical Engineering student at the Federal University of Rio Grande do Norte (UFRN) in Brazil. I build tools that search and classify text, and I measure when they get it right and when they don’t. I also send tested fixes to open source projects.">Sou Cauã Vitor Figueredo Silva e estudo Engenharia Elétrica na Universidade Federal do Rio Grande do Norte (UFRN). Crio ferramentas que buscam e classificam textos, e meço quando acertam e quando erram. Também envio correções com testes para projetos open source.</p>
+    </div>
+    <dl class="facts">
+      <div><dt data-en="Location">Local</dt><dd data-en="Natal, Brazil, or remote">Natal (RN) ou remoto</dd></div>
+      <div><dt data-en="Graduation">Formatura</dt><dd data-en="Expected in 2027">Prevista para 2027</dd></div>
+      <div><dt data-en="Languages">Idiomas</dt><dd><span data-en="Native Portuguese, professional English">Português nativo, inglês profissional</span> <span class="level">(B2-C1)</span></dd></div>
+      <div><dt data-en="Academic CV">Currículo</dt><dd><a class="quiet" href="https://lattes.cnpq.br/6248557957222073" target="_blank" rel="noopener noreferrer">Lattes<svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a></dd></div>
+    </dl>
+    <ol class="path" role="list">
+      <li>
+        <span class="when" data-en="Since Nov 2026">Desde nov. de 2026</span>
         <div>
           <h3 data-en="Undergraduate AI research fellow">Bolsista de pesquisa em IA</h3>
-          <span data-en="Rio Grande do Norte Public Prosecution Service (MPRN) · UFRN · FUNPEC">Ministério Público do RN (MPRN) · UFRN · FUNPEC</span>
-          <p data-en="I ranked first in the fellowship selection. I co-develop a Python API for legal document processing with FastAPI, RabbitMQ and LangGraph, and contribute to a Streamlit chat for tracking requests and results.">Fiquei em 1º lugar na seleção para a bolsa. Desenvolvo em equipe uma API em Python para processamento de documentos jurídicos com FastAPI, RabbitMQ e LangGraph e contribuo para um chat em Streamlit que acompanha solicitações e resultados.</p>
+          <span class="org" data-en="Rio Grande do Norte Public Prosecution Service (MPRN) · UFRN · FUNPEC">Ministério Público do RN (MPRN) · UFRN · FUNPEC</span>
+          <p data-en="I ranked first in the selection. With the team, I develop a Python API that processes legal documents, and I contribute to the chat that tracks requests and shows the results.">Fiquei em 1º lugar na seleção. Desenvolvo com a equipe uma API em Python que processa documentos jurídicos e contribuo para o chat que acompanha as solicitações e mostra os resultados.</p>
+          <p class="uses">FastAPI, RabbitMQ, LangGraph, Streamlit</p>
         </div>
+      </li>
+      <li>
+        <span class="when">2025–2026</span>
         <div>
           <h3 data-en="Undergraduate NLP research">Iniciação científica em NLP</h3>
-          <span>PIBIC · UFRN</span>
-          <p data-en="I built Jurix, a RAG prototype for searching Natal’s municipal laws by topic and date. It combines keyword and vector search with citations to the source PDF. I evaluated answer grounding with local and hosted language models.">Criei o Jurix, um protótipo RAG para pesquisar leis municipais de Natal por tema e data. Ele combina busca textual e vetorial com citações do PDF original. Avaliei o embasamento das respostas de modelos locais e em nuvem.</p>
+          <span class="org">PIBIC · UFRN</span>
+          <p data-en="I built Jurix, a prototype for searching Natal’s municipal laws by topic and date, with citations linked to the PDF pages. I also evaluated whether answers from local and hosted models were supported by the sources.">Criei o Jurix, um protótipo de busca nas leis de Natal por tema e data, com citações ligadas às páginas do PDF. Também avaliei se as respostas de modelos locais e em nuvem tinham apoio nas fontes.</p>
+          <p class="uses">RAG, PostgreSQL, pgvector</p>
+          <a class="quiet to-case" href="#jurix"><span data-en="Open Jurix">Abrir o Jurix</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
         </div>
-      </div>
-      <a class="quiet" href="https://lattes.cnpq.br/6248557957222073" target="_blank" rel="noopener noreferrer"><span data-en="View my Lattes CV">Ver currículo Lattes</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
-    </div>
+      </li>
+    </ol>
   </section>
   <section id="contato" class="wrap contact" aria-labelledby="contact-title">
     <h2 data-en="Let’s talk." id="contact-title">Vamos conversar?</h2>
