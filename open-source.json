@@ -49,6 +49,22 @@
       }
     },
     {
+      "repo": "duckdb/dbt-duckdb",
+      "name": "dbt-duckdb",
+      "area": {
+        "en": "Python and SQL · Data",
+        "pt": "Python e SQL · Dados"
+      },
+      "text": {
+        "en": "Fixed date functions whose result changed with the spelling of the date part, and sources with parentheses in the file path, with tests.",
+        "pt": "Corrigi funções de data cujo resultado mudava com a grafia da unidade e fontes com parênteses no caminho do arquivo, com testes."
+      },
+      "resume": {
+        "en": "Fixed date functions and file paths with parentheses.",
+        "pt": "Corrigi funções de data e caminhos com parênteses."
+      }
+    },
+    {
       "repo": "orridian/osel",
       "name": "OSEL",
       "area": {
@@ -62,6 +78,22 @@
       "resume": {
         "en": "Added CSV export of evaluation scores and documented the metrics.",
         "pt": "Adicionei a exportação das notas em CSV e documentei as métricas."
+      }
+    },
+    {
+      "repo": "posit-dev/great-tables",
+      "name": "Great Tables",
+      "area": {
+        "en": "Python · Tables",
+        "pt": "Python · Tabelas"
+      },
+      "text": {
+        "en": "Fixed the LaTeX output, which misplaced line breaks inside cells and lost the asterisk at the start of a row, with tests.",
+        "pt": "Corrigi a saída em LaTeX, que errava quebras de linha dentro das células e perdia o asterisco no início de uma linha, com testes."
+      },
+      "resume": {
+        "en": "Fixed line breaks and asterisks in LaTeX tables.",
+        "pt": "Corrigi quebras de linha e asteriscos em tabelas LaTeX."
       }
     },
     {
