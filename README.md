@@ -18,13 +18,13 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**16 pull requests merged into 5 projects I don’t own**, two of them at Apache.
+**17 pull requests merged into 5 projects I don’t own**, two of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
 | **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names |
+| **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests |
 | **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
-| **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests |
 | **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Added CSV export of per-example evaluation scores and documented the built-in metrics |
 | **[Ibis](https://github.com/ibis-project/ibis/pull/12282)** | 1 | Kept PyArrow data intact when creating in-memory tables |
 

@@ -23,10 +23,10 @@
 #head[Open Source]
 // OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[16 pull requests merged into 5 projects I don’t own], two of them at Apache:],
+  [#text(weight: 600, fill: ink)[17 pull requests merged into 5 projects I don’t own], two of them at Apache:],
   [#pr("https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Otava, 5 PRs]. Fixed JSON imports, log reports and the handling of metric names.],
+  [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 5 PRs]. Fixed UUID reads and errors after removing partition fields.],
   [#pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill, 4 PRs]. Added web design tokens and automated contrast checks.],
-  [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 4 PRs]. Fixed UUID reads and errors after removing partition fields.],
   [Also: #pr("https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[OSEL], 2 PRs; #pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis], 1 PR.],
   [Under review: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei")[Apache Ossie], 8 PRs; #pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI], 1 PR.],
 )
