@@ -13,14 +13,14 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=12">
+  <link rel="stylesheet" href="./style.css?v=13">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
-  <link rel="stylesheet" href="./lab.css?v=6">
-  <script defer src="./lab.js?v=8"></script>
-  <script defer src="./app.js?v=e0306aae"></script>
-  <script defer src="./art.js?v=6"></script>
-  <script defer src="./glass.js?v=6"></script>
-  <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.card-action{display:none}</style></noscript>
+  <link rel="stylesheet" href="./lab.css?v=7">
+  <script defer src="./lab.js?v=9"></script>
+  <script defer src="./app.js?v=37accadd"></script>
+  <script defer src="./art.js?v=7"></script>
+  <script defer src="./glass.js?v=7"></script>
+  <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.oss:not(.all) .oss-card:nth-child(n+5){display:flex}.oss .oss-more{display:none}.card-action{display:none}</style></noscript>
 </head>
 <body>
 <!-- Line icons from Lucide. See assets/LUCIDE-LICENSE.txt. -->
@@ -77,6 +77,7 @@
   <path d="M10 9H8" />
   <path d="M16 13H8" />
   <path d="M16 17H8" /></symbol>
+<symbol viewBox="0 0 24 24" id="i-code"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
 <symbol viewBox="0 0 24 24" id="i-pull-request"><circle cx="6" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6m12 0v-3a6 6 0 0 0-6-6h-2m3-3-3 3 3 3"/></symbol>
 </defs></svg>
 <a class="skip" href="#conteudo"><span data-en="Skip to content">Pular para o conteúdo</span></a>
@@ -95,7 +96,7 @@
       <span class="selection" aria-hidden="true"></span>
       <a href="#inicio" aria-current="location"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-home"/></svg><span data-en="Home">Início</span></a>
       <a href="#projetos" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-layers"/></svg><span data-en="Projects">Projetos</span></a>
-      <a href="#opensource" aria-label="Open Source"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pull-request"/></svg><span class="oss-nav-long">Open Source</span><span class="oss-nav-short" aria-hidden="true">OSS</span></a>
+      <a href="#opensource"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-pull-request"/></svg><span>Open Source</span></a>
       <a href="#notas"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-file-text"/></svg><span data-en="Notes">Notas</span></a>
       <a href="#sobre" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-user-round"/></svg><span data-en="About">Sobre</span></a>
       <a href="#contato" ><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg><span data-en="Contact">Contato</span></a>
@@ -103,17 +104,20 @@
     <div class="tools">
       <button class="lang" type="button" aria-label="Switch to English" data-label-en="Mudar para português"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> <span data-en="PT">EN</span></button>
       <button type="button" id="theme" aria-label="Usar tema claro" title="Usar tema claro"><span class="hemisphere" aria-hidden="true"></span></button>
-      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf?v=eec0b693"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf?v=f258cf84"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </header>
 <main id="conteudo">
   <section class="hero wrap" id="inicio" aria-labelledby="title">
     <div class="intro">
-      <p class="open"><span></span><span data-en="Open to opportunities">Aberto a oportunidades</span></p>
+      <p class="open"><span></span><span data-en="Open to internships and junior roles, remote or in Natal, Brazil">Busco estágio ou vaga júnior, em Natal ou remoto</span></p>
       <h1 id="title">Cauã Vitor</h1>
       <p data-en="Applied AI &amp; Machine Learning" class="role">IA aplicada e machine learning</p>
-      <p data-en="AI research fellow at UFRN and MPRN. I build legal document search tools and evaluate language models." class="deck">Bolsista de pesquisa em IA na UFRN e no MPRN. Desenvolvo ferramentas de busca jurídica e avalio modelos de linguagem.</p>
+      <p data-en="AI research fellow at UFRN and the Rio Grande do Norte Public Prosecution Service. I build legal document search tools and evaluate language models." class="deck">Bolsista de pesquisa em IA na UFRN e no Ministério Público do&nbsp;RN. Desenvolvo ferramentas de busca jurídica e avalio modelos de linguagem.</p>
+<!--OSS-HERO:START-->
+      <a class="quiet" href="#opensource"><span data-en="23 contributions merged into 9 open source projects, two at Apache">23 contribuições aceitas em 9 projetos open source, dois da Apache</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-right"/></svg></a>
+<!--OSS-HERO:END-->
       <div class="actions">
         <a class="btn primary" href="#projetos"><span data-en="View projects">Ver projetos</span><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-down"/></svg></a>
         <a class="social" href="https://github.com/takaokensei/" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-github"/></svg></a>
@@ -138,10 +142,11 @@
     </div>
     <div id="track">
         <article class="project jurix" id="jurix">
-          <a class="poster" aria-describedby="summary-jurix" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-jurix stack-jurix" href="https://github.com/takaokensei/jurix" aria-label="Explorar Jurix" data-label-en="Explore Jurix" target="_blank" rel="noopener noreferrer">
             <span data-en="Legal search" class="category">Busca jurídica</span>
             <h3>Jurix</h3>
             <p id="summary-jurix" data-en="Which passage of the law supports an answer?">Onde está o trecho da lei que sustenta uma resposta?</p>
+            <span class="stack" id="stack-jurix">RAG, PostgreSQL, pgvector, Django</span>
             <img width="560" height="212" alt="" src="./assets/jurix.svg?v=6" decoding="async" >
             <span class="card-action"><span data-en="Search the law">Pesquisar na lei</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
@@ -158,11 +163,35 @@
             </div>
           </template>
         </article>
+        <article class="project research-agent" id="research-agent">
+          <a class="poster" aria-describedby="summary-research-agent stack-research-agent" href="https://huggingface.co/spaces/takaokensei/Research-Agent-Agents-Course/tree/main" aria-label="Explorar Research Agent" data-label-en="Explore Research Agent" target="_blank" rel="noopener noreferrer">
+            <span data-en="AI agents" class="category">Agentes de IA</span>
+            <h3>Research Agent</h3>
+            <p id="summary-research-agent" data-en="How did an agent get 11 of 20 GAIA questions right?">Como um agente acertou 11 de 20 perguntas do GAIA?</p>
+            <span class="stack" id="stack-research-agent">Python, Qwen3, Ollama</span>
+            <img width="560" height="212" alt="" src="./assets/research-agent.svg?v=1" decoding="async" >
+            <span class="card-action"><span data-en="Compare the runs">Comparar as rodadas</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
+          </a>
+          <template>
+            <h3 data-en="What each run fixed">O que cada rodada corrigiu</h3>
+            <p class="explain" data-en="Three runs on the same 20 questions. Choose one to see its result and what changed.">Três rodadas com as mesmas 20 perguntas. Escolha uma para ver o resultado e o que mudou.</p>
+
+            <div class="lab"></div>
+            <div class="method">
+              <h3 data-en="How I found the failures">Como encontrei as falhas</h3>
+              <p data-en="GAIA is a public benchmark whose questions call for search, file reading and calculation. I ran an agent on open models against the 20 questions in the final challenge of the Hugging Face Agents Course, where the pass mark is 30%. Each run records the tools the agent called and what they returned. The fixes came from reading those records.">O GAIA é um teste público com perguntas que exigem busca, leitura de arquivos e cálculo. Rodei um agente com modelos abertos nas 20 perguntas da prova final do curso de agentes do Hugging Face, em que a nota mínima é 30%. Cada rodada registra as ferramentas que o agente chamou e o que elas devolveram. As correções vieram da leitura desses registros.</p>
+              <p data-en="No answers are stored in the code. The fixes target failures on these same questions, and going from 50% to 55% is one more correct answer, so the score may not hold on new ones. I built the agent and diagnosed the failures with help from Claude Code.">Nenhuma resposta está no código. As correções partiram de falhas nessas mesmas perguntas, e passar de 50% para 55% é um acerto a mais, então a nota pode não se repetir em perguntas novas. Fiz o agente e o diagnóstico das falhas com ajuda do Claude Code.</p>
+              <ul class="tech"><li>Python</li><li>Qwen3 14B</li><li>Qwen2.5-VL</li><li>Ollama</li></ul>
+              <div class="refs"><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://huggingface.co/spaces/takaokensei/Research-Agent-Agents-Course/tree/main"><span data-en="Code">Código</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://huggingface.co/spaces/takaokensei/Research-Agent-Agents-Course/blob/main/README.md"><span data-en="Setup">Como executar</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a><a target="_blank" rel="noopener noreferrer" class="quiet" href="https://huggingface.co/spaces/takaokensei/Research-Agent-Agents-Course/blob/main/ESTUDO_DE_CASO.md"><span data-en="Case study (in Portuguese)">Estudo de caso</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a></div>
+            </div>
+          </template>
+        </article>
         <article class="project newslens" id="newslens">
-          <a class="poster" aria-describedby="summary-newslens" href="https://github.com/takaokensei/newslens-classifier" aria-label="Explorar NewsLens" data-label-en="Explore NewsLens" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-newslens stack-newslens" href="https://github.com/takaokensei/newslens-classifier" aria-label="Explorar NewsLens" data-label-en="Explore NewsLens" target="_blank" rel="noopener noreferrer">
             <span data-en="Text classification" class="category">Classificação de texto</span>
             <h3>NewsLens</h3>
             <p id="summary-newslens" data-en="How much extra time is higher accuracy worth?">Quanto tempo vale um ganho de acurácia?</p>
+            <span class="stack" id="stack-newslens">Python, BERT, scikit-learn, Streamlit</span>
             <img width="560" height="212" alt="" src="./assets/newslens-pt.svg?v=6" decoding="async" >
             <span class="card-action"><span data-en="Compare models">Comparar modelos</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
@@ -180,10 +209,11 @@
           </template>
         </article>
         <article class="project clustering" id="clustering">
-          <a class="poster" aria-describedby="summary-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-clustering stack-clustering" href="https://github.com/takaokensei/nlp-clustering-benchmark" aria-label="Explorar NLP Clustering" data-label-en="Explore NLP Clustering" target="_blank" rel="noopener noreferrer">
             <span data-en="Unsupervised learning" class="category">Aprendizado não supervisionado</span>
             <h3>NLP Clustering</h3>
             <p id="summary-clustering" data-en="Does the best clustering method change with the texts?">O melhor método de agrupamento muda com os textos?</p>
+            <span class="stack" id="stack-clustering">BGE-M3, K-Means, TF-IDF, Python</span>
             <img width="560" height="212" alt="" src="./assets/clustering.svg?v=6" decoding="async">
             <span class="card-action"><span data-en="Explore results">Explorar resultados</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
@@ -201,10 +231,11 @@
           </template>
         </article>
         <article class="project newsgraph" id="newsgraph">
-          <a class="poster" aria-describedby="summary-newsgraph" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-newsgraph stack-newsgraph" href="https://github.com/takaokensei/newsgraph" aria-label="Explorar NewsGraph" data-label-en="Explore NewsGraph" target="_blank" rel="noopener noreferrer">
             <span data-en="Knowledge graphs" class="category">Grafos de conhecimento</span>
             <h3>NewsGraph</h3>
             <p id="summary-newsgraph" data-en="Which entities connect one article to another?">Que entidades ligam uma notícia a outra?</p>
+            <span class="stack" id="stack-newsgraph">Llama 3, Neo4j, Python</span>
             <img width="560" height="212" alt="" src="./assets/newsgraph.svg?v=6" decoding="async" loading="lazy" >
             <span class="card-action"><span data-en="Explore the graph">Explorar o grafo</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
@@ -234,10 +265,11 @@
           </template>
         </article>
         <article class="project verbaflow" id="verbaflow">
-          <a class="poster" aria-describedby="summary-verbaflow" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
+          <a class="poster" aria-describedby="summary-verbaflow stack-verbaflow" href="https://github.com/takaokensei/VerbaFlow" aria-label="Explorar VerbaFlow" data-label-en="Explore VerbaFlow" target="_blank" rel="noopener noreferrer">
             <span data-en="Multi-agent systems" class="category">Sistemas multiagentes</span>
             <h3>VerbaFlow</h3>
             <p id="summary-verbaflow" data-en="How do three agents investigate a text’s context?">Como três agentes investigam o contexto de um texto?</p>
+            <span class="stack" id="stack-verbaflow">CrewAI, Streamlit, Python</span>
             <img width="560" height="212" alt="" src="./assets/verbaflow.svg?v=6" decoding="async" loading="lazy">
             <span class="card-action"><span data-en="Follow the steps">Seguir as etapas</span><span class="expand"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></span>
           </a>
@@ -264,8 +296,8 @@
       <h2 id="oss-title">Open Source</h2>
     </div>
 <!--OSS:START-->
-    <p class="oss-intro" data-en="22 pull requests merged into 8 projects I don’t own, two of them at Apache.">22 pull requests aceitos em 8 projetos de outras equipes, dois deles da Apache.</p>
-    <div class="oss-grid">
+    <p class="oss-intro" data-en="23 pull requests merged into 9 projects I don’t own, two of them at Apache.">23 pull requests aceitos em 9 projetos de outras equipes, dois deles da Apache.</p>
+    <div class="oss-grid" id="oss-list">
       <article class="oss-card">
         <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="5 merged PRs">5 PRs aceitos</span></div>
         <h3>Apache Otava</h3>
@@ -314,7 +346,14 @@
         <p data-en="Kept PyArrow data intact when creating in-memory tables.">Preservei dados do PyArrow ao criar tabelas em memória.</p>
         <a class="oss-link" href="https://github.com/ibis-project/ibis/pull/12282" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #12282 do Ibis" data-label-en="View Ibis PR #12282"><span data-en="View PR #12282">Ver PR #12282</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       </article>
+      <article class="oss-card">
+        <div class="oss-meta"><span data-en="Python · Data validation">Python · Validação de dados</span><span class="oss-status merged" data-en="1 merged PR">1 PR aceito</span></div>
+        <h3>Pointblank</h3>
+        <p data-en="Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests.">Corrigi comparações de tabelas que falhavam em colunas anuláveis ou Arrow do pandas quando uma chave era nula ou repetida, com testes.</p>
+        <a class="oss-link" href="https://github.com/posit-dev/pointblank/pull/774" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #774 do Pointblank" data-label-en="View Pointblank PR #774"><span data-en="View PR #774">Ver PR #774</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </article>
     </div>
+    <button type="button" class="btn oss-more" aria-expanded="false" aria-controls="oss-list"><span class="more" data-en="View all 9 projects">Ver os 9 projetos</span><span class="less" data-en="See less">Ver menos</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button>
     <div class="oss-review">
       <span class="oss-status" data-en="Under review">Em revisão</span>
       <a class="oss-link" href="https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei" target="_blank" rel="noopener noreferrer"><span>Apache Ossie</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
@@ -375,10 +414,15 @@
     <div class="bio">
       <h2 data-en="About me" id="about-title">Sobre mim</h2>
       <p data-en="I’m Cauã Vitor Figueredo Silva, an Electrical Engineering student at the Federal University of Rio Grande do Norte in Natal, Brazil.">Sou Cauã Vitor Figueredo Silva, estudante de Engenharia Elétrica na Universidade Federal do Rio Grande do Norte, em Natal.</p>
+      <dl class="facts">
+        <div><dt data-en="Graduation">Formatura</dt><dd data-en="Expected in 2027">Prevista para 2027</dd></div>
+        <div><dt data-en="Languages">Idiomas</dt><dd><span data-en="Native Portuguese, professional English">Português nativo, inglês profissional</span> <span class="level">(B2-C1)</span></dd></div>
+        <div><dt data-en="Location">Local</dt><dd data-en="Remote or in Natal, Brazil">Natal (RN) ou remoto</dd></div>
+      </dl>
       <div class="experience">
         <div>
           <h3 data-en="Undergraduate AI research fellow">Bolsista de pesquisa em IA</h3>
-          <span>UFRN · MPRN · FUNPEC</span>
+          <span data-en="Rio Grande do Norte Public Prosecution Service (MPRN) · UFRN · FUNPEC">Ministério Público do RN (MPRN) · UFRN · FUNPEC</span>
           <p data-en="I ranked first in the fellowship selection. I co-develop a Python API for legal document processing with FastAPI, RabbitMQ and LangGraph, and contribute to a Streamlit chat for tracking requests and results.">Fiquei em 1º lugar na seleção para a bolsa. Desenvolvo em equipe uma API em Python para processamento de documentos jurídicos com FastAPI, RabbitMQ e LangGraph e contribuo para um chat em Streamlit que acompanha solicitações e resultados.</p>
         </div>
         <div>
@@ -399,7 +443,7 @@
     </div>
     <span id="notice" role="status"></span>
     <div class="contacts">
-      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf?v=eec0b693"><span data-en="English résumé (PDF)">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf?v=f258cf84"><span data-en="English résumé (PDF)">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://www.linkedin.com/in/caua-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://github.com/takaokensei/" target="_blank" rel="noopener noreferrer">GitHub <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
     </div>

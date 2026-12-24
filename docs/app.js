@@ -54,7 +54,7 @@
     document.title = english ? 'Cauã Vitor — Applied AI & Machine Learning' : 'Cauã Vitor — IA aplicada e machine learning';
     translate(document);
     themeLabel();
-    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=eec0b693');
+    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=f258cf84');
     $('#notice').textContent = '';
     $('.newslens .poster img').src = artwork(english?'./assets/newslens.svg?v=6':'./assets/newslens-pt.svg?v=6');
     motionLabel();
@@ -143,6 +143,14 @@
       });
     }
     updateTrack();
+  };
+  // On phones the open source list starts with four projects.
+  const oss=$('#opensource'), more=$('.oss-more');
+  if(more)more.onclick=()=>{
+    const open=oss.classList.toggle('all');
+    more.setAttribute('aria-expanded',String(open));
+    if(open)oss.querySelector('.oss-card:nth-child(5) a').focus({preventScroll:true});
+    else more.scrollIntoView({block:'center',behavior:'instant'});
   };
   // Native touch scrolling, plus click-and-drag for mice.
   let drag=null;
@@ -296,7 +304,9 @@
     $('.case-art .category').textContent=item.querySelector('.category').textContent;
     $('#case-title').textContent=title;
     $('#source-code').href=link.href;
-    $('#source-code').setAttribute('aria-label',english?'View '+title+' on GitHub':'Ver '+title+' no GitHub');
+    const github=link.host==='github.com';
+    $('#source-code').setAttribute('aria-label',(english?'View '+title+' on ':'Ver '+title+' no ')+(github?'GitHub':'Hugging Face'));
+    $('#source-code use').setAttribute('href',github?'#i-github':'#i-code');
     $('#case-number').textContent=(i+1)+' / '+cards.length;
     for(const b of $$('.case-bar button, .case-bar a')) b.title=b.getAttribute('aria-label');
     copy.replaceChildren(item.querySelector('template').content.cloneNode(true));

@@ -19,6 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RESUME_LINES = 5  # fixed size, so the resume stays on one page
+SITE_CARDS = 4  # shown on phones before the button; style.css hides the others
 ROOT = Path(__file__).resolve().parents[2]
 WORDS = {
     "en": ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
@@ -115,16 +116,20 @@ def group(config, pulls, user):
     return projects, review, new
 
 
-def intro(projects, lang):
-    total = sum(project["count"] for project in projects)
-    size = len(projects)
+def totals(projects, lang):
+    """Count the pull requests, the projects and, in words, the projects at Apache."""
     apache = sum(project["repo"].startswith("apache/") for project in projects)
     word = WORDS[lang][apache] if apache < len(WORDS[lang]) else str(apache)
+    return sum(project["count"] for project in projects), len(projects), word if apache else ""
+
+
+def intro(projects, lang):
+    total, size, apache = totals(projects, lang)
     if lang == "en":
         start = f"{total} pull requests merged into {size} projects I don’t own"
-        return start, f", {word} of them at Apache" if apache else ""
+        return start, f", {apache} of them at Apache" if apache else ""
     start = f"{total} pull requests aceitos em {size} projetos de outras equipes"
-    return start, f", {word} deles da Apache" if apache else ""
+    return start, f", {apache} deles da Apache" if apache else ""
 
 
 def cell(text):
@@ -141,12 +146,24 @@ def render_readme(projects, review):
     return "\n".join(lines)
 
 
+def symbol(name):
+    return f'<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-{name}"/></svg>'
+
+
+def render_hero(projects):
+    """Link the top of the website to the list, with the same counts."""
+    total, size, apache = totals(projects, "en")
+    en = f"{total} contributions merged into {size} open source projects{f', {apache} at Apache' if apache else ''}"
+    total, size, apache = totals(projects, "pt")
+    pt = f"{total} contribuições aceitas em {size} projetos open source{f', {apache} da Apache' if apache else ''}"
+    return f'      <a class="quiet" href="#opensource"><span data-en="{en}">{pt}</span>{symbol("chevron-right")}</a>'
+
+
 def render_site(projects, review):
-    icon = ('<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
-            '<use href="#i-arrow-up-right"/></svg>')
+    icon = symbol("arrow-up-right")
     esc = html.escape
     out = [f'    <p class="oss-intro" data-en="{esc("".join(intro(projects, "en")))}.">{esc("".join(intro(projects, "pt")))}.</p>',
-           '    <div class="oss-grid">']
+           '    <div class="oss-grid" id="oss-list">']
     for p in projects:
         n, name = p["count"], esc(p["name"])
         one = n == 1
@@ -160,6 +177,11 @@ def render_site(projects, review):
         <a class="oss-link" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{see_pt} do {name}" data-label-en="{label_en}"><span data-en="{see_en}">{see_pt}</span>{icon}</a>
       </article>''')
     out.append("    </div>")
+    size = len(projects)
+    if size > SITE_CARDS:
+        out.append('    <button type="button" class="btn oss-more" aria-expanded="false" aria-controls="oss-list">'
+                   f'<span class="more" data-en="View all {size} projects">Ver os {size} projetos</span>'
+                   f'<span class="less" data-en="See less">Ver menos</span>{symbol("chevron-down")}</button>')
     if review:
         out += ['    <div class="oss-review">', '      <span class="oss-status" data-en="Under review">Em revisão</span>']
         out += [f'      <a class="oss-link" href="{esc(r["url"])}" target="_blank" rel="noopener noreferrer"><span>{esc(r["name"])}</span>{icon}</a>' for r in review]
@@ -243,7 +265,9 @@ def main():
         sys.exit("No merged pull requests found; nothing changed.")
 
     replace_block(ROOT / "README.md", "<!--OSS:START-->", "<!--OSS:END-->", render_readme(projects, review))
-    replace_block(ROOT / "docs/index.html", "<!--OSS:START-->", "<!--OSS:END-->", render_site(projects, review))
+    index = ROOT / "docs/index.html"
+    replace_block(index, "<!--OSS-HERO:START-->", "<!--OSS-HERO:END-->", render_hero(projects))
+    replace_block(index, "<!--OSS:START-->", "<!--OSS:END-->", render_site(projects, review))
     changed = False
     for lang in ("pt", "en"):
         source = ROOT / f"resume/{lang}.typ"

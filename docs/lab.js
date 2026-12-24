@@ -34,6 +34,7 @@
   window.labScenario=(id,p)=>{
     switch(id){
       case 'jurix': return ['260','pinturas','protocolo'].includes(p.example)?{example:p.example}:{};
+      case 'research-agent': return {run:['1','2','3'].includes(p.run)?p.run:'3'};
       case 'newslens': return {limit:(/^\d(\.\d{1,2})?$/.test(p.limit)&&Number(p.limit)<=3?Number(p.limit):.1).toFixed(2)};
       case 'clustering': return {dataset:p.dataset==='20ng6'?'20ng6':'pt6',metric:p.metric==='nmi'?'nmi':'ari'};
       case 'newsgraph': return {records:p.records==='text'?'text':'full'};
@@ -183,7 +184,51 @@
     }
     draw(options.step);
   }
-  const tools={jurix,newslens:lens,clustering:clusters,newsgraph:graph,verbaflow:flow};
+  // Counts and fixes from the case study published with the agent.
+  function runs({box,t,num,save,options}){
+    const list=[
+      {answered:7,fixes:[]},
+      {answered:18,right:10,fixes:[
+        [t('As buscas traziam páginas sem relação com a pergunta','Searches returned unrelated pages'),t('Troca do buscador pela biblioteca ddgs','Switched the search to the ddgs library')],
+        [t('Os anexos não abriam','Attachments did not open'),t('Download direto do GAIA, sem o gabarito','Downloaded from GAIA, without the answer key')],
+        [t('As tabelas da Wikipédia vinham longe do título','Wikipedia tables were read away from their headings'),t('Texto e tabelas na ordem da página','Text and tables in page order')],
+        [t('O agente desistia cedo demais','The agent gave up too early'),t('Tentar outro caminho antes de desistir','Try another path before giving up')],
+        [t('O modelo respondia sem raciocinar','The model answered without reasoning'),t('Raciocínio ligado, com mais contexto e tempo','Reasoning on, with more context and time')]
+      ]},
+      {answered:15,right:11,fixes:[
+        [t('Os áudios não eram transcritos','Audio was not transcribed'),t('Decodificação com ffmpeg','Decoding with ffmpeg')],
+        [t('A soma da planilha ficava incompleta','Spreadsheet sums were incomplete'),t('Listar todas as colunas antes de somar','List every column before adding')],
+        [t('A revisão trocava respostas certas','The review replaced correct answers'),t('Aviso de checagem mais neutro','More neutral checking prompt')]
+      ]}
+    ];
+    const total=20;
+    const choices=group(t('Rodadas','Runs'),list.map((r,i)=>[String(i+1),t('Rodada ','Run ')+(i+1)]),draw);
+    const msg=status(),answers=el('div','answers'),key=el('ul','key'),body=el('div','changes');
+    answers.setAttribute('aria-hidden','true');
+    box.append(choices,msg,answers,key,body);
+    function draw(k){
+      choices.pick(k);save({run:k});
+      const {answered,right,fixes}=list[+k-1], blank=total-answered;
+      const parts=right===undefined?
+        [['wrong',answered,t(' respondidas',' answered')],['blank',blank,t(' sem resposta',' not answered')]]:
+        [['right',right,t(' certas',' correct')],['wrong',answered-right,t(' erradas',' incorrect')],['blank',blank,t(' sem resposta',' not answered')]];
+      msg.textContent=right===undefined?t('Sem nota. Esta rodada não foi enviada.','No score. This run was not submitted.'):
+        right+t(' de ',' of ')+total+t(' certas · ',' correct · ')+num(right/total*100,0)+'%';
+      answers.replaceChildren(...parts.flatMap(([type,n])=>Array.from({length:n},()=>el('i',type))));
+      key.replaceChildren(...parts.map(([type,n,label])=>{
+        const li=el('li',type);li.append(el('i'),n+label);return li;
+      }));
+      if(!fixes.length){body.replaceChildren(el('p','fine',t('Ponto de partida. O registro desta rodada mostrou as falhas corrigidas na segunda.','Starting point. Its record showed the failures fixed in the second run.')));return;}
+      const table=el('dl','fixes');
+      for(const [problem,fix] of fixes){
+        const row=el('div');row.append(el('dt','',problem),el('dd','',fix));table.append(row);
+      }
+      body.replaceChildren(el('h3','',t('Falhas corrigidas','Failures fixed')),table,
+        el('p','fine',t('Nota oficial do curso, por resposta exata.','Official course score, by exact match.')));
+    }
+    draw(options.run);
+  }
+  const tools={jurix,'research-agent':runs,newslens:lens,clustering:clusters,newsgraph:graph,verbaflow:flow};
   window.openLab=async function(box,id,english,options,save){
     const t=(pt,en)=>english?en:pt;
     const num=(n,d=2)=>n.toLocaleString(english?'en-US':'pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -192,7 +237,7 @@
     box.setAttribute('aria-busy','true');
     box.replaceChildren(el('p','fine',t('Carregando dados…','Loading data…')));
     try{
-      const data=id==='verbaflow'?null:await getData(file);
+      const data=['verbaflow','research-agent'].includes(id)?null:await getData(file);
       if(!box.isConnected)return;
       box.replaceChildren();
       return tools[id]({box,t,num,options,save,data});

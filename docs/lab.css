@@ -109,6 +109,18 @@ dialog{scroll-padding-top:4.6rem}
 .gbar{display:grid;grid-template-columns:7.4em 1fr 2em;gap:.68rem;align-items:center;margin-bottom:.46rem;font-size:.93rem}
 .gbar i{width:var(--size);height:.62rem;background:var(--accent-text);border-radius:2rem}
 .gbar strong{text-align:right}
+.answers{display:grid;grid-template-columns:repeat(20,1fr);gap:.36rem}
+.answers i,.key i{border-radius:32%;background:var(--fill-2);aspect-ratio:1}
+.key .right i,.answers .right{background:var(--accent-text)}
+.key .wrong i,.answers .wrong{background:color-mix(in srgb,var(--accent-text) 16%,transparent);box-shadow:inset 0 0 0 2px var(--accent-text)}
+.key{list-style:none;display:flex;flex-wrap:wrap;gap:.2rem 1.15rem;margin:.7rem 0 0;padding:0;font-size:.93rem}
+.key li{display:flex;align-items:center;gap:.42rem}
+.key i{width:.86rem}
+.changes{margin-top:1.5rem}
+.fixes{margin:.6rem 0 0}
+.fixes div{display:grid;grid-template-columns:1fr 1fr;gap:.12rem 1.4rem;padding:.72rem 0;border-top:1px solid var(--separator)}
+.fixes dt{color:var(--label-2)}
+.fixes dd{margin:0;font-weight:570}
 .pipeline{padding:.8rem .25rem .28rem}
 .pipeline small,.pipeline strong{display:block}
 .pipeline strong{font-size:1.16rem;letter-spacing:-.026em}
@@ -137,6 +149,8 @@ dialog{scroll-padding-top:4.6rem}
   .contacts{column-gap:.95rem}
 }
 @media(max-width:660px){
+  .answers{grid-template-columns:repeat(10,1fr);max-width:19rem}
+  .fixes div{grid-template-columns:1fr}
   .matrix{display:none}
   .ranking,.rank-extra{display:block;margin:0;padding:0}
   .ranking li{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.6rem 0;line-height:1.3;border-top:1px solid var(--separator);font-size:.945rem}
@@ -151,19 +165,19 @@ dialog{scroll-padding-top:4.6rem}
 }
 @media(max-width:535px){
   .tools{gap:.18rem}
-  nav a{min-width:0}
   .all #grid .compact-mode{display:block}
   .all #grid .grid-mode,#arrows,.dots,.projects:not(.all) .project:nth-child(n+4){display:none}
   #track,.all #track{display:grid;grid-auto-flow:row;grid-template-columns:minmax(0,1fr);overflow:visible;padding:0;margin:0;scroll-snap-type:none;gap:.88rem}
-  .project .poster{display:grid;grid-template-columns:minmax(0,1fr) 33%;grid-template-rows:auto auto 1fr auto;align-items:start;min-height:0;padding:1.26rem 1.22rem 1rem;border-radius:1.5rem}
-  .poster .category,.poster h3,.poster p,.card-action{grid-column:1/2;z-index:1}
+  .project .poster{display:grid;grid-template-columns:minmax(0,1fr) 33%;grid-template-rows:auto auto auto 1fr auto;align-items:start;min-height:0;padding:1.26rem 1.22rem 1rem;border-radius:1.5rem}
+  .poster .category,.poster h3,.poster p,.stack,.card-action{grid-column:1/2;z-index:1}
   .poster .category{max-width:100%;font-size:.78rem}
   .poster h3{margin-top:.38rem;font-size:clamp(1.35rem,6.2vw,1.86rem);line-height:1.1}
-  .poster p{font-size:.944rem;line-height:1.32;margin:.5rem 0 .66rem;padding-right:.52rem}
+  .poster p{font-size:.944rem;line-height:1.32;margin:.5rem 0 .42rem;padding-right:.52rem}
+  .stack{font-size:.82rem;margin-bottom:.72rem;padding-right:.52rem}
   .card-action{justify-content:start;gap:.52rem;font-size:.86rem;line-height:1.22;padding:0}
   .card-action .expand{min-height:1.48rem;min-width:1.48rem}
   .card-action .icon{width:.98rem}
-  #track .project .poster img{grid-column:2;grid-row:1/5;width:168%;justify-self:center;align-self:center;pointer-events:none;margin:0}
+  #track .project .poster img{grid-column:2;grid-row:1/6;width:168%;justify-self:center;align-self:center;pointer-events:none;margin:0}
   #track .project.newslens img{width:282%;clip-path:inset(0 64% 0 0);justify-self:start}
   #track .project.newsgraph img{width:127%}
   .notes h2{margin-bottom:1rem}
@@ -182,7 +196,7 @@ dialog{scroll-padding-top:4.6rem}
 }
 @media(max-width:375px){
   .tools .lang .icon,.tools .cv-link .icon{display:none}
-  nav a{font-size:.67rem}
+  nav a{font-size:.72rem}
   .case-bar{padding-inline:.18rem}
   #case-number{font-size:.74rem}
   .duration{font-size:.84rem;padding:.43rem .25rem;gap:.2rem;grid-template-columns:minmax(0,1fr) 4rem 3.8rem}
@@ -211,6 +225,7 @@ dialog[open]{overflow-x:hidden}
   #track .project .poster img{width:150%}
   #track .project.newslens img{width:282%}
   #track .project.newsgraph img{width:125%}
+  #track .project.research-agent img{width:285%;clip-path:inset(0 32%)}
 }
 /* Respect an enlarged root font even when the viewport itself has not shrunk. */
 .large-type body{overflow-wrap:anywhere}
@@ -258,7 +273,7 @@ dialog[open]{overflow-x:hidden}
   .large-type nav a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   .large-type nav a .icon{width:30px;height:30px}
   .large-type .hero{display:flex;flex-direction:column;padding:25px 0}
-  .large-type .intro{width:100%}
+  .large-type .intro{display:block;width:100%}
   .large-type .hero .art{position:relative;inset:auto;width:100%;height:155px;order:-1}
   .large-type .motion{top:22px;right:0}
   .large-type .actions{padding-right:0}

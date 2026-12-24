@@ -31,6 +31,6 @@
 }
 #let pr(url, it) = link(url, text(weight: 600, fill: blue, it))
 #let skill(name, it) = ln(11pt, [#text(weight: 700, fill: ink, name)#h(7pt)#it])
-#let contact(portfolio) = ln(10.5pt, fill: muted)[#link("mailto:cauavitorfigueredo@gmail.com")[cauavitorfigueredo\@gmail.com] · #link("https://www.linkedin.com/in/caua-vitor/")[linkedin.com/in/caua-vitor] · #link("https://github.com/takaokensei")[github.com/takaokensei] · #link("https://takaokensei.github.io/takaokensei/", portfolio)]
+#let contact(query: "", portfolio) = ln(10.5pt, fill: muted)[#link("mailto:cauavitorfigueredo@gmail.com")[cauavitorfigueredo\@gmail.com] · #link("https://www.linkedin.com/in/caua-vitor/")[linkedin.com/in/caua-vitor] · #link("https://github.com/takaokensei")[github.com/takaokensei] · #link("https://takaokensei.github.io/takaokensei/" + query, portfolio)]
 #let ice = "https://github.com/apache/iceberg-python/pull/"
 #let ossie = "https://github.com/apache/ossie-converters/pulls?q=is%3Apr+author%3Atakaokensei"

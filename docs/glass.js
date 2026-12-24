@@ -60,7 +60,7 @@
   const pressure=spring(0,p=>{press=p;paint();});
   function align(instant=false){
     const selected=nav.querySelector('[aria-current]');
-    if(!selected)return;
+    if(!selected?.offsetWidth){pill.classList.remove('ready');return;}
     const immediate=instant||stop()||!pill.classList.contains('ready');
     pill.style.width=selected.offsetWidth+'px';
     pill.style.height=selected.offsetHeight+'px';

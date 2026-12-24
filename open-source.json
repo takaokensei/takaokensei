@@ -143,6 +143,22 @@
         "en": "Kept PyArrow data intact in in-memory tables.",
         "pt": "Preservei dados do PyArrow ao criar tabelas em memória."
       }
+    },
+    {
+      "repo": "posit-dev/pointblank",
+      "name": "Pointblank",
+      "area": {
+        "en": "Python · Data validation",
+        "pt": "Python · Validação de dados"
+      },
+      "text": {
+        "en": "Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests.",
+        "pt": "Corrigi comparações de tabelas que falhavam em colunas anuláveis ou Arrow do pandas quando uma chave era nula ou repetida, com testes."
+      },
+      "resume": {
+        "en": "Fixed table comparisons on pandas nullable and Arrow columns.",
+        "pt": "Corrigi comparações de tabelas em colunas anuláveis e Arrow do pandas."
+      }
     }
   ]
 }

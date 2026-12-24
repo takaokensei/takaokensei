@@ -18,7 +18,7 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**22 pull requests merged into 8 projects I don’t own**, two of them at Apache.
+**23 pull requests merged into 9 projects I don’t own**, two of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
@@ -30,6 +30,7 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 | **[Great Tables](https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed the LaTeX output, which misplaced line breaks inside cells and lost the asterisk at the start of a row, with tests |
 | **[TanStack AI](https://github.com/TanStack/ai/pull/2598)** | 1 | Fixed tool-call batches during transcript replay, with unit and end-to-end tests |
 | **[Ibis](https://github.com/ibis-project/ibis/pull/12282)** | 1 | Kept PyArrow data intact when creating in-memory tables |
+| **[Pointblank](https://github.com/posit-dev/pointblank/pull/774)** | 1 | Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests |
 
 <sub>Under review: [Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei)</sub>
 <!--OSS:END-->

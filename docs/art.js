@@ -11,7 +11,7 @@
   // In the gallery the same strands pick out a passage, two paths or groups.
   const emphasis=[0,0,0];
   let focus=-1;
-  const featured=Array.from(document.querySelectorAll('.poster')).slice(0,3);
+  const featured=['jurix','newslens','clustering'].map(id=>document.querySelector('#'+id+' .poster'));
   featured.forEach((poster,i)=>{
     poster.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')focus=i;});
     poster.addEventListener('focus',()=>{focus=i;});
