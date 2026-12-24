@@ -23,12 +23,12 @@
 #head[Open Source]
 // OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[17 pull requests aceitos em 5 projetos de outras equipes], dois deles da Apache:],
+  [#text(weight: 600, fill: ink)[22 pull requests aceitos em 8 projetos de outras equipes], dois deles da Apache:],
   [#pr("https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Otava, 5 PRs]. Corrigi a importação de JSON, os relatórios e os nomes de métricas.],
   [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 5 PRs]. Corrigi leituras com UUID e erros após remover partições.],
   [#pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill, 4 PRs]. Criei tokens de design para web e testes de contraste.],
-  [Também: #pr("https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[OSEL], 2 PRs; #pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis], 1 PR.],
-  [Em revisão: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei")[Apache Ossie], 8 PRs; #pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI], 1 PR.],
+  [Também: #pr("https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[dbt-duckdb], 2 PRs; #pr("https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[OSEL], 2 PRs; #pr("https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Great Tables], 2 PRs; #pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI], 1 PR; #pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis], 1 PR.],
+  [Em revisão: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei")[Apache Ossie], 8 PRs.],
 )
 // OSS:END
 #head[Projetos]
