@@ -47,7 +47,7 @@ For my **PIBIC research at UFRN**, I built a tool to find which laws applied in 
       <br/><br/>
       <strong><a href="https://github.com/takaokensei/newslens-classifier">NewsLens</a></strong> · Text classification
       <p>TF-IDF + SVM got 96.8% of 63 held-out articles right and was <b>about 28 times faster</b> than BERT + SVM, which got all 63.</p>
-      <sub>SVM · scikit-learn · FastAPI</sub>
+      <sub>BERT · SVM · scikit-learn</sub>
     </td>
     <td width="33%" valign="top">
       <a href="https://github.com/takaokensei/nlp-clustering-benchmark"><img width="100%" src="./assets/clustering.svg" alt="Illustration of six distinct topic clusters" /></a>
