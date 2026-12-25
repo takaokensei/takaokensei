@@ -18,19 +18,21 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**23 pull requests merged into 9 projects I don’t own**, two of them at Apache.
+**41 pull requests merged into 11 projects I don’t own**, two of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
+| **[Pointblank](https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 13 | Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests |
 | **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names |
 | **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests |
+| **[great-docs](https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Keep the values of pandas columns in table previews; Label pandas and Arrow dtypes with parameters in table previews |
 | **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
 | **[dbt-duckdb](https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed date functions whose result changed with the spelling of the date part, and sources with parentheses in the file path, with tests |
 | **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Added CSV export of per-example evaluation scores and documented the built-in metrics |
 | **[Great Tables](https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed the LaTeX output, which misplaced line breaks inside cells and lost the asterisk at the start of a row, with tests |
 | **[TanStack AI](https://github.com/TanStack/ai/pull/2598)** | 1 | Fixed tool-call batches during transcript replay, with unit and end-to-end tests |
 | **[Ibis](https://github.com/ibis-project/ibis/pull/12282)** | 1 | Kept PyArrow data intact when creating in-memory tables |
-| **[Pointblank](https://github.com/posit-dev/pointblank/pull/774)** | 1 | Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests |
+| **[sqlfluff](https://github.com/sqlfluff/sqlfluff/pull/9659)** | 1 | Parse lambdas with several parameters |
 
 <sub>Under review: [Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei)</sub>
 <!--OSS:END-->

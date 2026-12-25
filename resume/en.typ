@@ -23,11 +23,11 @@
 #head[Open Source]
 // OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[23 pull requests merged into 9 projects I don’t own], two of them at Apache:],
+  [#text(weight: 600, fill: ink)[41 pull requests merged into 11 projects I don’t own], two of them at Apache:],
+  [#pr("https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Pointblank, 13 PRs]. Fixed table comparisons on pandas nullable and Arrow columns.],
   [#pr("https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Otava, 5 PRs]. Fixed JSON imports, log reports and the handling of metric names.],
   [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 5 PRs]. Fixed UUID reads and errors after removing partition fields.],
-  [#pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill, 4 PRs]. Added web design tokens and automated contrast checks.],
-  [Also: #pr("https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[dbt-duckdb], 2 PRs; #pr("https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[OSEL], 2 PRs; #pr("https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Great Tables], 2 PRs; and 3 more projects.],
+  [Also: #pr("https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[great-docs], 5 PRs; #pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill], 4 PRs; #pr("https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[dbt-duckdb], 2 PRs; and 5 more projects.],
   [Under review: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei")[Apache Ossie], 8 PRs.],
 )
 // OSS:END
