@@ -159,6 +159,54 @@
         "en": "Fixed table comparisons on pandas nullable and Arrow columns.",
         "pt": "Corrigi comparações de tabelas em colunas anuláveis e Arrow do pandas."
       }
+    },
+    {
+      "repo": "posit-dev/great-docs",
+      "name": "Great Docs",
+      "area": {
+        "en": "Python · Documentation",
+        "pt": "Python · Documentação"
+      },
+      "text": {
+        "en": "Fixed table previews that changed the values of pandas columns, and the conversion of RST docstrings, which lost links and split code blocks, with tests.",
+        "pt": "Corrigi prévias de tabelas que mudavam valores de colunas do pandas e a conversão de textos em RST, que perdia links e dividia blocos de código, com testes."
+      },
+      "resume": {
+        "en": "Fixed table previews and the conversion of RST docstrings.",
+        "pt": "Corrigi prévias de tabelas e a conversão de textos em RST."
+      }
+    },
+    {
+      "repo": "sqlfluff/sqlfluff",
+      "name": "SQLFluff",
+      "area": {
+        "en": "Python · SQL",
+        "pt": "Python · SQL"
+      },
+      "text": {
+        "en": "Fixed the parsing of lambdas with several parameters in the DuckDB dialect, with tests.",
+        "pt": "Corrigi a leitura de funções lambda com vários parâmetros no dialeto do DuckDB, com testes."
+      },
+      "resume": {
+        "en": "Fixed the parsing of DuckDB lambdas with several parameters.",
+        "pt": "Corrigi a leitura de lambdas com vários parâmetros no DuckDB."
+      }
+    },
+    {
+      "repo": "delta-io/delta-rs",
+      "name": "delta-rs",
+      "area": {
+        "en": "Python · Data",
+        "pt": "Python · Dados"
+      },
+      "text": {
+        "en": "Fixed filters with binary, decimal and non-finite values, which raised errors or matched no rows, with tests.",
+        "pt": "Corrigi filtros com valores binários, decimais ou infinitos, que davam erro ou não encontravam nenhuma linha, com testes."
+      },
+      "resume": {
+        "en": "Fixed filters with binary, decimal and non-finite values.",
+        "pt": "Corrigi filtros com valores binários, decimais e infinitos."
+      }
     }
   ]
 }
