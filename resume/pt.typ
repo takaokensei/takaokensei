@@ -23,10 +23,10 @@
 #head[Open Source]
 // OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[42 pull requests aceitos em 12 projetos de outras equipes], dois deles da Apache:],
-  [#pr("https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Pointblank, 13 PRs]. Corrigi comparações de tabelas em colunas anuláveis e Arrow do pandas.],
+  [#text(weight: 600, fill: ink)[54 pull requests aceitos em 12 projetos de outras equipes], dois deles da Apache:],
+  [#pr("https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Pointblank, 24 PRs]. Corrigi comparações de tabelas em colunas anuláveis e Arrow do pandas.],
+  [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 6 PRs]. Corrigi leituras com UUID e erros após remover partições.],
   [#pr("https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Otava, 5 PRs]. Corrigi a importação de JSON, os relatórios e os nomes de métricas.],
-  [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 5 PRs]. Corrigi leituras com UUID e erros após remover partições.],
   [Também: #pr("https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Great Docs], 5 PRs; #pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill], 4 PRs; #pr("https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[dbt-duckdb], 2 PRs; #pr("https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[OSEL], 2 PRs; #pr("https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Great Tables], 2 PRs; #pr("https://github.com/TanStack/ai/pull/2598")[TanStack AI], 1 PR; #pr("https://github.com/ibis-project/ibis/pull/12282")[Ibis], 1 PR; #pr("https://github.com/sqlfluff/sqlfluff/pull/9659")[SQLFluff], 1 PR; #pr("https://github.com/delta-io/delta-rs/pull/5267")[delta-rs], 1 PR.],
   [Em revisão: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Aopen+author%3Atakaokensei")[Apache Ossie], 8 PRs.],
 )
