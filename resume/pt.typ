@@ -1,6 +1,6 @@
 #import "base.typ": *
 #show heading: set block(above: 0pt, below: 0pt)
-#show: resume.with(lang: "pt", paper: "a4", k: 0.96, title: "Cauã Vitor Figueredo Silva | Estágio ou vaga júnior em IA aplicada e machine learning")
+#show: resume.with(lang: "pt", paper: "a4", k: 0.91, title: "Cauã Vitor Figueredo Silva | Estágio ou vaga júnior em IA aplicada e machine learning")
 #ln(27pt, weight: 700, fill: ink)[Cauã Vitor Figueredo Silva]
 #gap(22.7pt)
 #cols(text(size: 14pt, weight: 500, fill: blue)[IA aplicada e machine learning], text(size: 10.5pt, fill: muted)[Estágio ou vaga júnior · Natal/RN ou remoto no Brasil])
@@ -47,5 +47,7 @@
 #skill[Desenvolvimento][APIs REST, FastAPI, Streamlit, LangGraph, RabbitMQ, pytest]
 #gap(5.03pt)
 #skill[Ferramentas][Git, Docker, Excel, PowerPoint]
+#gap(5.03pt)
+#skill[Certificação][Microsoft Applied Skills: #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/1BE4248754E74B2?sharingId=1954F9B72031E83F")[Generative AI Chat App with the Foundry SDK]]
 #gap(5.03pt)
 #skill[Idiomas][Português nativo e inglês C2 no teste #a("https://cert.efset.org/pt/zLNs4t")[EF SET] (74/100)]

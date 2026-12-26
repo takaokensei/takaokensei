@@ -1,6 +1,6 @@
 #import "base.typ": *
 #show heading: set block(above: 0pt, below: 0pt)
-#show: resume.with(lang: "en", paper: "us-letter", lead: 5.65pt, k: 0.925, title: "Cauã Vitor Figueredo Silva | Applied AI & Machine Learning")
+#show: resume.with(lang: "en", paper: "us-letter", lead: 5.65pt, k: 0.89, title: "Cauã Vitor Figueredo Silva | Applied AI & Machine Learning")
 #ln(27pt, weight: 700, fill: ink)[Cauã Vitor Figueredo Silva]
 #gap(22.7pt)
 #cols(text(size: 14pt, weight: 500, fill: blue)[Applied AI & Machine Learning], text(size: 10.5pt, fill: muted)[Brazil (UTC-3), Remote])
@@ -47,5 +47,7 @@
 #skill[Development][REST APIs, FastAPI, Streamlit, LangGraph, RabbitMQ, pytest]
 #gap(5.03pt)
 #skill[Tools][Git, Docker, Excel, PowerPoint]
+#gap(5.03pt)
+#skill[Certification][Microsoft Applied Skills: #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/1BE4248754E74B2?sharingId=1954F9B72031E83F")[Generative AI Chat App with the Foundry SDK]]
 #gap(5.03pt)
 #skill[Languages][Portuguese (native), English C2 on the #a("https://cert.efset.org/en/zLNs4t")[EF SET] test (74/100)]

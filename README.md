@@ -15,6 +15,8 @@
 
 I study Electrical Engineering at **UFRN** and hold an undergraduate AI research fellowship on a joint project with **MPRN** and **FUNPEC**. I co-develop a Python API for legal document processing with **FastAPI**, **RabbitMQ** and **LangGraph**, and contribute to a **Streamlit** chat interface. My research focuses on **retrieval-augmented generation (RAG)** and **LLM evaluation**.
 
+**Certification:** [Microsoft Applied Skills: Develop a Generative AI Chat App Using the Microsoft Foundry SDK](https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/1BE4248754E74B2?sharingId=1954F9B72031E83F) (December 2026)
+
 ## Open source
 
 <!--OSS:START-->
