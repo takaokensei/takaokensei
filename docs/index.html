@@ -13,11 +13,11 @@
   <meta property="og:image" content="https://takaokensei.github.io/takaokensei/assets/cover.png">
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
   <script>try{const t=localStorage.getItem('portfolio:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script>
-  <link rel="stylesheet" href="./style.css?v=15">
+  <link rel="stylesheet" href="./style.css?v=16">
   <script defer src="./assets/liquid-glass.js?v=6"></script>
   <link rel="stylesheet" href="./lab.css?v=9">
   <script defer src="./lab.js?v=11"></script>
-  <script defer src="./app.js?v=cd80910a"></script>
+  <script defer src="./app.js?v=f369faf7"></script>
   <script defer src="./art.js?v=7"></script>
   <script defer src="./glass.js?v=7"></script>
   <noscript><style>.art{background:url(./assets/signal.svg) center/contain no-repeat}.controls,.motion,.lang,#theme,#copy,.expand{display:none}#track{display:flex;flex-wrap:wrap}.project{flex:1 1 19rem}.projects:not(.all) #track .project:nth-child(n+4){display:block}.oss:not(.all) .oss-card:nth-child(n+5){display:flex}.oss .oss-more{display:none}.card-action{display:none}</style></noscript>
@@ -104,7 +104,7 @@
     <div class="tools">
       <button class="lang" type="button" aria-label="Switch to English" data-label-en="Mudar para português"><svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-globe"/></svg> <span data-en="PT">EN</span></button>
       <button type="button" id="theme" aria-label="Usar tema claro" title="Usar tema claro"><span class="hemisphere" aria-hidden="true"></span></button>
-      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf?v=84e937cf"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <a target="_blank" rel="noopener noreferrer" class="lattes cv-link" href="./assets/caua-vitor-pt.pdf?v=487532c0"><span data-en="Résumé">Currículo</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
     </div>
   </div>
 </header>
@@ -296,81 +296,99 @@
       <h2 id="oss-title">Open Source</h2>
     </div>
 <!--OSS:START-->
-    <p class="oss-intro" data-en="90 pull requests merged into 12 projects I don’t own, two of them at Apache.">90 pull requests aceitos em 12 projetos de outras equipes, dois deles da Apache.</p>
-    <div class="oss-grid" id="oss-list">
+    <p class="oss-intro"><span data-en="90 pull requests merged into 12 projects I don’t own, two of them at Apache.">90 pull requests aceitos em 12 projetos de outras equipes, dois deles da Apache.</span> <span data-en="I use AI to write code, and I review and test the result.">Uso IA para programar, e reviso e testo o resultado.</span></p>
+    <div class="oss-grid">
       <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Data validation">Python · Validação de dados</span><span class="oss-status merged" data-en="38 merged PRs">38 PRs aceitos</span></div>
-        <h3>Pointblank</h3>
-        <p data-en="Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests.">Corrigi comparações de tabelas que falhavam em colunas anuláveis ou Arrow do pandas quando uma chave era nula ou repetida, com testes.</p>
-        <a class="oss-link" href="https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 38 PRs do Pointblank" data-label-en="View 38 Pointblank PRs"><span data-en="View 38 PRs">Ver 38 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+        <p class="oss-meta">Apache PyIceberg</p>
+        <h3 data-en="Filtering by UUID broke the read">Filtrar por UUID quebrava a leitura</h3>
+        <dl>
+          <div><dt data-en="Problem">Problema</dt><dd data-en="A filter on a UUID column raised an error as soon as the query read a data file, because PyArrow can’t compare that type.">Um filtro em coluna UUID dava erro assim que a consulta lia um arquivo, porque o PyArrow não compara esse tipo.</dd></div>
+          <div><dt data-en="Fix">Correção</dt><dd data-en="The filter now compares the bytes, which keep the same order, and runs after the rows are read.">O filtro agora compara os bytes, que mantêm a mesma ordem, e roda depois da leitura das linhas.</dd></div>
+        </dl>
+        <a class="oss-link" href="https://github.com/apache/iceberg-python/pull/4977" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #4977 do Apache PyIceberg" data-label-en="View Apache PyIceberg PR #4977"><span data-en="View PR #4977">Ver PR #4977</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       </article>
       <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Documentation">Python · Documentação</span><span class="oss-status merged" data-en="22 merged PRs">22 PRs aceitos</span></div>
-        <h3>Great Docs</h3>
-        <p data-en="Fixed table previews that changed the values of pandas columns, and the conversion of RST docstrings, which lost links and split code blocks, with tests.">Corrigi prévias de tabelas que mudavam valores de colunas do pandas e a conversão de textos em RST, que perdia links e dividia blocos de código, com testes.</p>
-        <a class="oss-link" href="https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 22 PRs do Great Docs" data-label-en="View 22 Great Docs PRs"><span data-en="View 22 PRs">Ver 22 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="7 merged PRs">7 PRs aceitos</span></div>
-        <h3>Apache PyIceberg</h3>
-        <p data-en="Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests.">Corrigi filtros e leituras que falhavam em colunas UUID e erros após remover um campo de partição ou reutilizar seu nome, com testes de regressão.</p>
-        <a class="oss-link" href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 7 PRs do Apache PyIceberg" data-label-en="View 7 Apache PyIceberg PRs"><span data-en="View 7 PRs">Ver 7 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="5 merged PRs">5 PRs aceitos</span></div>
-        <h3>Apache Otava</h3>
-        <p data-en="Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names.">Corrigi a importação de JSON com atributos ausentes, relatórios que alteravam números de versão e falhas com nomes de métricas desconhecidos ou numéricos.</p>
-        <a class="oss-link" href="https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 5 PRs do Apache Otava" data-label-en="View 5 Apache Otava PRs"><span data-en="View 5 PRs">Ver 5 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · SQL">Python · SQL</span><span class="oss-status merged" data-en="5 merged PRs">5 PRs aceitos</span></div>
-        <h3>SQLFluff</h3>
-        <p data-en="Fixed the parsing of lambdas with several parameters in the DuckDB dialect, with tests.">Corrigi a leitura de funções lambda com vários parâmetros no dialeto do DuckDB, com testes.</p>
-        <a class="oss-link" href="https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 5 PRs do SQLFluff" data-label-en="View 5 SQLFluff PRs"><span data-en="View 5 PRs">Ver 5 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Web · Design">Web · Design</span><span class="oss-status merged" data-en="4 merged PRs">4 PRs aceitos</span></div>
-        <h3>Apple Design Skill</h3>
-        <p data-en="Added web design tokens, automated contrast checks and a review mode for touch on a Mac.">Adicionei tokens de design para web, verificações automáticas de contraste e um modo de revisão para toque no Mac.</p>
-        <a class="oss-link" href="https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 4 PRs do Apple Design Skill" data-label-en="View 4 Apple Design Skill PRs"><span data-en="View 4 PRs">Ver 4 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python and SQL · Data">Python e SQL · Dados</span><span class="oss-status merged" data-en="2 merged PRs">2 PRs aceitos</span></div>
-        <h3>dbt-duckdb</h3>
-        <p data-en="Fixed date functions whose result changed with the spelling of the date part, and sources with parentheses in the file path, with tests.">Corrigi funções de data cujo resultado mudava com a grafia da unidade e fontes com parênteses no caminho do arquivo, com testes.</p>
-        <a class="oss-link" href="https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 2 PRs do dbt-duckdb" data-label-en="View 2 dbt-duckdb PRs"><span data-en="View 2 PRs">Ver 2 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Evaluation">Python · Avaliação</span><span class="oss-status merged" data-en="2 merged PRs">2 PRs aceitos</span></div>
-        <h3>OSEL</h3>
-        <p data-en="Added CSV export of per-example evaluation scores and documented the built-in metrics.">Adicionei a exportação em CSV das pontuações de cada exemplo avaliado e documentei as métricas da ferramenta.</p>
-        <a class="oss-link" href="https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 2 PRs do OSEL" data-label-en="View 2 OSEL PRs"><span data-en="View 2 PRs">Ver 2 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Tables">Python · Tabelas</span><span class="oss-status merged" data-en="2 merged PRs">2 PRs aceitos</span></div>
-        <h3>Great Tables</h3>
-        <p data-en="Fixed the LaTeX output, which misplaced line breaks inside cells and lost the asterisk at the start of a row, with tests.">Corrigi a saída em LaTeX, que errava quebras de linha dentro das células e perdia o asterisco no início de uma linha, com testes.</p>
-        <a class="oss-link" href="https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 2 PRs do Great Tables" data-label-en="View 2 Great Tables PRs"><span data-en="View 2 PRs">Ver 2 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="TypeScript · AI SDK">TypeScript · AI SDK</span><span class="oss-status merged" data-en="1 merged PR">1 PR aceito</span></div>
-        <h3>TanStack AI</h3>
-        <p data-en="Fixed tool-call batches during transcript replay, with unit and end-to-end tests.">Corrigi lotes de chamadas de ferramentas na reprodução de conversas, com testes unitários e de ponta a ponta.</p>
+        <p class="oss-meta">TanStack AI</p>
+        <h3 data-en="A stray message triggered an extra model call">Uma mensagem solta gerava uma chamada extra ao modelo</h3>
+        <dl>
+          <div><dt data-en="Problem">Problema</dt><dd data-en="A misplaced row in the saved conversation closed the batch of tool calls too early and dropped the ones still waiting.">Uma linha fora do lugar na conversa salva fechava cedo demais o lote de ferramentas e descartava as que ainda esperavam resposta.</dd></div>
+          <div><dt data-en="Fix">Correção</dt><dd data-en="The batch now stays open across such a row, with unit and end-to-end tests.">O lote agora continua aberto quando essa linha aparece, com testes unitários e de ponta a ponta.</dd></div>
+        </dl>
         <a class="oss-link" href="https://github.com/TanStack/ai/pull/2598" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #2598 do TanStack AI" data-label-en="View TanStack AI PR #2598"><span data-en="View PR #2598">Ver PR #2598</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       </article>
       <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="1 merged PR">1 PR aceito</span></div>
-        <h3>Ibis</h3>
-        <p data-en="Kept PyArrow data intact when creating in-memory tables.">Preservei dados do PyArrow ao criar tabelas em memória.</p>
-        <a class="oss-link" href="https://github.com/ibis-project/ibis/pull/12282" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #12282 do Ibis" data-label-en="View Ibis PR #12282"><span data-en="View PR #12282">Ver PR #12282</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
-      </article>
-      <article class="oss-card">
-        <div class="oss-meta"><span data-en="Python · Data">Python · Dados</span><span class="oss-status merged" data-en="1 merged PR">1 PR aceito</span></div>
-        <h3>delta-rs</h3>
-        <p data-en="Fixed filters with binary, decimal and non-finite values, which raised errors or matched no rows, with tests.">Corrigi filtros com valores binários, decimais ou infinitos, que davam erro ou não encontravam nenhuma linha, com testes.</p>
+        <p class="oss-meta">delta-rs</p>
+        <h3 data-en="The filter missed data that was there">O filtro não achava dados que existiam</h3>
+        <dl>
+          <div><dt data-en="Problem">Problema</dt><dd data-en="Filters on binary partitions matched no files, and decimal values raised an error.">Filtros em partições binárias não encontravam nenhum arquivo, e valores decimais davam erro.</dd></div>
+          <div><dt data-en="Fix">Correção</dt><dd data-en="Values are now encoded the way the Delta protocol describes, with tests.">Os valores agora são codificados como o protocolo do Delta descreve, com testes.</dd></div>
+        </dl>
         <a class="oss-link" href="https://github.com/delta-io/delta-rs/pull/5267" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #5267 do delta-rs" data-label-en="View delta-rs PR #5267"><span data-en="View PR #5267">Ver PR #5267</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       </article>
     </div>
+    <h3 class="oss-all" data-en="All projects">Todos os projetos</h3>
+    <ul class="oss-list" id="oss-list" role="list">
+      <li class="oss-row">
+        <strong>Pointblank</strong>
+        <p data-en="Fixed table comparisons on pandas nullable and Arrow columns.">Corrigi comparações de tabelas em colunas anuláveis e Arrow do pandas.</p>
+        <a class="oss-link" href="https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 38 PRs do Pointblank" data-label-en="View 38 Pointblank PRs"><span>38 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>Great Docs</strong>
+        <p data-en="Fixed table previews and the conversion of RST docstrings.">Corrigi prévias de tabelas e a conversão de textos em RST.</p>
+        <a class="oss-link" href="https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 22 PRs do Great Docs" data-label-en="View 22 Great Docs PRs"><span>22 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>Apache PyIceberg</strong>
+        <p data-en="Fixed UUID reads and errors after removing partition fields.">Corrigi leituras com UUID e erros após remover partições.</p>
+        <a class="oss-link" href="https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 7 PRs do Apache PyIceberg" data-label-en="View 7 Apache PyIceberg PRs"><span>7 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>Apache Otava</strong>
+        <p data-en="Fixed JSON imports, log reports and the handling of metric names.">Corrigi a importação de JSON, os relatórios e os nomes de métricas.</p>
+        <a class="oss-link" href="https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 5 PRs do Apache Otava" data-label-en="View 5 Apache Otava PRs"><span>5 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>SQLFluff</strong>
+        <p data-en="Fixed the parsing of DuckDB lambdas with several parameters.">Corrigi a leitura de lambdas com vários parâmetros no DuckDB.</p>
+        <a class="oss-link" href="https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 5 PRs do SQLFluff" data-label-en="View 5 SQLFluff PRs"><span>5 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>Apple Design Skill</strong>
+        <p data-en="Added web design tokens and automated contrast checks.">Criei tokens de design para web e testes de contraste.</p>
+        <a class="oss-link" href="https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 4 PRs do Apple Design Skill" data-label-en="View 4 Apple Design Skill PRs"><span>4 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>dbt-duckdb</strong>
+        <p data-en="Fixed date functions and file paths with parentheses.">Corrigi funções de data e caminhos com parênteses.</p>
+        <a class="oss-link" href="https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 2 PRs do dbt-duckdb" data-label-en="View 2 dbt-duckdb PRs"><span>2 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>OSEL</strong>
+        <p data-en="Added CSV export of evaluation scores and documented the metrics.">Adicionei a exportação das notas em CSV e documentei as métricas.</p>
+        <a class="oss-link" href="https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 2 PRs do OSEL" data-label-en="View 2 OSEL PRs"><span>2 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>Great Tables</strong>
+        <p data-en="Fixed line breaks and asterisks in LaTeX tables.">Corrigi quebras de linha e asteriscos em tabelas LaTeX.</p>
+        <a class="oss-link" href="https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei" target="_blank" rel="noopener noreferrer" aria-label="Ver 2 PRs do Great Tables" data-label-en="View 2 Great Tables PRs"><span>2 PRs</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>TanStack AI</strong>
+        <p data-en="Fixed tool-call replay, with end-to-end tests.">Corrigi a reprodução de chamadas de ferramentas.</p>
+        <a class="oss-link" href="https://github.com/TanStack/ai/pull/2598" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #2598 do TanStack AI" data-label-en="View TanStack AI PR #2598"><span>1 PR</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>Ibis</strong>
+        <p data-en="Kept PyArrow data intact in in-memory tables.">Preservei dados do PyArrow ao criar tabelas em memória.</p>
+        <a class="oss-link" href="https://github.com/ibis-project/ibis/pull/12282" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #12282 do Ibis" data-label-en="View Ibis PR #12282"><span>1 PR</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+      <li class="oss-row">
+        <strong>delta-rs</strong>
+        <p data-en="Fixed filters with binary, decimal and non-finite values.">Corrigi filtros com valores binários, decimais e infinitos.</p>
+        <a class="oss-link" href="https://github.com/delta-io/delta-rs/pull/5267" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #5267 do delta-rs" data-label-en="View delta-rs PR #5267"><span>1 PR</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      </li>
+    </ul>
     <button type="button" class="btn oss-more" aria-expanded="false" aria-controls="oss-list"><span class="more" data-en="View all 12 projects">Ver os 12 projetos</span><span class="less" data-en="See less">Ver menos</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-chevron-down"/></svg></button>
     <div class="oss-review">
       <span class="oss-status" data-en="Under review">Em revisão</span>
@@ -470,7 +488,7 @@
     </div>
     <span id="notice" role="status"></span>
     <div class="contacts">
-      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf?v=84e937cf"><span data-en="English résumé (PDF)">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
+      <a target="_blank" rel="noopener noreferrer" class="cv-link" href="./assets/caua-vitor-pt.pdf?v=487532c0"><span data-en="English résumé (PDF)">Currículo em PDF</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://www.linkedin.com/in/caua-vitor/" target="_blank" rel="noopener noreferrer">LinkedIn <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
       <a href="https://github.com/takaokensei/" target="_blank" rel="noopener noreferrer">GitHub <svg focusable="false" class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-arrow-up-right"/></svg></a>
     </div>

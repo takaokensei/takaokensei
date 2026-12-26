@@ -19,7 +19,7 @@ from collections import defaultdict
 from pathlib import Path
 
 RESUME_LINES = 5  # fixed size, so the resume stays on one page
-SITE_CARDS = 4  # shown on phones before the button; style.css hides the others
+SITE_ROWS = 4  # shown on phones before the button; style.css hides the others
 ROOT = Path(__file__).resolve().parents[2]
 WORDS = {
     "en": ["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"],
@@ -159,26 +159,51 @@ def render_hero(projects):
     return f'      <a class="quiet" href="#opensource"><span data-en="{en}">{pt}</span>{symbol("chevron-right")}</a>'
 
 
-def render_site(projects, review):
+def render_highlights(highlights, projects, pulls):
+    """Show the chosen pull requests, leaving out any that is not merged."""
+    esc = html.escape
+    names = {p["repo"].lower(): p for p in projects}
+    merged = {(pull["repo"].lower(), pull["number"]): pull["url"] for pull in pulls if pull["state"] == "MERGED"}
+    out = []
+    for h in highlights:
+        url, project = merged.get((h["repo"].lower(), h["number"])), names.get(h["repo"].lower())
+        if not url or not project:
+            continue
+        name, number = esc(project["name"]), h["number"]
+        out.append(f'''      <article class="oss-card">
+        <p class="oss-meta">{name}</p>
+        <h3 data-en="{esc(h["title"]["en"])}">{esc(h["title"]["pt"])}</h3>
+        <dl>
+          <div><dt data-en="Problem">Problema</dt><dd data-en="{esc(h["problem"]["en"])}">{esc(h["problem"]["pt"])}</dd></div>
+          <div><dt data-en="Fix">Correção</dt><dd data-en="{esc(h["fix"]["en"])}">{esc(h["fix"]["pt"])}</dd></div>
+        </dl>
+        <a class="oss-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Ver PR #{number} do {name}" data-label-en="View {name} PR #{number}"><span data-en="View PR #{number}">Ver PR #{number}</span>{symbol("arrow-up-right")}</a>
+      </article>''')
+    return ['    <div class="oss-grid">', *out, "    </div>"] if out else []
+
+
+def render_site(projects, review, highlights, pulls):
     icon = symbol("arrow-up-right")
     esc = html.escape
-    out = [f'    <p class="oss-intro" data-en="{esc("".join(intro(projects, "en")))}.">{esc("".join(intro(projects, "pt")))}.</p>',
-           '    <div class="oss-grid" id="oss-list">']
+    out = [f'    <p class="oss-intro"><span data-en="{esc("".join(intro(projects, "en")))}.">{esc("".join(intro(projects, "pt")))}.</span> '
+           '<span data-en="I use AI to write code, and I review and test the result.">Uso IA para programar, e reviso e testo o resultado.</span></p>',
+           *render_highlights(highlights, projects, pulls),
+           '    <h3 class="oss-all" data-en="All projects">Todos os projetos</h3>',
+           '    <ul class="oss-list" id="oss-list" role="list">']
     for p in projects:
         n, name = p["count"], esc(p["name"])
         one = n == 1
-        see_pt = f"Ver PR #{p['number']}" if one else f"Ver {n} PRs"
-        see_en = f"View PR #{p['number']}" if one else f"View {n} PRs"
+        label_pt = f"Ver PR #{p['number']} do {name}" if one else f"Ver {n} PRs do {name}"
         label_en = f"View {name} PR #{p['number']}" if one else f"View {n} {name} PRs"
-        out.append(f'''      <article class="oss-card">
-        <div class="oss-meta"><span data-en="{esc(p["area"]["en"])}">{esc(p["area"]["pt"])}</span><span class="oss-status merged" data-en="{n} merged PR{"" if one else "s"}">{n} {"PR aceito" if one else "PRs aceitos"}</span></div>
-        <h3>{name}</h3>
-        <p data-en="{esc(p["text"]["en"])}">{esc(p["text"]["pt"])}</p>
-        <a class="oss-link" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{see_pt} do {name}" data-label-en="{label_en}"><span data-en="{see_en}">{see_pt}</span>{icon}</a>
-      </article>''')
-    out.append("    </div>")
+        text = {lang: p["resume"][lang] or p["text"][lang] for lang in ("en", "pt")}
+        out.append(f'''      <li class="oss-row">
+        <strong>{name}</strong>
+        <p data-en="{esc(text["en"])}">{esc(text["pt"])}</p>
+        <a class="oss-link" href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer" aria-label="{label_pt}" data-label-en="{label_en}"><span>{n} PR{"" if one else "s"}</span>{icon}</a>
+      </li>''')
+    out.append("    </ul>")
     size = len(projects)
-    if size > SITE_CARDS:
+    if size > SITE_ROWS:
         out.append('    <button type="button" class="btn oss-more" aria-expanded="false" aria-controls="oss-list">'
                    f'<span class="more" data-en="View all {size} projects">Ver os {size} projetos</span>'
                    f'<span class="less" data-en="See less">Ver menos</span>{symbol("chevron-down")}</button>')
@@ -260,14 +285,15 @@ def bust_cache(docs):
 def main():
     user = os.environ["GH_USER"]
     config = json.loads((ROOT / "open-source.json").read_text(encoding="utf-8"))
-    projects, review, new = group(config, fetch(user, os.environ.get("GH_TOKEN")), user)
+    pulls = fetch(user, os.environ.get("GH_TOKEN"))
+    projects, review, new = group(config, pulls, user)
     if not projects:
         sys.exit("No merged pull requests found; nothing changed.")
 
     replace_block(ROOT / "README.md", "<!--OSS:START-->", "<!--OSS:END-->", render_readme(projects, review))
     index = ROOT / "docs/index.html"
     replace_block(index, "<!--OSS-HERO:START-->", "<!--OSS-HERO:END-->", render_hero(projects))
-    replace_block(index, "<!--OSS:START-->", "<!--OSS:END-->", render_site(projects, review))
+    replace_block(index, "<!--OSS:START-->", "<!--OSS:END-->", render_site(projects, review, config.get("highlights", []), pulls))
     changed = False
     for lang in ("pt", "en"):
         source = ROOT / f"resume/{lang}.typ"

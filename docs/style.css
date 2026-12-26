@@ -529,19 +529,27 @@ html.keys .segments:before,html.keys .measure i:before{transition:none!important
 .oss-heading{max-width:45rem}
 .oss-kicker{color:var(--accent-text);font-size:.87rem;font-weight:650;letter-spacing:.015em;margin-bottom:.45rem}
 .oss-intro{max-width:45rem;color:var(--label-2);font-size:1.1rem;line-height:1.5;margin:.7rem 0 2rem}
-.oss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.oss-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .oss-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem;padding:1.5rem;background:var(--bg-grouped);border:1px solid var(--separator);border-radius:1.45rem}
-.oss-meta{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem;width:100%;color:var(--label-2);font-size:.8rem;font-weight:550}
+.oss-card .oss-meta{color:var(--accent-text);font-size:.87rem;font-weight:600;line-height:1.3}
 .oss-status{display:inline-flex;align-items:center;border:1px solid var(--separator);border-radius:100px;padding:.24rem .6rem;color:var(--label-2);font-size:.78rem;font-weight:600;white-space:nowrap}
-.oss-card h3{font-size:1.4rem;letter-spacing:-.035em;line-height:1.2}
-.oss-card p{color:var(--label-2);line-height:1.5}
+.oss-card h3{font-size:1.35rem;letter-spacing:-.03em;line-height:1.22;text-wrap:balance}
+.oss-card dl{display:grid;gap:.85rem;margin:.2rem 0 0}
+.oss-card dt{font-size:.88rem;font-weight:600;color:var(--label)}
+.oss-card dd{margin:.12rem 0 0;color:var(--label-2);line-height:1.5;text-wrap:pretty}
+.oss-all{margin:2.6rem 0 .5rem;font-size:1.35rem;letter-spacing:-.03em;line-height:1.2}
+.oss-list{list-style:none;margin:0;padding:0}
+.oss-row{position:relative;display:grid;grid-template-columns:11.5rem minmax(0,1fr) auto;align-items:center;gap:0 1.5rem;min-height:52px;border-top:1px solid var(--separator)}
+.oss-row strong{font-weight:620;letter-spacing:-.016em}
+.oss-row p{color:var(--label-2);line-height:1.45}
+.oss-row .oss-link{font-variant-numeric:tabular-nums}
+.oss-row .oss-link::after{content:"";position:absolute;inset:0}
+.oss-row:hover .oss-link{text-decoration:underline;text-underline-offset:.2em}
 .oss-link{display:inline-flex;align-items:center;gap:.32rem;min-height:44px;color:var(--accent-text);font-weight:600;text-decoration:none}
 .oss-link .icon{width:1rem;height:1rem}
 .oss-link:hover{text-decoration:underline;text-underline-offset:.2em}
 .oss-card .oss-link{margin-top:auto}
-.oss-review{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--separator)}
-.oss-status.merged{color:var(--accent-text);margin-bottom:.35rem}
-.oss-meta .merged{margin-bottom:0}
+.oss-review{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.4rem;padding-top:1rem;border-top:1px solid var(--separator)}
 @media(max-width:1100px) and (min-width:781px){
   .top{grid-template-columns:auto 1fr auto}
   nav{justify-self:center}
@@ -551,11 +559,16 @@ html.keys .segments:before,html.keys .measure i:before{transition:none!important
 .oss-more .less,.all .oss-more .more{display:none}
 .all .oss-more .less{display:inline}
 .all .oss-more .icon{transform:rotate(180deg)}
+@media(max-width:940px){
+  .oss-grid{grid-template-columns:1fr}
+  .oss-row{grid-template-columns:9.5rem minmax(0,1fr) auto}
+}
 @media(max-width:600px){
   .oss{padding-block:3.2rem}
-  .oss-grid{grid-template-columns:1fr}
-  .oss:not(.all) .oss-card:nth-child(n+5){display:none}
-  .oss-more{display:flex;justify-content:center;width:100%;margin-top:1rem;background:var(--fill-2);color:var(--accent-text)}
+  .oss-row{grid-template-columns:minmax(0,1fr) auto;padding:.35rem 0 .8rem}
+  .oss-row p{grid-column:1/-1;grid-row:2}
+  .oss:not(.all) .oss-row:nth-child(n+5){display:none}
+  .oss-more{display:flex;justify-content:center;width:100%;margin-block:.4rem 1rem;background:var(--fill-2);color:var(--accent-text)}
 }
 
 /* Changes of state start from what is on screen. app.js moves the cards and the sheet. */
@@ -567,7 +580,7 @@ html.keys .segments:before,html.keys .measure i:before{transition:none!important
 .page .case-panel{position:absolute;inset-inline:0}
 .ghost{position:fixed;margin:0;pointer-events:none}
 .project.ghost{display:block!important}
-.oss-card.ghost{display:flex!important}
+.oss-row.ghost{display:grid!important}
 /* The strip kept for the scrollbar is outside the backdrop, so it darkens with it. */
 @media(hover:hover) and (pointer:fine){
   html{transition:background-color .3s ease}

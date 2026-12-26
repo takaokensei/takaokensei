@@ -1,4 +1,54 @@
 {
+  "highlights": [
+    {
+      "repo": "apache/iceberg-python",
+      "number": 4977,
+      "title": {
+        "en": "Filtering by UUID broke the read",
+        "pt": "Filtrar por UUID quebrava a leitura"
+      },
+      "problem": {
+        "en": "A filter on a UUID column raised an error as soon as the query read a data file, because PyArrow can’t compare that type.",
+        "pt": "Um filtro em coluna UUID dava erro assim que a consulta lia um arquivo, porque o PyArrow não compara esse tipo."
+      },
+      "fix": {
+        "en": "The filter now compares the bytes, which keep the same order, and runs after the rows are read.",
+        "pt": "O filtro agora compara os bytes, que mantêm a mesma ordem, e roda depois da leitura das linhas."
+      }
+    },
+    {
+      "repo": "TanStack/ai",
+      "number": 2598,
+      "title": {
+        "en": "A stray message triggered an extra model call",
+        "pt": "Uma mensagem solta gerava uma chamada extra ao modelo"
+      },
+      "problem": {
+        "en": "A misplaced row in the saved conversation closed the batch of tool calls too early and dropped the ones still waiting.",
+        "pt": "Uma linha fora do lugar na conversa salva fechava cedo demais o lote de ferramentas e descartava as que ainda esperavam resposta."
+      },
+      "fix": {
+        "en": "The batch now stays open across such a row, with unit and end-to-end tests.",
+        "pt": "O lote agora continua aberto quando essa linha aparece, com testes unitários e de ponta a ponta."
+      }
+    },
+    {
+      "repo": "delta-io/delta-rs",
+      "number": 5267,
+      "title": {
+        "en": "The filter missed data that was there",
+        "pt": "O filtro não achava dados que existiam"
+      },
+      "problem": {
+        "en": "Filters on binary partitions matched no files, and decimal values raised an error.",
+        "pt": "Filtros em partições binárias não encontravam nenhum arquivo, e valores decimais davam erro."
+      },
+      "fix": {
+        "en": "Values are now encoded the way the Delta protocol describes, with tests.",
+        "pt": "Os valores agora são codificados como o protocolo do Delta descreve, com testes."
+      }
+    }
+  ],
   "projects": [
     {
       "repo": "apache/otava",

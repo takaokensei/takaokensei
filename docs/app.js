@@ -97,7 +97,7 @@
     document.title = english ? 'Cauã Vitor — Applied AI & Machine Learning' : 'Cauã Vitor — IA aplicada e machine learning';
     translate(document);
     themeLabel();
-    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=84e937cf');
+    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=487532c0');
     $('#notice').textContent = '';
     motionLabel();
   }
@@ -231,13 +231,13 @@
   const oss=$('#opensource'), more=$('.oss-more');
   if(more)more.onclick=()=>{
     const open=!oss.classList.contains('all'), y=more.getBoundingClientRect().top;
-    rearrange($$('.oss-card'),()=>{
+    rearrange($$('.oss-row'),()=>{
       oss.classList.toggle('all',open);
       more.setAttribute('aria-expanded',String(open));
       // Closing keeps the button under the finger that pressed it.
       if(!open)scrollBy({top:more.getBoundingClientRect().top-y,behavior:'instant'});
     });
-    if(open)oss.querySelector('.oss-card:nth-child(5) a').focus({preventScroll:true});
+    if(open)oss.querySelector('.oss-row:nth-child(5) a').focus({preventScroll:true});
   };
   // Native touch scrolling, plus click-and-drag for mice.
   let drag=null;
