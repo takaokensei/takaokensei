@@ -20,7 +20,7 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**102 pull requests merged into 15 projects I don’t own**, five of them at Apache.
+**103 pull requests merged into 15 projects I don’t own**, five of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
@@ -35,9 +35,9 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 | **[dbt-duckdb](https://github.com/duckdb/dbt-duckdb/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed date functions whose result changed with the spelling of the date part, and sources with parentheses in the file path, with tests |
 | **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Added CSV export of per-example evaluation scores and documented the built-in metrics |
 | **[Great Tables](https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed the LaTeX output, which misplaced line breaks inside cells and lost the asterisk at the start of a row, with tests |
+| **[delta-rs](https://github.com/delta-io/delta-rs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed filters with binary, decimal and non-finite values, which raised errors or matched no rows, with tests |
 | **[sedona-db](https://github.com/apache/sedona-db/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Match exact column names in drop() and unnest(); Reject an invalid SRID in ST_GeomFromEWKT |
 | **[Ibis](https://github.com/ibis-project/ibis/pull/12282)** | 1 | Kept PyArrow data intact when creating in-memory tables |
-| **[delta-rs](https://github.com/delta-io/delta-rs/pull/5267)** | 1 | Fixed filters with binary, decimal and non-finite values, which raised errors or matched no rows, with tests |
 | **[arrow-rs](https://github.com/apache/arrow-rs/pull/12932)** | 1 | Read sliced run-end encoded arrays from their offset in cast_to_variant |
 <!--OSS:END-->
 

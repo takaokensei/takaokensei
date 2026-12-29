@@ -23,7 +23,7 @@
 #head[Open Source]
 // OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[102 pull requests merged into 15 projects I don’t own], five of them at Apache:],
+  [#text(weight: 600, fill: ink)[103 pull requests merged into 15 projects I don’t own], five of them at Apache:],
   [#pr("https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Pointblank, 38 PRs]. Fixed table comparisons on pandas nullable and Arrow columns.],
   [#pr("https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Great Docs, 22 PRs]. Fixed table previews and the conversion of RST docstrings.],
   [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 7 PRs]. Fixed UUID reads and errors after removing partition fields.],
