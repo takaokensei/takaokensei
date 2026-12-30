@@ -138,7 +138,20 @@ For my **PIBIC research at UFRN**, I built a tool to find which laws applied in 
 <summary>Lines of code by language · Updated weekly</summary>
 
 <!--LOC:START-->
-Updating…
+| Language | Lines of code | Share | |
+|---|--:|--:|---|
+| Python | 226,243 | 28.2% | `██████░░░░░░░░░░░░░░` |
+| TypeScript | 187,534 | 23.4% | `█████░░░░░░░░░░░░░░░` |
+| Kotlin | 126,979 | 15.8% | `███░░░░░░░░░░░░░░░░░` |
+| GLSL | 89,356 | 11.1% | `██░░░░░░░░░░░░░░░░░░` |
+| JavaScript | 84,580 | 10.5% | `██░░░░░░░░░░░░░░░░░░` |
+| Java | 31,437 | 3.9% | `█░░░░░░░░░░░░░░░░░░░` |
+| CSS | 16,291 | 2.0% | `░░░░░░░░░░░░░░░░░░░░` |
+| HTML | 11,493 | 1.4% | `░░░░░░░░░░░░░░░░░░░░` |
+| Other | 28,178 | 3.5% | `█░░░░░░░░░░░░░░░░░░░` |
+| **Total** | **802,091** | 100% | |
+
+<sub>34 public + private repositories (forks excluded) · generated and vendored files ignored · updated 2026-12-30 (UTC)</sub>
 <!--LOC:END-->
 
 </details>
