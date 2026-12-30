@@ -1,51 +1,40 @@
-name: Lines of code
+name: Update lines-of-code stats
+
 on:
-  workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/lines.yml']
+    paths: [".github/workflows/lines.yml", ".github/scripts/update_loc.py"]
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: "0 6 * * 1"   # every Monday, 06:00 UTC
+  workflow_dispatch:       # manual run from the Actions tab
+
 permissions:
   contents: write
+
 jobs:
-  count:
+  loc:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          persist-credentials: false
-      - run: sudo apt-get update && sudo apt-get install -y cloc
-      - name: Count public repositories
+
+      - name: Install cloc
+        run: sudo apt-get update && sudo apt-get install -y cloc
+
+      - name: Count lines of code and update README
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_USER: ${{ github.repository_owner }}
+          # Public repos only works with the default token.
+          # For private repos, create a PAT (repo read) and save it as secret LOC_TOKEN.
+          GH_TOKEN: ${{ secrets.LOC_TOKEN || secrets.GITHUB_TOKEN }}
+          INCLUDE_PRIVATE: ${{ secrets.LOC_TOKEN != '' && 'true' || 'false' }}
+          EXCLUDE_REPOS: ""
+          TOP_N: "8"
+        run: python .github/scripts/update_loc.py
+
+      - name: Commit changes
         run: |
-          set -euo pipefail
-          work=$(mktemp -d)
-          gh api --paginate "users/$GITHUB_REPOSITORY_OWNER/repos?type=owner&per_page=100" --jq '.[] | select(.private == false and .fork == false and .size > 0) | .clone_url' > "$work/list"
-          test -s "$work/list"
-          total=0
-          while read -r url; do
-            dir=$(mktemp -d "$work/repo.XXXXXX")
-            git clone --quiet --depth 1 "$url" "$dir"
-            cloc --quiet --json --timeout=60 --report-file="$dir.json" --exclude-dir=node_modules,vendor,dist,build --exclude-ext=md,svg,json,ipynb "$dir"
-            n=0
-            if test -s "$dir.json"; then
-              n=$(jq -e '.SUM.code // 0' "$dir.json")
-            fi
-            echo "$url $n"
-            total=$((total+n))
-          done < "$work/list"
-          test "$total" -gt 0
-          sed -Ei "s/(Lines%20of%20code-)(pending|[0-9]+)-/\1$total-/" README.md
-          grep -Fq "Lines%20of%20code-$total-" README.md
-      - name: Publish updated count
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          git diff --quiet -- README.md && exit 0
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update lines of code' -- README.md
-          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git diff --cached --quiet || git commit -m "chore: update lines-of-code stats [skip ci]"
           git push
