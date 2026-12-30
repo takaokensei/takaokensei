@@ -28,8 +28,12 @@ jobs:
           while read -r url; do
             dir=$(mktemp -d "$work/repo.XXXXXX")
             git clone --quiet --depth 1 "$url" "$dir"
-            cloc --quiet --json --exclude-dir=node_modules,vendor,dist,build --exclude-ext=md,svg,json,ipynb "$dir" > "$work/count"
-            n=$(jq -s '.[0].SUM.code // 0' "$work/count")
+            cloc --quiet --json --timeout=60 --report-file="$dir.json" --exclude-dir=node_modules,vendor,dist,build --exclude-ext=md,svg,json,ipynb "$dir"
+            n=0
+            if test -s "$dir.json"; then
+              n=$(jq -e '.SUM.code // 0' "$dir.json")
+            fi
+            echo "$url $n"
             total=$((total+n))
           done < "$work/list"
           test "$total" -gt 0
