@@ -20,15 +20,15 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**103 pull requests merged into 15 projects I don’t own**, five of them at Apache.
+**104 pull requests merged into 15 projects I don’t own**, five of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
 | **[Pointblank](https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 38 | Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests |
 | **[Great Docs](https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 22 | Fixed table previews that changed the values of pandas columns, and the conversion of RST docstrings, which lost links and split code blocks, with tests |
 | **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 7 | Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests |
+| **[SQLFluff](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 7 | Fixed the parsing of lambdas with several parameters in the DuckDB dialect, with tests |
 | **[Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 6 | Fixed errors when converting data models between BI tools, with regression tests |
-| **[SQLFluff](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 6 | Fixed the parsing of lambdas with several parameters in the DuckDB dialect, with tests |
 | **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names |
 | **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
 | **[TanStack AI](https://github.com/TanStack/ai/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 3 | Fixed tool-call batches during transcript replay, with unit and end-to-end tests |
