@@ -130,6 +130,8 @@ For my **PIBIC research at UFRN**, I built a tool to find which laws applied in 
 <div align="center">
   <img width="335" src="https://readme-stats-mocha-xi.vercel.app/api?username=takaokensei&show_icons=true&theme=tokyonight&hide_border=true&bg_color=0C1629&title_color=80DEEB&icon_color=80DEEB&text_color=D4E2FA&include_all_commits=true&count_private=true&border_radius=13&disable_animations=true&hide_rank=true&custom_title=GitHub%20activity&v=2" alt="GitHub activity for takaokensei" />
   <img width="339" src="https://readme-stats-mocha-xi.vercel.app/api/top-langs/?username=takaokensei&layout=compact&theme=tokyonight&hide_border=true&bg_color=0C1629&title_color=80DEEB&text_color=D4E2FA&icon_color=80DEEB&hide=jupyter%20notebook&langs_count=8&border_radius=13&disable_animations=true&custom_title=Languages&v=2" alt="Most used languages across GitHub repositories" />
+  <br/><br/>
+  <a href="https://github.com/takaokensei?tab=repositories"><img src="https://img.shields.io/badge/Lines%20of%20code-pending-80DEEB?labelColor=0C1629&style=flat-square" alt="Lines of code in public repositories, excluding forks" /></a>
 </div>
 
 </details>
@@ -140,3 +142,4 @@ For my **PIBIC research at UFRN**, I built a tool to find which laws applied in 
   <strong>Interested in my work?</strong><br/>
   <a href="mailto:cauavitorfigueredo@gmail.com">cauavitorfigueredo@gmail.com</a> · <a href="https://www.linkedin.com/in/caua-vitor/">LinkedIn</a>
 </p>
+
