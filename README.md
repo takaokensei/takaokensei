@@ -20,7 +20,7 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**104 pull requests merged into 15 projects I don’t own**, five of them at Apache.
+**105 pull requests merged into 16 projects I don’t own**, six of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
@@ -39,6 +39,7 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 | **[sedona-db](https://github.com/apache/sedona-db/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Match exact column names in drop() and unnest(); Reject an invalid SRID in ST_GeomFromEWKT |
 | **[Ibis](https://github.com/ibis-project/ibis/pull/12282)** | 1 | Kept PyArrow data intact when creating in-memory tables |
 | **[arrow-rs](https://github.com/apache/arrow-rs/pull/12932)** | 1 | Read sliced run-end encoded arrays from their offset in cast_to_variant |
+| **[hamilton](https://github.com/apache/hamilton/pull/1900)** | 1 | Handle a missing mean or standard deviation in the default validators |
 <!--OSS:END-->
 
 ## Selected projects

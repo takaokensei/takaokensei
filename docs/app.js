@@ -97,7 +97,7 @@
     document.title = english ? 'Cauã Vitor — Applied AI & Machine Learning' : 'Cauã Vitor — IA aplicada e machine learning';
     translate(document);
     themeLabel();
-    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=a61f4124');
+    $$('.cv-link').forEach(a=>a.href='./assets/caua-vitor-'+(english?'en':'pt')+'.pdf?v=94f35fbe');
     $('#notice').textContent = '';
     motionLabel();
   }
