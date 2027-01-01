@@ -48,6 +48,6 @@
 #gap(5.03pt)
 #skill[Ferramentas][Git, Docker, Excel, PowerPoint]
 #gap(5.03pt)
-#skill[Certificações][Microsoft Applied Skills: #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/1BE4248754E74B2?sharingId=1954F9B72031E83F")[Generative AI Chat App] e #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/64B5EA08A62F97C3?sharingId=1954F9B72031E83F")[AI Agents] (Microsoft Foundry)]
+#skill[Certificações][Microsoft Applied Skills: #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/1BE4248754E74B2?sharingId=1954F9B72031E83F")[Generative AI Chat App], #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/64B5EA08A62F97C3?sharingId=1954F9B72031E83F")[AI Agents] e #a("https://learn.microsoft.com/api/credentials/share/en-us/CauVitor-3656/40F0B22933ECB8F7?sharingId=1954F9B72031E83F")[AI with PostgreSQL]]
 #gap(5.03pt)
 #skill[Idiomas][Português nativo e inglês C2 no teste #a("https://cert.efset.org/pt/zLNs4t")[EF SET] (74/100)]
