@@ -23,11 +23,11 @@
 #head[Open Source]
 // OSS:START
 #dots(first: 0pt,
-  [#text(weight: 600, fill: ink)[105 pull requests merged into 16 projects I don’t own], six of them at Apache:],
+  [#text(weight: 600, fill: ink)[107 pull requests merged into 16 projects I don’t own], six of them at Apache:],
   [#pr("https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Pointblank, 38 PRs]. Fixed table comparisons on pandas nullable and Arrow columns.],
   [#pr("https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Great Docs, 22 PRs]. Fixed table previews and the conversion of RST docstrings.],
+  [#pr("https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[SQLFluff, 8 PRs]. Fixed the parsing of DuckDB lambdas with several parameters.],
   [#pr("https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache PyIceberg, 7 PRs]. Fixed UUID reads and errors after removing partition fields.],
-  [#pr("https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[SQLFluff, 7 PRs]. Fixed the parsing of DuckDB lambdas with several parameters.],
   [Also: #pr("https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Ossie], 6 PRs; #pr("https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apache Otava], 5 PRs; #pr("https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei")[Apple Design Skill], 4 PRs; and 9 more projects.],
 )
 // OSS:END

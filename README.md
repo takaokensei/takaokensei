@@ -20,14 +20,14 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 ## Open source
 
 <!--OSS:START-->
-**105 pull requests merged into 16 projects I don’t own**, six of them at Apache.
+**107 pull requests merged into 16 projects I don’t own**, six of them at Apache.
 
 | Project | Merged | What I did |
 |---|:-:|---|
 | **[Pointblank](https://github.com/posit-dev/pointblank/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 38 | Fixed table comparisons that failed on pandas nullable and Arrow columns when a key was null or repeated, with tests |
 | **[Great Docs](https://github.com/posit-dev/great-docs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 22 | Fixed table previews that changed the values of pandas columns, and the conversion of RST docstrings, which lost links and split code blocks, with tests |
+| **[SQLFluff](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 8 | Fixed the parsing of lambdas with several parameters in the DuckDB dialect, with tests |
 | **[Apache PyIceberg](https://github.com/apache/iceberg-python/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 7 | Fixed filters and reads that failed on UUID columns, and errors after a partition field was removed or its name reused, with regression tests |
-| **[SQLFluff](https://github.com/sqlfluff/sqlfluff/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 7 | Fixed the parsing of lambdas with several parameters in the DuckDB dialect, with tests |
 | **[Apache Ossie](https://github.com/apache/ossie-converters/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 6 | Fixed errors when converting data models between BI tools, with regression tests |
 | **[Apache Otava](https://github.com/apache/otava/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 5 | Fixed JSON imports with missing attributes, reports that changed version numbers, and crashes on unknown or numeric metric names |
 | **[Apple Design Skill](https://github.com/dickwu/apple-design-skill/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 4 | Added web design tokens, automated contrast checks and a review mode for touch on a Mac |
@@ -36,10 +36,10 @@ I study Electrical Engineering at **UFRN** and hold an undergraduate AI research
 | **[OSEL](https://github.com/orridian/osel/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Added CSV export of per-example evaluation scores and documented the built-in metrics |
 | **[Great Tables](https://github.com/posit-dev/great-tables/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed the LaTeX output, which misplaced line breaks inside cells and lost the asterisk at the start of a row, with tests |
 | **[delta-rs](https://github.com/delta-io/delta-rs/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Fixed filters with binary, decimal and non-finite values, which raised errors or matched no rows, with tests |
+| **[hamilton](https://github.com/apache/hamilton/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Keep keyword-only defaults in create_temporary_module; Handle a missing mean or standard deviation in the default validators |
 | **[sedona-db](https://github.com/apache/sedona-db/pulls?q=is%3Apr+is%3Amerged+author%3Atakaokensei)** | 2 | Match exact column names in drop() and unnest(); Reject an invalid SRID in ST_GeomFromEWKT |
 | **[Ibis](https://github.com/ibis-project/ibis/pull/12282)** | 1 | Kept PyArrow data intact when creating in-memory tables |
 | **[arrow-rs](https://github.com/apache/arrow-rs/pull/12932)** | 1 | Read sliced run-end encoded arrays from their offset in cast_to_variant |
-| **[hamilton](https://github.com/apache/hamilton/pull/1900)** | 1 | Handle a missing mean or standard deviation in the default validators |
 <!--OSS:END-->
 
 ## Selected projects
